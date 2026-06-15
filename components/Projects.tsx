@@ -1,8 +1,7 @@
 import { projects } from '@/data'
 import React from 'react'
 import { PinContainer } from './ui/3d-pin'
-import { div } from 'three/examples/jsm/nodes/Nodes.js'
-import { FaEye, FaFingerprint, FaLocationArrow } from 'react-icons/fa6'
+import { FaEye } from 'react-icons/fa6'
 
 const Projects = () => {
   return (
@@ -22,7 +21,7 @@ const Projects = () => {
                 {/* Children properties */}
                 <div className='relative flex items-center justify-center sm:w-[500px] w-[80vw] overflow-hidden sm:h-[40vh] h-[30vh] mb-2'>
                   <div className='relative w-full h-full overflow-hidden lg:rounded-3xl bg-[#13162d]'>
-                    <img src='/bg.png' alt='bg-img' />
+                    <img src='/bg.png' alt='' />
                   </div>
                   <img
                     src={img}
@@ -43,7 +42,7 @@ const Projects = () => {
                     {iconLists.map((icon, index) =>(
                       <div key={icon} className='border-white/[0.2] rounded-full bg-black lg:w-10 lg-h-10 w-8 h-8 flex justify-center items-center' style={{
                         transform: `translateX(-${5 * index * 2}px)`}}>
-                        <img src={icon} alt={icon} className='p-2' />
+                        <img src={icon} alt="" className='p-2' />
                       </div>
                     ))}
                   </div>

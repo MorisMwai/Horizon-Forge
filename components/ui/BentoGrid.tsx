@@ -5,11 +5,13 @@ import { cn } from "@/utils/cn";
 import { BackgroundGradientAnimation } from "./GradientBg";
 import { GlobeDemo } from "./GridGlobe";
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import animationData from "@/data/confetti.json";
-import Lottie from "react-lottie";
 import MagicButton from "./MagicButton";
 import { IoCopyOutline } from "react-icons/io5";
 import { GlareCard } from "./glare-card";
+
+const Lottie = dynamic(() => import("react-lottie"), { ssr: false });
 
 export const BentoGrid = ({
   className,
@@ -81,7 +83,7 @@ export const BentoGridItem = ({
           {img && (
             <img
               src={img}
-              alt={img}
+              alt=""
               // class names we're passing from props
               className={cn(imgClassName, "object-cover, object-center")}
             />
@@ -97,10 +99,8 @@ export const BentoGridItem = ({
           {spareImg && (
             <img
               src={spareImg}
-              alt={spareImg}
-              //   width={220}
+              alt=""
               className="object-cover object-center w-full h-full"
-
             />
           )}
         </div>

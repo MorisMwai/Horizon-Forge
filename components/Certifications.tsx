@@ -2,7 +2,6 @@ import React from 'react'
 import { InfiniteMovingCards } from './ui/InfiniteMovingCards'
 import { certifications } from '@/data'
 import { companies } from '@/data'
-import { div } from 'three/examples/jsm/nodes/Nodes.js'
 
 const Certifications = () => {
   return (
