@@ -8,8 +8,23 @@ import { Analytics } from '@vercel/analytics/react';
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "MorisCode Porfolio",
-  description: "Lo & Behold!",
+  title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+  description:
+    "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+  openGraph: {
+    title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+    description:
+      "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+    url: "https://moriscode.vercel.app/",
+    siteName: "Moris Mwai Portfolio",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+    description:
+      "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+  },
 };
 
 export default function RootLayout({

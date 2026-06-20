@@ -255,12 +255,14 @@ export const workExperience = [
 export const socialMedia = [
   {
     id: 1,
+    name: "GitHub",
     img: "/git.svg",
     link: "https://github.com/MorisMwai"
   },
 
   {
     id: 2,
+    name: "LinkedIn",
     img: "/link.svg",
     link: "https://www.linkedin.com/in/moris-m/"
   },

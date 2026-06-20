@@ -1,7 +1,6 @@
 import React from 'react'
 import MagicButton from './ui/MagicButton'
 import { FaLocationArrow } from 'react-icons/fa6'
-import { div } from 'three/examples/jsm/nodes/Nodes.js'
 import { socialMedia } from '@/data'
 
 const Footer = () => {
@@ -30,7 +29,7 @@ const Footer = () => {
         </div>
 
         <div className='flex mt-13 md:flex-row flex-col justify-between items-center'>
-            <p className='md:text-base text-sm md:font-normal font-light'>Copyright © 2025 Moris</p>
+            <p className='md:text-base text-sm md:font-normal font-light'>Copyright © {new Date().getFullYear()} Moris</p>
 
             <div className='flex items-center md:gap-3 gap-6 mt-2'>
                 {socialMedia.map((profile) => (
@@ -39,9 +38,10 @@ const Footer = () => {
                         href={profile.link}
                         target='_blank'
                         rel='noopener noreferrer'
+                        aria-label={profile.name}
                     >
-                        <div key={profile.id} className='w-10 h-10 cursor-pointer flex justify-center items-center backdrop-blur-lg saturate-180 bg-opacity-75 bg-black-200 rounded-lg border border-black-300 transition-all duration-300 hover:scale-110 hover:border-purple'>
-                            <img src={profile.img} alt={profile.id} width={20} height={20} />
+                        <div className='w-10 h-10 cursor-pointer flex justify-center items-center backdrop-blur-lg saturate-180 bg-opacity-75 bg-black-200 rounded-lg border border-black-300 transition-all duration-300 hover:scale-110 hover:border-purple'>
+                            <img src={profile.img} alt="" width={20} height={20} />
                         </div>
                     </a>
                 ))}
