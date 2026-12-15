@@ -53,6 +53,7 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "logo-tile": "hsl(var(--logo-tile))",
         flow: {
           node: "hsl(var(--flow-node))",
           "node-border": "hsl(var(--flow-node-border))",
