@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 
 import Header from "@/components/Header";
 import { FlowDiagram } from "@/components/FlowDiagram";
-import { visibleCaseStudies, type Outcome } from "@/lib/case-studies";
+import { clean, cleanList, visibleCaseStudies, type Outcome } from "@/lib/case-studies";
 import { siteConfig } from "@/site.config";
 
 export const dynamicParams = false;
@@ -48,7 +48,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-2 pl-5 marker:text-border">
-      {items.map((t) => (
+      {cleanList(items).map((t) => (
         <li key={t}>{t}</li>
       ))}
     </ul>
@@ -60,7 +60,7 @@ function Outcomes({ items }: { items: Outcome[] }) {
     <ul className="space-y-3">
       {items.map((o) => (
         <li key={o.text} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <span className="text-foreground">{o.text}</span>
+          <span className="text-foreground">{clean(o.text)}</span>
           {o.source ? (
             <span className="shrink-0 font-mono text-label uppercase text-muted-foreground">{o.source}</span>
           ) : null}
@@ -98,29 +98,31 @@ export default async function CaseStudyPage({ params }: Props) {
             <dl className="mt-6 grid gap-4 text-small sm:grid-cols-2">
               <div>
                 <dt className="font-mono text-label uppercase text-muted-foreground">Status</dt>
-                <dd className="mt-1 text-foreground">{study.status}</dd>
+                <dd className="mt-1 text-foreground">{clean(study.status)}</dd>
               </div>
-              <div>
-                <dt className="font-mono text-label uppercase text-muted-foreground">When</dt>
-                <dd className="mt-1 text-foreground">{study.period}</dd>
-              </div>
+              {clean(study.period) ? (
+                <div>
+                  <dt className="font-mono text-label uppercase text-muted-foreground">When</dt>
+                  <dd className="mt-1 text-foreground">{clean(study.period)}</dd>
+                </div>
+              ) : null}
             </dl>
           </header>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <div className="space-y-10">
               <Section title="Context">
-                {study.context.map((p) => (
+                {cleanList(study.context).map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </Section>
               <Section title="My role">
-                {study.role.map((p) => (
+                {cleanList(study.role).map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </Section>
               <Section title="Approach">
-                {study.approach.map((p) => (
+                {cleanList(study.approach).map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </Section>
@@ -136,7 +138,7 @@ export default async function CaseStudyPage({ params }: Props) {
                         <h3 className="text-body font-semibold text-card-foreground">{v.name}</h3>
                         <p className="mt-2 text-small">
                           <span className="font-medium text-card-foreground">Matching: </span>
-                          {v.matching}
+                          {clean(v.matching)}
                         </p>
                         <div className="mt-3 text-small">
                           <Bullets items={v.decisions} />
@@ -146,7 +148,7 @@ export default async function CaseStudyPage({ params }: Props) {
                         </div>
                         <p className="mt-4 text-small">
                           <span className="font-medium text-card-foreground">Status: </span>
-                          {v.status}
+                          {clean(v.status)}
                         </p>
                       </div>
                     ))}

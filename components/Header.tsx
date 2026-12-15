@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { navItems } from "@/data";
 import { siteConfig } from "@/site.config";
 import { MobileNav } from "@/components/MobileNav";
@@ -12,12 +14,12 @@ export default function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-gutter">
-        <a
+        <Link
           href="/#top"
           className="font-mono text-small font-medium tracking-tight text-foreground transition-colors duration-fast hover:text-primary"
         >
           {siteConfig.name}
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-1">

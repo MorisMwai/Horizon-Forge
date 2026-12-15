@@ -1,8 +1,8 @@
 import { siteConfig } from "@/site.config";
 
-import { visibleCaseStudies, visibleSmallerAutomations } from "@/lib/case-studies";
+import { visibleCaseStudies, visibleSmallerAutomationsNote } from "@/lib/case-studies";
 
-const hasWork = visibleCaseStudies().length > 0 || visibleSmallerAutomations().length > 0;
+const hasWork = visibleCaseStudies().length > 0 || visibleSmallerAutomationsNote() !== null;
 
 /** Links are root-relative so they also work from the case study pages. */
 export const navItems = [

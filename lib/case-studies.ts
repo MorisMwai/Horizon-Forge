@@ -9,7 +9,7 @@
  * status that is waiting on sign-off; both are listed in the pull request.
  */
 
-export type Source = "measured" | "measured by the business" | "estimated";
+export type Source = "measured" | "measured by the business" | "estimated" | "qualitative";
 
 export type Outcome = { text: string; source?: Source };
 
@@ -44,8 +44,6 @@ export type CaseStudy = {
   /** 5 to 7 steps, synthetic labels only. */
   flow: string[];
 };
-
-export type SmallerAutomation = { approved: boolean; text: string };
 
 export const showUnapproved =
   process.env.VERCEL_ENV === "preview" || process.env.SHOW_UNAPPROVED === "1";
@@ -268,6 +266,66 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "operational-reporting-and-data-engineering",
+    approved: false,
+    title: "Operational reporting and data engineering",
+    summary:
+      "SQL datasets, a Power BI semantic model and Power Platform components that put a homebuilder's models, sales and parts usage in one place.",
+    setting: "A residential construction company",
+    kind: "Employer project",
+    status: "Enhancements implemented during the engagement [confirm: production status of each].",
+    period: "[confirm: engagement dates]",
+    context: [
+      "The company wanted clearer visibility of operational data across its homebuilding process. Reporting drew on large transactional datasets in SQL Server, brought together in Power BI across sales, construction, model offerings, parts usage and operational metrics.",
+      "Model records did not agree between the sales and takeoff systems. Discontinued models dropped out of current offerings, so reports showed misleading zero sales, and it was hard to see which model and elevation combinations had never sold.",
+      "Decisions about parts had to be cross-checked against purchase orders and takeoff records.",
+      "[needed: the manual reporting effort before, the process owners and the data volumes]",
+    ],
+    role: [
+      "I wrote the SQL transformations, improved the Power BI semantic model, wrote DAX measures, enhanced the reports, and built Power Platform components for embedded interaction and workflow. [needed: team structure]",
+    ],
+    approach: [
+      "SQL Server was the main data source. SQL queries and common table expressions prepared the reporting datasets.",
+      "Power BI read those datasets through purpose-built tables and measures.",
+      "Power Apps and Power Automate cloud flows added embedded interaction and workflow on top of the reports.",
+    ],
+    decisions: [
+      "Combine current and historical model records, so discontinued models no longer vanish from reports.",
+      "Keep model and elevation reporting logic separate from general sales reporting.",
+      "Build zero-safe datasets from the complete set of offering combinations with left joins, so a combination with no sales still shows up.",
+      "Use dedicated detail datasets for Power BI drillthrough.",
+      "Filter and aggregate in SQL to keep the datasets small and simple.",
+    ],
+    exceptions: [
+      "Null values, unmatched model records, missing sales and differences between source systems are handled in SQL before the data reaches Power BI.",
+    ],
+    stack: [
+      "Microsoft SQL Server",
+      "T-SQL",
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Power Apps",
+      "Power Automate",
+    ],
+    outcomes: [
+      { text: "Discontinued and unsold models became visible in reporting.", source: "qualitative" },
+      { text: "Model coverage differences between the source systems were corrected.", source: "qualitative" },
+      { text: "Zero-sales reporting now works at model and elevation level.", source: "qualitative" },
+      { text: "Parts reporting gained drillthrough into active takeoff usage.", source: "qualitative" },
+      { text: "Construction starts became easier to see by location and date.", source: "qualitative" },
+    ],
+    flow: [
+      "Extract operational data",
+      "Transform and reconcile in SQL",
+      "Build datasets at the right grain",
+      "Load into Power BI",
+      "Apply relationships and DAX measures",
+      "Present interactive reports",
+      "Drill through to the records",
+    ],
+  },
+  {
     slug: "winjo",
     approved: false,
     title: "Winjo: football jackpot decision support",
@@ -325,21 +383,32 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const smallerAutomations: SmallerAutomation[] = [
-  {
-    approved: false,
-    text: "A daily export of customer-experience reports from a web-based contact-centre platform to a data team's shared folder, driven by a configuration table so a new report needs no code change.",
-  },
-  {
-    approved: false,
-    text: "An acknowledgement flow for an idea intake process. [needed: one-line description; no fact sheet yet]",
-  },
-];
+/** One sentence shown after the case studies. Gated like a study. */
+export const smallerAutomationsNote = {
+  approved: false,
+  text: "Among my smaller automations is a daily export of customer-experience reports from a contact-centre platform to a data team's shared folder.",
+};
 
 export function visibleCaseStudies(): CaseStudy[] {
   return caseStudies.filter((s) => s.approved || showUnapproved);
 }
 
-export function visibleSmallerAutomations(): SmallerAutomation[] {
-  return smallerAutomations.filter((s) => s.approved || showUnapproved);
+export function visibleSmallerAutomationsNote(): string | null {
+  return smallerAutomationsNote.approved || showUnapproved ? smallerAutomationsNote.text : null;
+}
+
+/** Matches "[needed]", "[needed: ...]" and "[confirm]" / "[confirm: ...]". */
+export const MARKER = /\s*\[(?:needed|confirm)(?::[^\]]*)?\]/g;
+
+/**
+ * Markers are for review only. On preview builds they show as written; anywhere else they are
+ * stripped (and scripts/check-case-study-markers.mjs fails the build if an approved study has one).
+ */
+export function clean(text: string): string {
+  return showUnapproved ? text : text.replace(MARKER, "").trim();
+}
+
+/** clean() over a list, dropping entries that were only a marker. */
+export function cleanList(items: string[]): string[] {
+  return items.map(clean).filter((t) => t.length > 0);
 }

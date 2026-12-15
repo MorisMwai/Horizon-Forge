@@ -1,11 +1,11 @@
 import { ArrowRight } from "lucide-react";
 
-import { showUnapproved, visibleCaseStudies, visibleSmallerAutomations } from "@/lib/case-studies";
+import { clean, showUnapproved, visibleCaseStudies, visibleSmallerAutomationsNote } from "@/lib/case-studies";
 
 export default function Work() {
   const studies = visibleCaseStudies();
-  const smaller = visibleSmallerAutomations();
-  if (studies.length === 0 && smaller.length === 0) return null;
+  const smaller = visibleSmallerAutomationsNote();
+  if (studies.length === 0 && smaller === null) return null;
 
   return (
     <section id="work" aria-labelledby="work-heading" className="border-t border-border py-section">
@@ -35,7 +35,7 @@ export default function Work() {
                   </p>
                   <h3 className="mt-2 text-h3 font-semibold">{s.title}</h3>
                   <p className="mt-2 text-body text-muted-foreground">{s.summary}</p>
-                  <p className="mt-3 text-small text-muted-foreground">{s.status}</p>
+                  <p className="mt-3 text-small text-muted-foreground">{clean(s.status)}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-small font-medium text-primary">
                     Read the case study
                     <ArrowRight aria-hidden className="size-4 transition-transform duration-fast group-hover:translate-x-0.5" />
@@ -45,16 +45,7 @@ export default function Work() {
             ))}
           </ul>
 
-          {smaller.length > 0 ? (
-            <>
-              <h3 className="mt-12 font-mono text-label uppercase text-muted-foreground">Smaller automations</h3>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-body text-muted-foreground marker:text-border">
-                {smaller.map((a) => (
-                  <li key={a.text}>{a.text}</li>
-                ))}
-              </ul>
-            </>
-          ) : null}
+          {smaller ? <p className="mt-8 text-body text-muted-foreground">{smaller}</p> : null}
         </div>
       </div>
     </section>
