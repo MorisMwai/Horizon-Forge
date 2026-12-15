@@ -1,9 +1,6 @@
-"use client";
-
-import { navItems } from "@/data";
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Grid from "@/components/Grid";
-import { FloatingNav } from "@/components/ui/FloatingNav";
 import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Approach from "@/components/Approach";
@@ -11,31 +8,24 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="relative bg-black-100 flex justify-center items-center flex-col mx-auto sm:px-10 px-5 overflow-clip">
-      <div className="max-w-7xl w-full">
+    <>
+      <Header />
+      <main id="main" className="relative overflow-clip bg-background">
+        <div className="mx-auto max-w-content px-gutter">
+          <Hero />
+        </div>
 
-        {/* Floating Nav Component */}
-        <FloatingNav navItems={navItems} />
-
-        {/* Hero Component */}
-        <Hero />
-
-        {/* Bento Grid Component */}
-        <Grid />
-
-        {/* Certifications Component */}
-        <Certifications />
-
-        {/* My Experience Component */}
-        <Experience />
-
-        {/* My Approach Component */}
-        <Approach />
-
-        {/* Footer Component */}
-        <Footer />
-    
-      </div>
-    </main>
+        {/* Older sections, replaced one by one in the next pull requests. */}
+        <div className="mx-auto flex flex-col items-center justify-center px-5 sm:px-10">
+          <div className="w-full max-w-7xl">
+            <Grid />
+            <Certifications />
+            <Experience />
+            <Approach />
+            <Footer />
+          </div>
+        </div>
+      </main>
+    </>
   );
 }

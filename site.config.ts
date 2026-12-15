@@ -3,7 +3,7 @@
  * An empty string or null hides the related link on the page.
  */
 export const siteConfig = {
-  name: "Moris Wachira",
+  name: "Moris Mwai",
   title: "Senior Process Automation Engineer",
   location: "Nairobi, Kenya",
   /** Public site URL. Set NEXT_PUBLIC_SITE_URL in Vercel when a custom domain is added. */

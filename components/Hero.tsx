@@ -1,53 +1,46 @@
-import React from "react";
-import { TextGenerateEffect } from "./ui/TextGenerateEffect";
-import MagicButton from "./ui/MagicButton";
-import { Boxes } from "./ui/background-boxes";
-import { FaAngleDoubleDown } from "react-icons/fa";
-import { Spotlight } from "@/components/ui/spotlight-new"
+import { ArrowDown, Mail } from "lucide-react";
 
-const Hero = () => {
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/site.config";
+
+export default function Hero() {
   return (
-    <div className="pb-20 pt-28">
-      {/* Spotlight background effect */}
-      <div>
-        <Spotlight />
-      </div>
+    <section id="top" aria-labelledby="hero-heading" className="py-section">
+      <p className="font-mono text-label uppercase text-muted-foreground">
+        {siteConfig.title} · {siteConfig.location}
+      </p>
 
-      {/* Background Boxes */}
-      <div className="h-screen absolute w-full overflow-hidden dark:bg-black-100 bg-white flex items-center justify-center rounded-lg top-0 left-0">
-        <div className="absolute inset-0 w-full h-screen dark:bg-black-100 bg-white z-20 [mask-image:radial-gradient(transparent,white)] pointer-events-none flex items-center justify-center" />
+      <h1 id="hero-heading" className="mt-4 text-display text-foreground">
+        {siteConfig.name}
+      </h1>
 
-        <Boxes />
-      </div>
+      <p className="mt-6 max-w-2xl text-h3 font-normal text-muted-foreground">
+        Bots are the easy part. I design the automation systems around them, so the work
+        keeps running when the process changes.
+      </p>
 
-      {/* Heading wrapper */}
-      <div className="flex justify-center relative my-20 z-10">
-        <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
-          <h2 className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
-          Transforming Ideas into Automated Excellence
-          </h2>
-
-          {/* Add Text Generate Effect component */}
-          <TextGenerateEffect
-            className="text-center text-[40px] md:text-5xl lg:text-6xl"
-            words="Crafting Intelligent and Scalable Automation Solutions"
-          />
-
-          <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-            Hi, I&apos;m Moris, a Senior Process Automation Engineer based in Kenya.
-          </p>
-
-          <a href="#about">
-            <MagicButton
-              title="Dive In"
-              icon={<FaAngleDoubleDown />}
-              position="right"
-            />
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Button asChild size="lg">
+          <a href={`mailto:${siteConfig.contact.email}`}>
+            <Mail aria-hidden="true" />
+            Get in touch
           </a>
-        </div>
+        </Button>
+        {siteConfig.links.cv ? (
+          <Button asChild size="lg" variant="outline">
+            <a href={siteConfig.links.cv} download>
+              Download CV
+            </a>
+          </Button>
+        ) : (
+          <Button asChild size="lg" variant="outline">
+            <a href="#experience">
+              <ArrowDown aria-hidden="true" />
+              See my experience
+            </a>
+          </Button>
+        )}
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Hero;
+}

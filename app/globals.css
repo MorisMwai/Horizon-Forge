@@ -42,8 +42,8 @@
     --flow-label: 222 22% 11%;
 
     /* Type */
-    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --text-display: clamp(2.5rem, 2rem + 2.5vw, 4rem);
     --text-h1: clamp(2rem, 1.6rem + 2vw, 3rem);
     --text-h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
@@ -116,6 +116,10 @@
   }
   button {
     @apply active:outline-none;
+  }
+  /* Keep anchored sections clear of the sticky header. */
+  [id] {
+    scroll-margin-top: 5rem;
   }
 }
 
