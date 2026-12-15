@@ -75,11 +75,48 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        flow: {
+          node: "hsl(var(--flow-node))",
+          "node-border": "hsl(var(--flow-node-border))",
+          line: "hsl(var(--flow-line))",
+          highlight: "hsl(var(--flow-highlight))",
+          label: "hsl(var(--flow-label))",
+        },
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
+      },
+      fontSize: {
+        display: ["var(--text-display)", { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "600" }],
+        h1: ["var(--text-h1)", { lineHeight: "1.1", letterSpacing: "-0.015em", fontWeight: "600" }],
+        h2: ["var(--text-h2)", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+        h3: ["var(--text-h3)", { lineHeight: "1.3", fontWeight: "600" }],
+        body: ["var(--text-body)", { lineHeight: "1.65" }],
+        small: ["var(--text-small)", { lineHeight: "1.5" }],
+        label: ["var(--text-label)", { lineHeight: "1.4", letterSpacing: "0.06em" }],
+      },
+      spacing: {
+        section: "var(--space-section)",
+        gutter: "var(--gutter)",
+        stack: "var(--space-stack)",
+      },
+      maxWidth: {
+        content: "var(--container-max)",
+      },
+      transitionDuration: {
+        fast: "var(--duration-fast)",
+        base: "var(--duration-base)",
+        slow: "var(--duration-slow)",
+      },
+      transitionTimingFunction: {
+        out: "var(--ease-out)",
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        xl: "calc(var(--radius) + 4px)",
       },
       keyframes: {
         "accordion-down": {

@@ -1,3 +1,5 @@
+import { siteConfig } from "@/site.config";
+
 // Data for the grid section
 export const navItems = [
   { name: "About", link: "#about" },
@@ -221,13 +223,13 @@ export const socialMedia = [
     id: 1,
     name: "GitHub",
     img: "/git.svg",
-    link: "https://github.com/MorisMwai"
+    link: siteConfig.links.github
   },
 
   {
     id: 2,
     name: "LinkedIn",
     img: "/link.svg",
-    link: "https://www.linkedin.com/in/moris-m/"
+    link: siteConfig.links.linkedin
   },
 ];
