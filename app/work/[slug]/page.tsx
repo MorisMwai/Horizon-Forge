@@ -29,8 +29,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = visibleCaseStudies().find((s) => s.slug === slug);
   if (!study) return {};
   return {
-    title: `${study.title} | ${siteConfig.name}`,
+    title: study.title,
     description: study.summary,
+    alternates: { canonical: `/work/${study.slug}` },
+    openGraph: {
+      title: study.title,
+      description: study.summary,
+      url: `/work/${study.slug}`,
+      type: "article",
+      siteName: siteConfig.name,
+      // A page-level openGraph replaces the root one, so the shared image is named again here.
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: `${siteConfig.name}, ${siteConfig.title}` }],
+    },
     // Unapproved studies only exist on preview builds; keep them out of search either way.
     robots: study.approved ? undefined : { index: false, follow: false },
   };

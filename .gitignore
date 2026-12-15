@@ -39,3 +39,7 @@ next-env.d.ts
 # editor settings
 .idea/
 .vscode/
+
+# Lighthouse CI output
+/lhci-report
+/.lighthouseci
