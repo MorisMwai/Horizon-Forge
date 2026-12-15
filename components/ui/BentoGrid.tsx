@@ -3,6 +3,7 @@
 
 import { cn } from "@/utils/cn";
 import { BackgroundGradientAnimation } from "./GradientBg";
+import { siteConfig } from "@/site.config";
 import { GlobeDemo } from "./GridGlobe";
 import { useState } from "react";
 import dynamic from "next/dynamic";
@@ -55,7 +56,7 @@ export const BentoGridItem = ({
 
   // Function to manage the copying of the email
   const handleCopy = () => {
-    navigator.clipboard.writeText('mwaimoris@gmail.com');
+    navigator.clipboard.writeText(siteConfig.contact.email);
     setCopied(true);
   }
 

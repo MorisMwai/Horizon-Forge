@@ -3,66 +3,107 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Design tokens. Every colour is an HSL triplet consumed as hsl(var(--x)).
+   * Components and illustrations read these; none hard-code colours.
+   * Run `npm run check:contrast` after changing any colour.
+   */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-
+    /* Surfaces and text */
+    --background: 40 20% 98%;
+    --foreground: 222 22% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-
+    --card-foreground: 222 22% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    --popover-foreground: 222 22% 11%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 9% 36%;
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    /* Brand and states */
+    --primary: 173 80% 24%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 222 22% 11%;
+    --accent: 173 45% 92%;
+    --accent-foreground: 173 80% 18%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
+    /* Lines and focus */
+    --border: 220 13% 86%;
+    --input: 220 9% 52%;
+    --ring: 173 80% 28%;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    /* Flow diagrams */
+    --flow-node: 0 0% 100%;
+    --flow-node-border: 220 9% 52%;
+    --flow-line: 220 9% 52%;
+    --flow-highlight: 173 80% 24%;
+    --flow-label: 222 22% 11%;
 
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    /* Type */
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --text-display: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+    --text-h1: clamp(2rem, 1.6rem + 2vw, 3rem);
+    --text-h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+    --text-h3: 1.25rem;
+    --text-body: 1rem;
+    --text-small: 0.875rem;
+    --text-label: 0.75rem;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    /* Space and layout */
+    --container-max: 72rem;
+    --gutter: clamp(1.25rem, 4vw, 2rem);
+    --space-section: clamp(4rem, 3rem + 5vw, 7rem);
+    --space-stack: 1.5rem;
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
+    /* Shape */
+    --radius: 0.625rem;
 
-    --radius: 0.5rem;
+    /* Motion: CSS only, transform and opacity, nothing loops */
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-slow: 300ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 222 24% 7%;
+    --foreground: 220 20% 93%;
+    --card: 222 20% 10%;
+    --card-foreground: 220 20% 93%;
+    --popover: 222 20% 10%;
+    --popover-foreground: 220 20% 93%;
+    --muted: 222 16% 16%;
+    --muted-foreground: 220 10% 68%;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --primary: 172 66% 50%;
+    --primary-foreground: 222 24% 7%;
+    --secondary: 222 16% 16%;
+    --secondary-foreground: 220 20% 93%;
+    --accent: 173 40% 16%;
+    --accent-foreground: 172 66% 72%;
+    --destructive: 0 70% 62%;
+    --destructive-foreground: 222 24% 7%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --border: 222 14% 20%;
+    --input: 220 9% 46%;
+    --ring: 172 66% 50%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+    --flow-node: 222 20% 10%;
+    --flow-node-border: 220 9% 46%;
+    --flow-line: 220 9% 46%;
+    --flow-highlight: 172 66% 50%;
+    --flow-label: 220 20% 93%;
+  }
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0ms;
+      --duration-base: 0ms;
+      --duration-slow: 0ms;
+    }
   }
 }
 

@@ -2,6 +2,7 @@ import React from 'react'
 import MagicButton from './ui/MagicButton'
 import { FaLocationArrow } from 'react-icons/fa6'
 import { socialMedia } from '@/data'
+import { siteConfig } from '@/site.config'
 
 const Footer = () => {
   return (
@@ -20,7 +21,7 @@ const Footer = () => {
             </h1>
             <p className='text-white-200 md:mt-10 my-5 text-center'>Contact me to discover how intelligent automation and cutting-edge software solutions can transform your business.</p>
 
-            <a href="mailto:mwaimoris@gmail.com">
+            <a href={`mailto:${siteConfig.contact.email}`}>
                 <MagicButton
                     title='Get in Touch'
                     icon={<FaLocationArrow />}

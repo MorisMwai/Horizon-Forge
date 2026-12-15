@@ -33,10 +33,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
 
-        {/* shadcn add ThemeProvider to the root layout */}
+        {/* Dark stays the default until the header and theme toggle land.
+            next-themes sets the class before first paint, so there is no flash. */}
         <ThemeProvider
             attribute="class"
             defaultTheme="dark"
@@ -51,8 +52,6 @@ export default function RootLayout({
           mode={'production'}
           debug={false} 
         />
-
-        {/* To do: Add a mode toggle */}
       </body>
     </html>
   );
