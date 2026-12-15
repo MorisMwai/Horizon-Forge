@@ -21,6 +21,8 @@ export type Variant = {
   status: string;
 };
 
+export type FlowStep = { step: string; detail: string };
+
 export type CaseStudy = {
   slug: string;
   approved: boolean;
@@ -41,8 +43,11 @@ export type CaseStudy = {
   variants?: { intro: string; items: Variant[] };
   stack: string[];
   outcomes: Outcome[];
-  /** 5 to 7 steps, synthetic labels only. */
-  flow: string[];
+  /**
+   * 5 to 7 steps, synthetic labels only. `detail` is shown under the diagram for the active step
+   * and is drawn from the study text above; it must not add facts the study does not state.
+   */
+  flow: FlowStep[];
 };
 
 export const showUnapproved =
@@ -99,13 +104,13 @@ export const caseStudies: CaseStudy[] = [
       { text: "On evaluation sets: field extraction 91% to 99% depending on document type, classification about 98%, splitting about 99%.", source: "measured" },
     ],
     flow: [
-      "Claim file uploaded",
-      "API trigger starts a robot",
-      "Language and page checks",
-      "Digitise, classify and split",
-      "Extract fields",
-      "Write results",
-      "Portal reads the outcome",
+      { step: "Claim file uploaded", detail: "A claim file comes in through the claims portal, which a separate engineer built." },
+      { step: "API trigger starts a robot", detail: "The portal calls an API trigger, which starts one unattended UiPath job per uploaded file." },
+      { step: "Language and page checks", detail: "Documents that are not in English, too large, mismatched or unidentified get their own status codes instead of failing silently." },
+      { step: "Digitise, classify and split", detail: "The job digitises the file, then classifies it and splits it into separate documents." },
+      { step: "Extract fields", detail: "Trained document models read the fields. Low-confidence fields are flagged for human review." },
+      { step: "Write results", detail: "Results go to PostgreSQL. A failure in one document segment does not stop the rest of the job." },
+      { step: "Portal reads the outcome", detail: "The portal is told the outcome through a callback. Failed callbacks go to a dead-letter table." },
     ],
   },
   {
@@ -198,13 +203,13 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcomes: [],
     flow: [
-      "Statements arrive by email",
-      "Ingest and skip duplicates",
-      "Load the day's records",
-      "Check every channel arrived",
-      "Match, with fallback where allowed",
-      "Publish reports and alerts",
-      "Team resolves exceptions",
+      { step: "Statements arrive by email", detail: "A scheduled Python job collects statement files from a shared mailbox." },
+      { step: "Ingest and skip duplicates", detail: "Files are cleaned and stored in SQL Server, and a file that was already loaded is skipped." },
+      { step: "Load the day's records", detail: "The day's records come from the data warehouse and are cleaned the same way." },
+      { step: "Check every channel arrived", detail: "On the incoming variant, a per-channel guard holds records back when that channel's statement has not arrived." },
+      { step: "Match, with fallback where allowed", detail: "Matching runs in the database. Outbound payments fall back to customer number and amount; incoming payments match on reference only." },
+      { step: "Publish reports and alerts", detail: "Results go out as Excel reports and email summaries on SharePoint. Any run failure sends an email alert." },
+      { step: "Team resolves exceptions", detail: "Unmatched items are reported the same day and stay visible until a person resolves them." },
     ],
   },
   {
@@ -256,13 +261,13 @@ export const caseStudies: CaseStudy[] = [
       { text: "Consolidated report: first phases built; in testing about half of the accounts in scope had data available.", source: "measured" },
     ],
     flow: [
-      "Statement uploaded",
-      "Filed and job queued",
-      "Scheduler picks up the job",
-      "Pull cashbook and ledger balances",
-      "Match transactions",
-      "Flag outstanding items",
-      "Report sent, status updated",
+      { step: "Statement uploaded", detail: "Reconcilers upload a bank statement through a low-code app." },
+      { step: "Filed and job queued", detail: "A workflow files the statement and queues a job. Status lists track each submission." },
+      { step: "Scheduler picks up the job", detail: "A scheduled Python engine picks up the queued job." },
+      { step: "Pull cashbook and ledger balances", detail: "It pulls cashbook and ledger data from an ERP and a legacy ledger, each with its own balance window." },
+      { step: "Match transactions", detail: "Transactions are matched, and manual clears from earlier runs are reapplied." },
+      { step: "Flag outstanding items", detail: "Unmatched items carry forward as outstanding. Known edge cases go to manual review." },
+      { step: "Report sent, status updated", detail: "The engine writes an Excel report and an email summary, and the submission's status is updated." },
     ],
   },
   {
@@ -316,13 +321,13 @@ export const caseStudies: CaseStudy[] = [
       { text: "Construction starts became easier to see by location and date.", source: "qualitative" },
     ],
     flow: [
-      "Extract operational data",
-      "Transform and reconcile in SQL",
-      "Build datasets at the right grain",
-      "Load into Power BI",
-      "Apply relationships and DAX measures",
-      "Present interactive reports",
-      "Drill through to the records",
+      { step: "Extract operational data", detail: "SQL Server is the main source, with large transactional datasets across sales, construction, model offerings and parts usage." },
+      { step: "Transform and reconcile in SQL", detail: "SQL queries combine current and historical model records and handle nulls, unmatched records and differences between source systems." },
+      { step: "Build datasets at the right grain", detail: "Zero-safe datasets start from every offering combination, so a combination with no sales still shows up." },
+      { step: "Load into Power BI", detail: "Power BI reads the prepared datasets through purpose-built tables." },
+      { step: "Apply relationships and DAX measures", detail: "The semantic model relates the tables, and DAX measures do the calculations." },
+      { step: "Present interactive reports", detail: "Reports show models, sales and parts usage, with Power Apps and Power Automate adding interaction and workflow." },
+      { step: "Drill through to the records", detail: "Dedicated detail datasets support drillthrough, for example into active takeoff usage for parts." },
     ],
   },
   {
@@ -372,13 +377,13 @@ export const caseStudies: CaseStudy[] = [
       { text: "M-Pesa is planned as a payment method. Payments are not built yet." },
     ],
     flow: [
-      "Paste the coupon",
-      "Review the parsed games",
-      "Match games to the sports data API",
-      "Collect odds, remove the margin",
-      "Suggest lines",
-      "Lock at entry close",
-      "Score locked lines against results",
+      { step: "Paste the coupon", detail: "Users paste a coupon from a bookmaker page. Pasting, not scraping, respects the bookmaker's terms." },
+      { step: "Review the parsed games", detail: "A misread paste is shown for review before anything is saved." },
+      { step: "Match games to the sports data API", detail: "Each parsed game is matched to a sports data API." },
+      { step: "Collect odds, remove the margin", detail: "A scheduled job collects odds and removes the bookmaker margin. Games without API odds use prices typed in from the coupon." },
+      { step: "Suggest lines", detail: "The app suggests at most seven combinations and makes no winning claims." },
+      { step: "Lock at entry close", detail: "Predictions and lines are frozen when entries close, so the track record cannot be changed afterwards." },
+      { step: "Score locked lines against results", detail: "Results and payouts entered after the games score the locked lines in a track record." },
     ],
   },
 ];

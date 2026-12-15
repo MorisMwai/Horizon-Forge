@@ -2,10 +2,15 @@ import { ArrowDown, Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/site.config";
+import { HeroFlow } from "@/components/HeroFlow";
 
 export default function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-heading" className="py-section">
+    <section
+      id="top"
+      aria-labelledby="hero-heading"
+      className="flex flex-col justify-center py-section md:min-h-[calc(100svh-4rem)]"
+    >
       <p className="font-mono text-label uppercase text-muted-foreground">
         {siteConfig.title} · {siteConfig.location}
       </p>
@@ -18,6 +23,8 @@ export default function Hero() {
         Bots are the easy part. I design the automation systems around them, so the work
         keeps running when the process changes.
       </p>
+
+      <HeroFlow />
 
       <div className="mt-10 flex flex-wrap gap-3">
         <Button asChild size="lg">

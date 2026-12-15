@@ -33,7 +33,9 @@ export default function Work() {
                     {s.setting}
                     {!s.approved ? " · awaiting sign-off" : null}
                   </p>
-                  <h3 className="mt-2 text-h3 font-semibold">{s.title}</h3>
+                  <h3 className="mt-2 text-h3 font-semibold" style={{ viewTransitionName: `study-${s.slug}` }}>
+                    {s.title}
+                  </h3>
                   <p className="mt-2 text-body text-muted-foreground">{s.summary}</p>
                   <p className="mt-3 text-small text-muted-foreground">{clean(s.status)}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-small font-medium text-primary">

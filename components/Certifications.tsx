@@ -31,7 +31,7 @@ export default function Certifications() {
                 href={c.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-6 items-center gap-1.5 self-start text-small font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                className="mt-4 inline-flex min-h-6 items-center gap-1.5 self-start text-small font-medium text-primary underline-offset-4 transition-colors duration-fast hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
                 Verify<span className="sr-only"> {c.name} (opens in a new tab)</span>
                 <ExternalLink aria-hidden className="size-3.5" />

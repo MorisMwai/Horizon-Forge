@@ -125,3 +125,46 @@
     scroll-margin-top: 5rem;
   }
 }
+
+@layer base {
+  /* One focus indicator for every link and button that does not draw its own ring. */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: calc(var(--radius) - 4px);
+  }
+  /* Sections focused by script (after a menu jump) are a starting point, not a control. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* One-shot scroll reveal. Content is visible by default; components/ScrollReveal.tsx only adds
+   `reveal-pending` to sections still below the fold, and only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .reveal-pending.reveal-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+  }
+}
+
+/* Cross-document view transitions between the home page and case studies (progressive
+   enhancement: browsers without support just navigate). Off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: var(--duration-slow);
+    animation-timing-function: var(--ease-out);
+  }
+}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import Header from "@/components/Header";
@@ -81,20 +80,24 @@ export default async function CaseStudyPage({ params }: Props) {
       <Header />
       <main id="main" className="bg-background">
         <article className="mx-auto max-w-content px-gutter py-section">
-          <Link
+          {/* A full page load (not next/link) so the browser can run a cross-document view transition. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a
             href="/#work"
             className="inline-flex items-center gap-1.5 rounded-sm text-small text-muted-foreground transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowLeft aria-hidden className="size-4" />
             All work
-          </Link>
+          </a>
 
           <header className="mt-8 max-w-3xl">
             <p className="font-mono text-label uppercase text-muted-foreground">
               {study.setting}
               {!study.approved ? " · awaiting sign-off" : null}
             </p>
-            <h1 className="mt-3 text-h1 font-semibold tracking-tight">{study.title}</h1>
+            <h1 className="mt-3 text-h1 font-semibold tracking-tight" style={{ viewTransitionName: `study-${study.slug}` }}>
+              {study.title}
+            </h1>
             <p className="mt-4 text-h3 font-normal text-muted-foreground">{study.summary}</p>
             <dl className="mt-6 grid gap-4 text-small sm:grid-cols-2">
               <div>
