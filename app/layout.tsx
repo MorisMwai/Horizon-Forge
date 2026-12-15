@@ -48,11 +48,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={`${plexSans.variable} ${plexMono.variable}`}>
       <body className="font-sans antialiased">
 
-        {/* Dark stays the default until the header and theme toggle land.
+        {/* Follows the system setting until the visitor picks a theme.
             next-themes sets the class before first paint, so there is no flash. */}
         <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme="system"
             enableSystem
             disableTransitionOnChange
           >

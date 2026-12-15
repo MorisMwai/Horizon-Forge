@@ -3,6 +3,7 @@ import Link from "next/link";
 import { navItems } from "@/data";
 import { siteConfig } from "@/site.config";
 import { MobileNav } from "@/components/MobileNav";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default function Header() {
   return (
@@ -36,7 +37,10 @@ export default function Header() {
           </ul>
         </nav>
 
-        <MobileNav items={navItems} />
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <MobileNav items={navItems} />
+        </div>
       </div>
     </header>
   );
