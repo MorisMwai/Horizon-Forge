@@ -1,6 +1,6 @@
 # moriscode
 
-Personal site of Moris Wachira, Senior Process Automation Engineer. Live at [moriscode.vercel.app](https://moriscode.vercel.app).
+Personal site of Moris Mwai, Senior Process Automation Engineer. Live at [moriscode.vercel.app](https://moriscode.vercel.app).
 
 The site is being rebuilt in small pull requests. Until that work lands, some sections still use the original effect components in `components/ui/`.
 
