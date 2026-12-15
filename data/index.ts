@@ -70,41 +70,6 @@ export const gridItems = [
   },
 ];
 
-export const projects = [
-  {
-    id: 1,
-    title: "Coming very soon!",
-    des: "Exploration",
-    img: "/p1.svg",
-    iconLists: ["/re.svg", "/tail.svg", "/ts.svg", "/three.svg", "/fm.svg"],
-    link: "https://github.com/MorisMwai",
-  },
-  {
-    id: 2,
-    title: "Coming very soon!",
-    des: "AI Agents Overview",
-    img: "/p2.svg",
-    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/stream.svg", "/c.svg"],
-    link: "https://github.com/MorisMwai",
-  },
-  {
-    id: 3,
-    title: "Coming very soon!",
-    des: "Under construction",
-    img: "/p3.svg",
-    iconLists: ["/re.svg", "/tail.svg", "/ts.svg", "/three.svg", "/c.svg"],
-    link: "https://github.com/MorisMwai",
-  },
-  {
-    id: 4,
-    title: "Coming very soon!",
-    des: "Under Development",
-    img: "/p4.svg",
-    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/three.svg", "/gsap.svg"],
-    link: "https://github.com/MorisMwai",
-  },
-];
-
 export const certifications = [
   {
     descr: "Validates foundational AWS Cloud knowledge for any industry role.",
