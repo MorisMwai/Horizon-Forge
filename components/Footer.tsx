@@ -30,7 +30,10 @@ const Footer = () => {
         </div>
 
         <div className='flex mt-13 md:flex-row flex-col justify-between items-center'>
-            <p className='md:text-base text-sm md:font-normal font-light'>Copyright © {new Date().getFullYear()} Moris</p>
+            <div className='max-w-2xl'>
+                <p className='md:text-base text-sm md:font-normal font-light'>Copyright © {new Date().getFullYear()} {siteConfig.name}</p>
+                <p className='mt-2 text-xs text-muted-foreground'>{siteConfig.trademarkNotice}</p>
+            </div>
 
             <div className='flex items-center md:gap-3 gap-6 mt-2'>
                 {socialMedia.map((profile) => (
