@@ -14,11 +14,26 @@ export const siteConfig = {
   links: {
     linkedin: "https://www.linkedin.com/in/moris-m/",
     github: "https://github.com/MorisMwai",
-    /** Path under public/, e.g. "/moris-wachira-cv.pdf". Null until the file is added. */
+    /** Path under public/, e.g. "/moris-mwai-cv.pdf". Null until the file is added. */
     cv: null as string | null,
     /** Optional. Leave empty to hide the Upwork link. */
     upwork: "",
   },
+  /**
+   * Shown as text labels, all with the same treatment. Microsoft's trademark guidelines
+   * do not allow its logos without a licence, so no vendor logos are used.
+   */
+  tools: [
+    "UiPath",
+    "Microsoft Power Platform",
+    "Python",
+    "Microsoft Azure",
+    "AWS",
+    "Microsoft SQL Server",
+  ],
+  /** Footer notice for the product names above. Update it when the tools list changes. */
+  trademarkNotice:
+    "UiPath is a trademark of UiPath Inc. Microsoft, Azure, Power Platform and SQL Server are trademarks of the Microsoft group of companies. AWS is a trademark of Amazon.com, Inc. or its affiliates. Python is a trademark of the Python Software Foundation. This site is not affiliated with or endorsed by any of them.",
 } as const;
 
 export type SiteConfig = typeof siteConfig;
