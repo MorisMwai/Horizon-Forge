@@ -15,8 +15,8 @@ export default function Hero() {
       </h1>
 
       <p className="mt-6 max-w-2xl text-h3 font-normal text-muted-foreground">
-        I design and build automation that takes repetitive, error-prone work off finance and
-        operations teams, mainly with UiPath, Microsoft Power Platform and Python.
+        Bots are the easy part. I design the automation systems around them, so the work
+        keeps running when the process changes.
       </p>
 
       <div className="mt-10 flex flex-wrap gap-3">
