@@ -21,6 +21,10 @@ export default function About() {
             before the build: what should be a bot and what should be an API call, where a person
             stays in the loop, and how the whole thing is monitored once it is live.
           </p>
+          <p>
+            I use AI coding assistants for drafting and scaffolding. I own the design decisions,
+            review and testing.
+          </p>
         </div>
       </div>
 
