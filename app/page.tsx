@@ -4,7 +4,6 @@ import { navItems } from "@/data";
 import Hero from "@/components/Hero";
 import Grid from "@/components/Grid";
 import { FloatingNav } from "@/components/ui/FloatingNav";
-import Projects from "@/components/Projects";
 import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Approach from "@/components/Approach";
@@ -23,9 +22,6 @@ export default function Home() {
 
         {/* Bento Grid Component */}
         <Grid />
-
-        {/* Recent Projects Component */}
-        <Projects />
 
         {/* Certifications Component */}
         <Certifications />

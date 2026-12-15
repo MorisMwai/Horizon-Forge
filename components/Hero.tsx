@@ -34,7 +34,7 @@ const Hero = () => {
           />
 
           <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl">
-            Hi, I&apos;m Moris, an RPA Engineer based in Kenya.
+            Hi, I&apos;m Moris, a Senior Process Automation Engineer based in Kenya.
           </p>
 
           <a href="#about">

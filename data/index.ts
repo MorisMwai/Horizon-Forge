@@ -1,7 +1,6 @@
 // Data for the grid section
 export const navItems = [
   { name: "About", link: "#about" },
-  { name: "Projects", link: "#projects" },
   { name: "Certifications", link: "#certifications" },
   { name: "Experience", link: "#experience" },
   { name: "Contact", link: "#contact" },
