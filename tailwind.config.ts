@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config = {
   darkMode: ["class"],
@@ -91,6 +92,13 @@ const config = {
       transitionTimingFunction: {
         out: "var(--ease-out)",
       },
+      keyframes: {
+        "draw-x": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
+        "rise-in": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -99,7 +107,14 @@ const config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // `js:` and `no-js:` follow the class that app/layout.tsx sets on <html> before first paint.
+    plugin(({ addVariant }) => {
+      addVariant("js", ".js &");
+      addVariant("no-js", "html:not(.js) &");
+    }),
+  ],
 } satisfies Config;
 
 export default config;

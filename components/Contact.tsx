@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 
 import { siteConfig } from "@/site.config";
+import { CopyEmail } from "@/components/CopyEmail";
 
 type ContactLink = { label: string; href: string; detail: string; external: boolean };
 
@@ -37,15 +38,18 @@ export default function Contact() {
             GitHub are below.
           </p>
 
-          <a href={`mailto:${email}`} className={`${linkClass} mt-6`}>
-            <span className="flex min-w-0 items-center gap-3">
-              <Mail aria-hidden className="size-4 shrink-0 text-primary" />
-              <span className="min-w-0">
-                <span className="block text-small font-medium">Email me</span>
-                <span className="block truncate font-mono text-label text-muted-foreground">{email}</span>
+          <div className="mt-6 flex gap-3">
+            <a href={`mailto:${email}`} className={`${linkClass} min-w-0 flex-1`}>
+              <span className="flex min-w-0 items-center gap-3">
+                <Mail aria-hidden className="size-4 shrink-0 text-primary" />
+                <span className="min-w-0">
+                  <span className="block text-small font-medium">Email me</span>
+                  <span className="block truncate font-mono text-label text-muted-foreground">{email}</span>
+                </span>
               </span>
-            </span>
-          </a>
+            </a>
+            <CopyEmail email={email} />
+          </div>
 
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {contactLinks().map((l) => (
