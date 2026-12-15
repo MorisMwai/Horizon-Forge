@@ -6,7 +6,7 @@ import { cn } from "@/utils/cn";
 export function LampDemo() {
   return (
     <LampContainer>
-      <motion.h1
+      <motion.h2
         initial={{ opacity: 0.5, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{
@@ -21,7 +21,7 @@ export function LampDemo() {
       >
         <span className="text-purple">My</span> 
         <span className="text-blue-100"> Work Experien</span><span className="text-blue-200 md:text-black-300">ce</span>
-      </motion.h1>
+      </motion.h2>
     </LampContainer>
   );
 }

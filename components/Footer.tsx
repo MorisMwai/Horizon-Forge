@@ -16,9 +16,9 @@ const Footer = () => {
         </div>
 
         <div className='flex flex-col items-center top-[30%] translate-y-[-30%]'>
-            <h1 className='heading lg:max-w-[45vw]'>
+            <h2 className='heading lg:max-w-[45vw]'>
                 Ready to Elevate <span className='text-purple'>Your Processes</span> with Intelligent Automation?
-            </h1>
+            </h2>
             <p className='text-white-200 md:mt-10 my-5 text-center'>Contact me to discover how intelligent automation and cutting-edge software solutions can transform your business.</p>
 
             <a href={`mailto:${siteConfig.contact.email}`}>

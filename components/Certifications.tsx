@@ -6,10 +6,10 @@ import { companies } from '@/data'
 const Certifications = () => {
   return (
     <div className='py-20 -mt-10' id='certifications'>
-        <h1 className='text-center text-4xl md:text-5xl font-bold tracking-tight heading top-[50%] translate-y-[-50%]'>
+        <h2 className='text-center text-4xl md:text-5xl font-bold tracking-tight heading top-[50%] translate-y-[-50%]'>
             Proven Expertise: {' '}
             <span className='text-purple'>Certifications</span>
-        </h1>
+        </h2>
         <p className="text-center text-neutral-400 max-w-xl mx-auto mt-4 text-sm">
             These certifications validate hands-on expertise in automation, cloud, and software engineering.
         </p>

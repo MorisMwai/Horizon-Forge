@@ -1,29 +1,41 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from '@vercel/analytics/react';
 
-const inter = Inter({ subsets: ["latin"] });
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+  title: "Moris Wachira | Senior Process Automation Engineer & RPA Developer",
   description:
-    "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+    "Portfolio of Moris Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
   openGraph: {
-    title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+    title: "Moris Wachira | Senior Process Automation Engineer & RPA Developer",
     description:
-      "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+      "Portfolio of Moris Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
     url: "https://moriscode.vercel.app/",
-    siteName: "Moris Mwai Portfolio",
+    siteName: "Moris Wachira",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+    title: "Moris Wachira | Senior Process Automation Engineer & RPA Developer",
     description:
-      "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+      "Portfolio of Moris Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
   },
 };
 
@@ -33,8 +45,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html lang="en" suppressHydrationWarning className={`${plexSans.variable} ${plexMono.variable}`}>
+      <body className="font-sans antialiased">
 
         {/* Dark stays the default until the header and theme toggle land.
             next-themes sets the class before first paint, so there is no flash. */}
