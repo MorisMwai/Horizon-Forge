@@ -1,10 +1,16 @@
 import { siteConfig } from "@/site.config";
 
+import { visibleCaseStudies, visibleSmallerAutomations } from "@/lib/case-studies";
+
+const hasWork = visibleCaseStudies().length > 0 || visibleSmallerAutomations().length > 0;
+
+/** Links are root-relative so they also work from the case study pages. */
 export const navItems = [
-  { name: "About", link: "#about" },
-  { name: "Experience", link: "#experience" },
-  { name: "Certifications", link: "#certifications" },
-  { name: "Contact", link: "#contact" },
+  { name: "About", link: "/#about" },
+  ...(hasWork ? [{ name: "Work", link: "/#work" }] : []),
+  { name: "Experience", link: "/#experience" },
+  { name: "Certifications", link: "/#certifications" },
+  { name: "Contact", link: "/#contact" },
 ];
 
 export type Role = {

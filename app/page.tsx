@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Work from "@/components/Work";
 import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Approach from "@/components/Approach";
@@ -14,6 +15,7 @@ export default function Home() {
         <div className="mx-auto max-w-content px-gutter">
           <Hero />
           <About />
+          <Work />
           <Experience />
           <Certifications />
         </div>

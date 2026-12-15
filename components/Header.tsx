@@ -13,7 +13,7 @@ export default function Header() {
       </a>
       <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-gutter">
         <a
-          href="#top"
+          href="/#top"
           className="font-mono text-small font-medium tracking-tight text-foreground transition-colors duration-fast hover:text-primary"
         >
           {siteConfig.name}
