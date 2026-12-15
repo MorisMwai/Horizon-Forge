@@ -14,13 +14,13 @@ export default function Home() {
         <div className="mx-auto max-w-content px-gutter">
           <Hero />
           <About />
+          <Experience />
+          <Certifications />
         </div>
 
         {/* Older sections, replaced one by one in the next pull requests. */}
         <div className="mx-auto flex flex-col items-center justify-center px-5 sm:px-10">
           <div className="w-full max-w-7xl">
-            <Certifications />
-            <Experience />
             <Approach />
             <Footer />
           </div>

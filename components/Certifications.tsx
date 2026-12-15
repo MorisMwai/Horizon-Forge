@@ -1,47 +1,37 @@
-import React from 'react'
-import { InfiniteMovingCards } from './ui/InfiniteMovingCards'
-import { certifications } from '@/data'
-import { companies } from '@/data'
+import { ExternalLink } from "lucide-react";
 
-const Certifications = () => {
+import { certifications } from "@/data";
+
+export default function Certifications() {
   return (
-    <div className='py-20 -mt-10' id='certifications'>
-        <h2 className='text-center text-4xl md:text-5xl font-bold tracking-tight heading top-[50%] translate-y-[-50%]'>
-            Proven Expertise: {' '}
-            <span className='text-purple'>Certifications</span>
+    <section id="certifications" aria-labelledby="certifications-heading" className="border-t border-border py-section">
+      <div className="grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+        <h2 id="certifications-heading" className="text-h2 font-semibold tracking-tight">
+          Certifications
         </h2>
-        <p className="text-center text-neutral-400 max-w-xl mx-auto mt-4 text-sm">
-            These certifications validate hands-on expertise in automation, cloud, and software engineering.
-        </p>
 
-
-        {/* Certification cards */}
-        <div className='flex flex-col items-center max-lg:mt-10'>
-            <InfiniteMovingCards 
-                items={certifications}
-                direction='right'
-                speed='slow'
-            />
-
-            <div className='flex flex-wrap items-center justify-center gap-4 md:gap-16 max-lg:mt-10'>
-                {companies.map(({id, img, name, nameImg}) => (
-                    <div key={id} className='flex md:max-w-60 max-w-32 gap-2'>
-                        <img 
-                            src={img} 
-                            alt={name}
-                            className='md:w-20 w-10 grayscale hover:grayscale-0 transition-all duration-300'
-                         />
-                        {/* <img 
-                            src={nameImg} 
-                            alt={name}
-                            className='md:w-24 w-20'
-                         /> */}
-                    </div>
-                ))}
-            </div>
-        </div>
-    </div>
-  )
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {certifications.map((c) => (
+            <li key={c.verifyUrl} className="flex flex-col rounded-lg border border-border bg-card p-5 text-card-foreground">
+              <h3 className="text-body font-semibold leading-snug">{c.name}</h3>
+              <p className="mt-1 text-small text-muted-foreground">{c.issuer}</p>
+              <p className="mt-3 font-mono text-label text-muted-foreground">
+                Issued {c.issued}
+                {c.expires ? ` · Valid to ${c.expires}` : null}
+              </p>
+              <a
+                href={c.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-6 items-center gap-1.5 self-start text-small font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                Verify<span className="sr-only"> {c.name} (opens in a new tab)</span>
+                <ExternalLink aria-hidden className="size-3.5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }
-
-export default Certifications

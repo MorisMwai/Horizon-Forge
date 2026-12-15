@@ -20,22 +20,22 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+  title: "Moris Mwai Wachira | Senior Process Automation Engineer & RPA Developer",
   description:
-    "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+    "Portfolio of Moris Mwai Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
   openGraph: {
-    title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+    title: "Moris Mwai Wachira | Senior Process Automation Engineer & RPA Developer",
     description:
-      "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+      "Portfolio of Moris Mwai Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
     url: "https://moriscode.vercel.app/",
-    siteName: "Moris Mwai",
+    siteName: "Moris Mwai Wachira",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moris Mwai | Senior Process Automation Engineer & RPA Developer",
+    title: "Moris Mwai Wachira | Senior Process Automation Engineer & RPA Developer",
     description:
-      "Portfolio of Moris Mwai, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+      "Portfolio of Moris Mwai Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
   },
 };
 

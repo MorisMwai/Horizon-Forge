@@ -1,47 +1,59 @@
-import React from 'react'
-import { LampDemo } from './ui/Lamp'
-import { Button } from './ui/MovingBorder'
-import { workExperience } from '@/data'
-import { Timeline } from './ui/timeline'
+import { education, experience } from "@/data";
 
-const Experience = () => {
+export default function Experience() {
   return (
-    <div
-        className='py-10 relative w-full'
-        id='experience'
-    >
-      <div className='relative z-10 mt-[-2rem]'>
-        <LampDemo />
-      </div>
+    <section id="experience" aria-labelledby="experience-heading" className="border-t border-border py-section">
+      <div className="grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+        <h2 id="experience-heading" className="text-h2 font-semibold tracking-tight">
+          Experience
+        </h2>
 
-        <div className="relative z-20 mt-[-15rem]">
-          <Timeline
-            data={workExperience.map((item) => ({
-              title: item.year,
-              content: (
-                <Button
-                key={item.id}
-                duration={Math.floor(Math.random() * 10000) + 10000}
-                borderRadius='1.75rem'
-                className='flex-1 text-white border-neutral-200 dark:border-slate-800'>
-                  <div className='flex lg:flex-col flex-col lg:items-center p-3 py-6 md:p-5 lg:p-10 gap-2'>
-                    <img src={item.thumbnail} alt={item.title} className='lg:w-32 md:w-20 w-16' />
-                    <div className='lg:ms-5'>
-                      <h3 className='text-start text-xl md:text-2xl font-bold'>
-                        {item.title}
-                      </h3>
-                      <p className='text-start text-white-100 mt-3 font-semibold'>
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                </Button>
-              ),
-            }))}
-          />
+        <div>
+          <ol className="space-y-12">
+            {experience.map((job) => (
+              <li key={job.org} className="relative border-l border-border pl-6">
+                <span aria-hidden className="absolute -left-[5px] top-2 size-[9px] rounded-full bg-primary" />
+                <p className="font-mono text-label uppercase text-muted-foreground">
+                  {job.period} · {job.type}
+                </p>
+                <h3 className="mt-2 text-h3 font-semibold">{job.role}</h3>
+                <p className="mt-1 text-body font-medium text-foreground">
+                  {job.org}
+                  {job.client ? <span className="text-muted-foreground">, for {job.client}</span> : null}
+                </p>
+                <p className="mt-3 text-body text-muted-foreground">{job.summary}</p>
+
+                {job.progression ? (
+                  <ol aria-label={`Roles at ${job.org}`} className="mt-5 space-y-2 rounded-lg border border-border bg-card p-4">
+                    {job.progression.map((r) => (
+                      <li key={r.title} className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                        <span className="text-small font-medium text-card-foreground">
+                          {r.title}
+                          {r.org ? <span className="font-normal text-muted-foreground">, {r.org}</span> : null}
+                        </span>
+                        <span className="shrink-0 font-mono text-label text-muted-foreground">{r.period}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+
+          <h3 className="mt-16 font-mono text-label uppercase text-muted-foreground">Education</h3>
+          <ul className="mt-4 space-y-2">
+            {education.map((e) => (
+              <li key={e.school} className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <span className="text-body">
+                  <span className="font-medium">{e.degree}</span>
+                  <span className="text-muted-foreground">, {e.school}</span>
+                </span>
+                <span className="shrink-0 font-mono text-label text-muted-foreground">{e.period}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-    </div>
-  )
+      </div>
+    </section>
+  );
 }
-
-export default Experience
