@@ -1,0 +1,32 @@
+name: Lighthouse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # Production-style build: unapproved case studies are left out, as on the live site.
+      - run: npm run build
+      - run: npm run check:contrast
+      # Fails on accessibility below 100 or any layout shift; warns on performance below 90.
+      - run: npx --yes @lhci/cli@0.17.0 autorun
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lhci-report
+          if-no-files-found: ignore

@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { siteConfig } from "@/site.config";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from '@vercel/analytics/react';
 
@@ -20,24 +21,25 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const description =
+  "Senior Process Automation Engineer in Nairobi. I design automation systems with UiPath, Microsoft Power Platform and Python that keep running when the process changes.";
+const title = `${siteConfig.name} | ${siteConfig.title}`;
+
 export const metadata: Metadata = {
-  title: "Moris Mwai Wachira | Senior Process Automation Engineer & RPA Developer",
-  description:
-    "Portfolio of Moris Mwai Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
+  // Every absolute URL (canonical, Open Graph, sitemap) comes from NEXT_PUBLIC_SITE_URL via site.config.
+  metadataBase: new URL(siteConfig.url),
+  title: { default: title, template: `%s | ${siteConfig.name}` },
+  description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Moris Mwai Wachira | Senior Process Automation Engineer & RPA Developer",
-    description:
-      "Portfolio of Moris Mwai Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
-    url: "https://moriscode.vercel.app/",
-    siteName: "Moris Mwai Wachira",
+    title,
+    description,
+    url: "/",
+    siteName: siteConfig.name,
     type: "website",
+    locale: "en_GB",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Moris Mwai Wachira | Senior Process Automation Engineer & RPA Developer",
-    description:
-      "Portfolio of Moris Mwai Wachira, a Senior Process Automation Engineer and RPA Developer specializing in UiPath, Power Automate, and enterprise automation solutions.",
-  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
