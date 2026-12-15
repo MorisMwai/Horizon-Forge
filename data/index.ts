@@ -1,5 +1,3 @@
-import { siteConfig } from "@/site.config";
-
 import { visibleCaseStudies, visibleSmallerAutomationsNote } from "@/lib/case-studies";
 
 const hasWork = visibleCaseStudies().length > 0 || visibleSmallerAutomationsNote() !== null;
@@ -115,17 +113,3 @@ export const certifications: Certification[] = [
   },
 ];
 
-export const socialMedia = [
-  {
-    id: 1,
-    name: "GitHub",
-    img: "/git.svg",
-    link: siteConfig.links.github,
-  },
-  {
-    id: 2,
-    name: "LinkedIn",
-    img: "/link.svg",
-    link: siteConfig.links.linkedin,
-  },
-];

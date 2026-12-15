@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { FlowDiagram } from "@/components/FlowDiagram";
 import { clean, cleanList, visibleCaseStudies, type Outcome } from "@/lib/case-studies";
 import { siteConfig } from "@/site.config";
@@ -181,6 +182,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </article>
       </main>
+      <Footer />
     </>
   );
 }
