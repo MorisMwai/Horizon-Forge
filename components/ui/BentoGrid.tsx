@@ -9,7 +9,6 @@ import dynamic from "next/dynamic";
 import animationData from "@/data/confetti.json";
 import MagicButton from "./MagicButton";
 import { IoCopyOutline } from "react-icons/io5";
-import { GlareCard } from "./glare-card";
 
 const Lottie = dynamic(() => import("react-lottie"), { ssr: false });
 
