@@ -13,8 +13,16 @@ export default function Certifications() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {certifications.map((c) => (
             <li key={c.verifyUrl} className="flex flex-col rounded-lg border border-border bg-card p-5 text-card-foreground">
-              <h3 className="text-body font-semibold leading-snug">{c.name}</h3>
-              <p className="mt-1 text-small text-muted-foreground">{c.issuer}</p>
+              <div className="flex items-start gap-3">
+                {c.badge ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.badge} alt="" width={48} height={48} className="size-12 shrink-0" />
+                ) : null}
+                <div className="min-w-0">
+                  <p className="font-mono text-label uppercase text-muted-foreground">{c.issuer}</p>
+                  <h3 className="mt-1 text-body font-semibold leading-snug">{c.name}</h3>
+                </div>
+              </div>
               <p className="mt-3 font-mono text-label text-muted-foreground">
                 Issued {c.issued}
                 {c.expires ? ` · Valid to ${c.expires}` : null}

@@ -1,4 +1,4 @@
-import { siteConfig } from "@/site.config";
+import { toolGroups, toolLogo } from "@/data/tools";
 
 export default function About() {
   return (
@@ -32,16 +32,36 @@ export default function About() {
         <h3 id="tools-heading" className="font-mono text-label uppercase text-muted-foreground">
           Tools I work with
         </h3>
-        <ul aria-labelledby="tools-heading" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {siteConfig.tools.map((tool) => (
-            <li
-              key={tool}
-              className="flex min-h-14 items-center rounded-lg border border-border bg-card px-4 py-3 text-small font-medium text-card-foreground"
-            >
-              {tool}
-            </li>
+        <div aria-labelledby="tools-heading" role="group" className="grid gap-8 sm:grid-cols-2">
+          {toolGroups.map((group) => (
+            <div key={group.name}>
+              <h4 className="text-small font-semibold text-foreground">{group.name}</h4>
+              <ul className="mt-3 space-y-2">
+                {group.tools.map((tool) => {
+                  const logo = toolLogo(tool);
+                  return (
+                    <li
+                      key={tool.name}
+                      className="flex items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground transition-colors duration-fast hover:border-primary/60"
+                    >
+                      {logo ? (
+                        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-logo-tile">
+                          {/* Unaltered brand file, self-hosted. Name is in the text beside it. */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={logo} alt="" width={20} height={20} className="size-5" />
+                        </span>
+                      ) : null}
+                      <span className="min-w-0">
+                        <span className="block text-small font-medium">{tool.name}</span>
+                        <span className="block text-label text-muted-foreground">{tool.use}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

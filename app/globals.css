@@ -40,6 +40,8 @@
     --flow-line: 220 9% 52%;
     --flow-highlight: 173 80% 24%;
     --flow-label: 222 22% 11%;
+    /* Neutral tile behind brand logos, light in both themes so logo colours stay legible. */
+    --logo-tile: 220 14% 96%;
 
     /* Type */
     --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -96,6 +98,7 @@
     --flow-line: 220 9% 46%;
     --flow-highlight: 172 66% 50%;
     --flow-label: 220 20% 93%;
+    --logo-tile: 220 14% 92%;
   }
 
   @media (prefers-reduced-motion: reduce) {

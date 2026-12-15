@@ -77,14 +77,31 @@ export type Certification = {
   /** Exact name as shown on the issuer's verification page. */
   name: string;
   issuer: string;
+  /** "Mon YYYY", as on the issuer's page. */
   issued: string;
+  /** "Mon YYYY". The card is dropped from the build once this month has passed. */
   expires?: string;
   /** Public verification page. Only list credentials that have one. */
   verifyUrl: string;
+  /**
+   * Self-hosted badge image under public/, only where the issuer's terms allow self-hosting.
+   * Credly's earner terms (read 2026-12-15) allow sharing through Credly but say nothing about
+   * self-hosting, so no badge is set and the issuer name is shown instead. No hotlinking.
+   */
+  badge?: string;
 };
 
-/** To add a certification, add one entry here. Newest first. */
-export const certifications: Certification[] = [
+/** True until the end of the expiry month. Evaluated at build time. */
+export function isCurrent(c: Certification, now = new Date()): boolean {
+  if (!c.expires) return true;
+  const start = new Date(`1 ${c.expires}`);
+  if (Number.isNaN(start.getTime())) throw new Error(`Bad expiry "${c.expires}" on ${c.name}`);
+  const endOfMonth = new Date(start.getFullYear(), start.getMonth() + 1, 1);
+  return now < endOfMonth;
+}
+
+/** To add a certification, add one entry here. Newest first. Expired entries are filtered out. */
+const allCertifications: Certification[] = [
   {
     name: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services",
@@ -113,3 +130,4 @@ export const certifications: Certification[] = [
   },
 ];
 
+export const certifications = allCertifications.filter((c) => isCurrent(c));

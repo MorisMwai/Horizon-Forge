@@ -20,20 +20,13 @@ export const siteConfig = {
     upwork: "",
   },
   /**
-   * Shown as text labels, all with the same treatment. Microsoft's trademark guidelines
-   * do not allow its logos without a licence, so no vendor logos are used.
+   * Show logos for brands whose guidelines allow it (see data/logo-manifest.ts).
+   * Off: every tool is a text label, which keeps the row consistent while only one brand qualifies.
    */
-  tools: [
-    "UiPath",
-    "Microsoft Power Platform",
-    "Python",
-    "Microsoft Azure",
-    "AWS",
-    "Microsoft SQL Server",
-  ],
-  /** Footer notice for the product names above. Update it when the tools list changes. */
+  showToolLogos: false as boolean,
+  /** Footer notice for the product names in data/tools.ts. Update it when that list changes. */
   trademarkNotice:
-    "UiPath is a trademark of UiPath Inc. Microsoft, Azure, Power Platform and SQL Server are trademarks of the Microsoft group of companies. AWS is a trademark of Amazon.com, Inc. or its affiliates. Python is a trademark of the Python Software Foundation. This site is not affiliated with or endorsed by any of them.",
+    "UiPath is a trademark of UiPath Inc. Microsoft, Azure, Power Apps, Power Automate, Power BI, SQL Server and TypeScript are trademarks of the Microsoft group of companies. AWS is a trademark of Amazon.com, Inc. or its affiliates. Python is a trademark of the Python Software Foundation. PostgreSQL is a registered trademark of the PostgreSQL Community Association. GitHub is a trademark of GitHub, Inc. Vercel is a trademark of Vercel Inc. This site is not affiliated with or endorsed by any of them.",
 } as const;
 
 export type SiteConfig = typeof siteConfig;
