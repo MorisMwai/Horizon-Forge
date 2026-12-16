@@ -171,3 +171,39 @@
     animation-timing-function: var(--ease-out);
   }
 }
+
+/*
+ * Logo mark (components/brand/LogoMark.tsx). Plays once on load: the four hollow nodes pop in
+ * along the path, the path fades in to join them, then the filled end node lands. About 800 ms,
+ * transform and opacity only. Hovering or focusing the Home link replays it (a second keyframe name restarts it).
+ * Reduced motion: no animation, the mark is static. Without JS it still plays (pure CSS).
+ */
+@keyframes mark-fade { from { opacity: 0; } }
+@keyframes mark-fade-again { from { opacity: 0; } }
+@keyframes mark-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes mark-pop-again { from { opacity: 0; transform: scale(0.4); } }
+
+.mark-anim .mark-path {
+  animation: mark-fade var(--duration-base) var(--ease-out) 450ms both;
+}
+.mark-anim .mark-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mark-pop 150ms var(--ease-out) both;
+  animation-delay: calc(100ms + var(--i) * 110ms);
+}
+.group:hover .mark-anim .mark-node,
+.group:focus-visible .mark-anim .mark-node {
+  animation-name: mark-pop-again;
+}
+.group:hover .mark-anim .mark-path,
+.group:focus-visible .mark-anim .mark-path {
+  animation-name: mark-fade-again;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-anim .mark-path,
+  .mark-anim .mark-node {
+    animation: none;
+  }
+}

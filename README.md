@@ -38,6 +38,18 @@ To preview the production build, serve the `out/` folder with any static file se
 
 Most text changes happen in `data/index.ts`. Page title, description and social preview text are in `app/layout.tsx`.
 
+## Logo and icons
+
+`brand/mark.svg` is the single source for the logo: the header mark, `app/icon.svg` (favicon that follows the browser's light or dark scheme), `app/favicon.ico` (16 and 32 px), `app/apple-icon.png`, the manifest icons in `public/icons/` and `app/opengraph-image.png`. After editing it or the colour tokens, run `npm run build:icons` and commit the outputs. The script rasterises with Playwright's Chromium, which is not a project dependency; see the note at the top of `scripts/build-icons.mjs`.
+
+## Design rules
+
+Motion
+- CSS only, transform and opacity only, 150 to 300 ms per step, no loops.
+- Everything is static under `prefers-reduced-motion`, and all content is visible without JavaScript.
+- Exception, logo mark: plays once on page load (the hollow nodes pop in along the path, the path fades in to join them, then the filled end node lands, about 800 ms in total) and replays on hover or focus of the Home link.
+- Exception, hero "Run a sample" (planned): may chain staged transitions, each under 400 ms and 6 s in total, only on click, once per click, no autoplay, no loop.
+
 ## Banned-terms scan
 
 `npm run build` ends with `scripts/scan-banned-terms.mjs`, which fails the build if any listed term appears anywhere in `out/`. The list is never committed. It comes from the `BANNED_TERMS` environment variable (comma or newline separated; a GitHub Actions secret and a Vercel environment variable) or, locally, from a gitignored `.banned-terms.local` file with one term per line. The scan prints only "scan passed" or the file that contains a hit. Without a list it fails on GitHub Actions and Vercel production builds, and warns elsewhere.
