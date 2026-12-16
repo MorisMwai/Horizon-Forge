@@ -57,7 +57,7 @@ export const showUnapproved =
 export const caseStudies: CaseStudy[] = [
   {
     slug: "medical-claims-document-processing",
-    approved: false,
+    approved: true,
     title: "Medical claims document processing",
     summary:
       "A UiPath Document Understanding pipeline that classifies, splits and reads claim documents uploaded through a claims portal.",
