@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "daily-payments-reconciliation",
-    approved: false,
+    approved: true,
     title: "Daily payments reconciliation",
     summary:
       "Two Python reconciliations, one for outbound payments and one for incoming payments, each with a matching strategy that fits what its data can prove.",
