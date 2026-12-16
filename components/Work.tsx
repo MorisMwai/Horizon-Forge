@@ -37,7 +37,9 @@ export default function Work() {
                     {s.title}
                   </h3>
                   <p className="mt-2 text-body text-muted-foreground">{s.summary}</p>
-                  <p className="mt-3 text-small text-muted-foreground">{clean(s.status)}</p>
+                  {clean(s.status) ? (
+                    <p className="mt-3 text-small text-muted-foreground">{clean(s.status)}</p>
+                  ) : null}
                   <span className="mt-4 inline-flex items-center gap-1.5 text-small font-medium text-primary">
                     Read the case study
                     <ArrowRight aria-hidden className="size-4 transition-transform duration-fast group-hover:translate-x-0.5" />

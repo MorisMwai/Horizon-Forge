@@ -20,7 +20,10 @@ jobs:
       - run: npm ci
       - run: npm run lint
       # Production-style build: unapproved case studies are left out, as on the live site.
+      # The build ends with the banned-terms scan, which reads its list from this secret.
       - run: npm run build
+        env:
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
       - run: npm run check:contrast
       # Fails on accessibility below 100 or any layout shift; warns on performance below 90.
       - run: npx --yes @lhci/cli@0.17.0 autorun
