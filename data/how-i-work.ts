@@ -39,9 +39,10 @@ export const stages: Stage[] = [
     id: "build",
     name: "Build",
     decision:
-      "No automatic retries where a retry could write the same record twice; failures stop visibly instead.",
-    pitfall: "Duplicate rows from a silent retry",
-    study: "medical-claims-document-processing",
+      "Build each step so running it twice cannot duplicate data, and let failures show instead of retrying blindly.",
+    pitfall: "Duplicate records after a rerun",
+    // Backed by: payments skips a file it already loaded; medical claims has no blind retries.
+    study: "daily-payments-reconciliation",
   },
   {
     id: "test",
@@ -68,7 +69,6 @@ export const stages: Stage[] = [
     study: "daily-payments-reconciliation",
   },
 ];
-
 
 export function howIWork(): Stage[] {
   return stages.filter((s) => caseStudies.some((c) => c.slug === s.study && c.approved));

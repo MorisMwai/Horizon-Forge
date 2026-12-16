@@ -563,46 +563,65 @@ export function HeroSampleNarrow({ decorative = false, layer }: HeroSampleProps 
 
 /**
  * How I work: six lifecycle stages in a row, each with a gate below it where a pitfall stops,
- * and a return line from monitoring back to understanding. Teal marks the gates.
+ * and a return line from monitoring back to understanding: the loop runs once per increment.
+ * `active` (optional) highlights one stage, marks the ones before it as passed and dims the
+ * other gates. Teal marks the gates, and the active stage when there is one.
  */
-export function LifecycleSketch({ stages, decorative = false }: SketchProps & { stages: string[] }) {
+export function LifecycleSketch({
+  stages,
+  active = null,
+  decorative = false,
+}: SketchProps & { stages: string[]; active?: number | null }) {
   const w = 720;
   const step = w / stages.length;
   const bw = 92;
   const cx = (i: number) => step * i + step / 2;
+  const fade = "transition-opacity duration-base motion-reduce:transition-none";
   return (
     <Frame
       decorative={decorative}
       w={w}
       h={168}
       fig="06"
-      tag="LIFECYCLE / GATES"
-      label={`Automation lifecycle: ${stages.join(", ")}, then back to the start. Each stage has a gate that stops a pitfall.`}
+      tag="LIFECYCLE / GATES / ITERATE"
+      label={`Automation lifecycle: ${stages.join(", ")}, then back to the start for the next increment. Each stage has a gate that stops a pitfall.`}
     >
-      <Arrow
-        d={`M${cx(stages.length - 1)} 44 V20 H${cx(0)} V38`}
-        x={cx(0)}
-        y={42}
-        dir="down"
-      />
+      <Arrow d={`M${cx(stages.length - 1)} 44 V20 H${cx(0)} V38`} x={cx(0)} y={42} dir="down" />
+      <rect x={w / 2 - 118} y={11} width={236} height={18} rx={3} className="fill-background stroke-none" />
+      <Label x={w / 2} y={24}>
+        next iteration, next increment
+      </Label>
       {stages.map((name, i) => {
         const x = cx(i);
+        const on = active === i;
+        const passed = active !== null && i < active;
+        const dim = active !== null && !on;
         return (
           <g key={name}>
-            <rect x={x - bw / 2} y={44} width={bw} height={40} rx={6} className={node} />
-            <Label x={x} y={68}>
+            {on ? <Tint x={x - bw / 2 - 6} y={38} w={bw + 12} h={104} /> : null}
+            <rect
+              x={x - bw / 2}
+              y={44}
+              width={bw}
+              height={40}
+              rx={6}
+              className={on ? accentBox : passed ? "fill-flow-node stroke-flow-line" : node}
+            />
+            <Label x={x} y={68} accent={on}>
               {name}
             </Label>
             {i < stages.length - 1 ? (
               <>
                 <Arrow d={`M${x + bw / 2} 64 H${cx(i + 1) - bw / 2 - 2}`} x={cx(i + 1) - bw / 2 - 2} y={64} dir="right" />
-                <Port x={x + bw / 2} y={64} />
+                <Port x={x + bw / 2} y={64} accent={passed || on} />
               </>
             ) : null}
-            <path d={`M${x} 84 V112`} strokeDasharray="4 3" className="stroke-flow-line" />
-            <Port x={x} y={84} />
-            <path d={`M${x - 14} 116 H${x + 14}`} strokeWidth={3} className="stroke-flow-highlight" />
-            <path d={`M${x - 4} 126 l8 8 M${x + 4} 126 l-8 8`} className="stroke-flow-node-border" />
+            <g opacity={dim ? 0.35 : 1} className={fade}>
+              <path d={`M${x} 84 V112`} strokeDasharray="4 3" className="stroke-flow-line" />
+              <Port x={x} y={84} />
+              <path d={`M${x - 14} 116 H${x + 14}`} strokeWidth={3} className="stroke-flow-highlight" />
+              <path d={`M${x - 4} 126 l8 8 M${x + 4} 126 l-8 8`} className="stroke-flow-node-border" />
+            </g>
           </g>
         );
       })}
