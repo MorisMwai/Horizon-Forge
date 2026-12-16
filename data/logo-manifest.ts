@@ -18,6 +18,8 @@ export type LogoEntry = {
   status: LogoStatus;
   /** Path under public/ when status is "logo". */
   file?: string;
+  /** Optional second official file for the dark theme (e.g. the brand's white version). */
+  fileDark?: string;
   /** Why the status is what it is, in one line. */
   reason: string;
   /** ISO date the guidelines were last read. */
@@ -94,3 +96,32 @@ export const logoManifest = {
 } satisfies Record<string, LogoEntry>;
 
 export type BrandKey = keyof typeof logoManifest;
+
+/**
+ * Social marks for the footer's profile links. Same rules as above: "logo" only when the brand
+ * allows a self-hosted, unmodified mark as a link to your own profile; otherwise a text label.
+ */
+export const socialLogos = {
+  github: {
+    brand: "GitHub",
+    assetUrl: "https://raw.githubusercontent.com/primer/octicons/main/icons/mark-github-24.svg",
+    guidelinesUrl: "https://docs.github.com/en/site-policy/other-site-policies/github-logo-policy",
+    status: "logo",
+    file: "/logos/github-mark.svg",
+    reason:
+      "The logo policy allows the mark on your website to link to your GitHub account, in black or white, unmodified. File is GitHub's own mark-github icon from Primer Octicons (MIT), byte for byte.",
+    checked: "2026-12-16",
+  },
+  linkedin: {
+    brand: "LinkedIn",
+    assetUrl: "https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip",
+    guidelinesUrl: "https://brand.linkedin.com/in-logo",
+    status: "logo",
+    file: "/logos/linkedin-inbug-black.png",
+    fileDark: "/logos/linkedin-inbug-white.png",
+    reason:
+      "Guidelines allow the [in] logo as a link to your profile in blue, black or white, unmodified. Files are InBug-Black.png and InBug-White.png from LinkedIn's in-logo.zip, byte for byte; black in light theme, white in dark.",
+    checked: "2026-12-16",
+  },
+} satisfies Record<string, LogoEntry>;
+
