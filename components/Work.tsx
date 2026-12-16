@@ -32,7 +32,7 @@ export default function Work() {
             <li key={s.slug} className={lead ? "md:col-span-2" : undefined}>
               <a
                 href={`/work/${s.slug}`}
-                className={`group grid h-full overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors duration-fast hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${lead ? "md:grid-cols-12 md:items-center" : "content-start"}`}
+                className={`lift group grid h-full overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors duration-fast hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${lead ? "[--lift:1.01] md:grid-cols-12 md:items-center" : "content-start"}`}
               >
                 {/* Sketch runs edge to edge on phones so its labels stay readable. */}
                 <div className={`border-b border-border bg-background p-3 sm:p-4 ${lead ? "md:col-span-7 md:border-b-0 md:border-r" : ""}`}>

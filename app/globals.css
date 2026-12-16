@@ -149,14 +149,31 @@
 @media (prefers-reduced-motion: no-preference) {
   .reveal-pending {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(8px) scale(0.98);
+    transform-origin: 50% 0;
   }
   .reveal-pending.reveal-in {
     opacity: 1;
     transform: none;
     transition:
-      opacity var(--duration-slow) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
+      opacity 250ms var(--ease-out),
+      transform 250ms var(--ease-out);
+  }
+}
+
+/* Hover and keyboard focus lift for whole-card links and icon tiles. Only with a precise pointer
+   that can hover, so touch never gets a stuck scaled state, and never under reduced motion.
+   Transform only, so nothing around it moves (CLS 0). Focus rings are box-shadows on the element
+   itself, so they scale with it and are not clipped. `--lift` lets wide cards scale less. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lift {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out);
+  }
+  .lift:hover,
+  .lift:focus-visible {
+    transform: scale(var(--lift, 1.02));
   }
 }
 
