@@ -6,12 +6,14 @@ import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { ScrollTrace } from "@/components/ScrollTrace";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main id="main" className="relative overflow-clip bg-background">
+      <main id="main" className="sheet-grid relative overflow-clip bg-background">
+        <ScrollTrace />
         <div className="mx-auto max-w-content px-gutter">
           <Hero />
           <About />

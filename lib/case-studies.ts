@@ -29,7 +29,7 @@ export type CaseStudy = {
   title: string;
   /** One line for the card. */
   summary: string;
-  /** Who the work was for, generalised. */
+  /** Who the work was for, generalized. */
   setting: string;
   kind: "Employer project" | "Personal project";
   /** Left out until confirmed. */
@@ -66,15 +66,15 @@ export const caseStudies: CaseStudy[] = [
     status: "Deployed to a production environment, in business testing.",
     period: "2026: production environment from October, business testing from November.",
     context: [
-      "Claim documents such as invoices, discharge summaries, pre-authorisations and letters of undertaking were vetted by hand.",
+      "Claim documents such as invoices, discharge summaries, pre-authorizations and letters of undertaking were vetted by hand.",
     ],
     role: [
       "Sole engineer on the automation and document AI track. A separate engineer built the claims portal and its backend.",
-      "I designed and built the UiPath process, the document models (taxonomy, labelling, training and versioning), the exception handling, and the development, test and production environments.",
+      "I designed and built the UiPath process, the document models (taxonomy, labeling, training and versioning), the exception handling, and the development, test and production environments.",
     ],
     approach: [
       "The portal calls an API trigger, which starts one unattended UiPath job per uploaded file.",
-      "The job digitises the file, classifies and splits it into documents, and extracts fields with trained document models.",
+      "The job digitizes the file, classifies and splits it into documents, and extracts fields with trained document models.",
       "Results are written to PostgreSQL and the portal is told the outcome through a callback.",
     ],
     decisions: [
@@ -86,7 +86,7 @@ export const caseStudies: CaseStudy[] = [
     exceptions: [
       "Status codes for documents that are not in English, too large, mismatched or unidentified.",
       "A failure in one document segment does not stop the rest of the job.",
-      "Failed callbacks go to a dead-letter table, and initialisation failures fault the job visibly.",
+      "Failed callbacks go to a dead-letter table, and initialization failures fault the job visibly.",
       "Low-confidence fields are flagged for human review.",
     ],
     stack: [
@@ -108,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
       { step: "Claim file uploaded", detail: "A claim file comes in through the claims portal, which a separate engineer built." },
       { step: "API trigger starts a robot", detail: "The portal calls an API trigger, which starts one unattended UiPath job per uploaded file." },
       { step: "Language and page checks", detail: "Documents that are not in English, too large, mismatched or unidentified get their own status codes instead of failing silently." },
-      { step: "Digitise, classify and split", detail: "The job digitises the file, then classifies it and splits it into separate documents." },
+      { step: "Digitize, classify and split", detail: "The job digitizes the file, then classifies it and splits it into separate documents." },
       { step: "Extract fields", detail: "Trained document models read the fields. Low-confidence fields are flagged for human review." },
       { step: "Write results", detail: "Results go to PostgreSQL. A failure in one document segment does not stop the rest of the job." },
       { step: "Portal reads the outcome", detail: "The portal is told the outcome through a callback. Failed callbacks go to a dead-letter table." },
@@ -350,7 +350,7 @@ export const caseStudies: CaseStudy[] = [
     exceptions: [
       "A misread paste is shown for review before anything is saved.",
       "Games without API odds use prices typed in from the coupon.",
-      "Results can be corrected by hand, and unknown bonus prizes use averages from past rounds, labelled provisional.",
+      "Results can be corrected by hand, and unknown bonus prizes use averages from past rounds, labeled provisional.",
     ],
     stack: [
       "Python",
@@ -383,7 +383,7 @@ export const caseStudies: CaseStudy[] = [
 /** One sentence shown after the case studies. Gated like a study. */
 export const smallerAutomationsNote = {
   approved: false,
-  text: "Among my smaller automations is a daily export of customer-experience reports from a contact-centre platform to a data team's shared folder.",
+  text: "Among my smaller automations is a daily export of customer-experience reports from a contact-center platform to a data team's shared folder.",
 };
 
 export function visibleCaseStudies(): CaseStudy[] {

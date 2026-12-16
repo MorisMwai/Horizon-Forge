@@ -13,7 +13,7 @@ type Stage = { id: string; name: string; decision: string; pitfall: string };
  * Hovering a tile (precise pointers only) previews its stage; a click, tap or Enter pins it, and
  * a second press unpins. The sketch lights the stage, marks the ones before it as passed, and the
  * track fills up to it. Without JavaScript the tiles and sketch render statically and the track is
- * hidden. Transitions are colour, opacity and transform only, and stop under reduced motion.
+ * hidden. Transitions are color, opacity and transform only, and stop under reduced motion.
  */
 export function HowIWork({ stages }: { stages: Stage[] }) {
   const [hover, setHover] = useState<number | null>(null);

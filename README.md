@@ -40,7 +40,7 @@ Most text changes happen in `data/index.ts`. Page title, description and social 
 
 ## Logo and icons
 
-`brand/mark.svg` is the single source for the logo: the header mark, `app/icon.svg` (favicon that follows the browser's light or dark scheme), `app/favicon.ico` (16 and 32 px), `app/apple-icon.png`, the manifest icons in `public/icons/` and `app/opengraph-image.png`. After editing it or the colour tokens, run `npm run build:icons` and commit the outputs. The script rasterises with Playwright's Chromium, which is not a project dependency; see the note at the top of `scripts/build-icons.mjs`.
+`brand/mark.svg` is the single source for the logo: the header mark, `app/icon.svg` (favicon that follows the browser's light or dark scheme), `app/favicon.ico` (16 and 32 px), `app/apple-icon.png`, the manifest icons in `public/icons/` and `app/opengraph-image.png`. After editing it or the color tokens, run `npm run build:icons` and commit the outputs. The script rasterises with Playwright's Chromium, which is not a project dependency; see the note at the top of `scripts/build-icons.mjs`.
 
 ## Design rules
 
@@ -49,9 +49,13 @@ Motion
 - Everything is static under `prefers-reduced-motion`, and all content is visible without JavaScript.
 - Section reveal: once per section, opacity plus an 8 px rise and scale 0.98 to 1, 250 ms. Only sections that start below the fold.
 - Hover and focus lift (`.lift`): whole-card links and icon tiles scale to 1.02 (wide lead card 1.01), 200 ms, only under `(hover: hover) and (pointer: fine)`. Not on things that aren't links.
-- How I work tiles are buttons, so they take the lift too (1.015). Hover previews a stage on precise pointers; click, tap or Enter pins it. The FIG.06 sketch, the progress track and the phone rail follow the active stage with colour and transform transitions only, off under reduced motion. Without JS the tiles and sketch are static and the track is hidden.
+- How I work tiles are buttons, so they take the lift too (1.015). Hover previews a stage on precise pointers; click, tap or Enter pins it. The FIG.06 sketch, the progress track and the phone rail follow the active stage with color and transform transitions only, off under reduced motion. Without JS the tiles and sketch are static and the track is hidden.
 - Exception, logo mark: plays once on page load (the hollow nodes pop in along the path, the path fades in to join them, then the filled end node lands, about 800 ms in total) and replays on hover or focus of the Home link.
-- Exception, hero "Run a sample" (`components/HeroSample.tsx`): on click only, five tokens hop queue, bot, classify, outcome. Each hop is one 300 ms transform, a hop every 380 ms, about 3 s per run (cap 6 s). No autoplay, no loop. Without JS or under reduced motion it shows the static final state and no button.
+- Exception, hero "Run a sample" (`components/HeroSample.tsx`): on click only, five file tokens hop through digitize, classify, extract and export; one detours through the classify validate box and one through the extract validate box. Each hop is one 300 ms transform, a hop every 380 ms, about 3.4 s per run (cap 6 s). No autoplay, no loop. Without JS or under reduced motion it shows the static final state and no button.
+- Scroll trace (`components/ScrollTrace.tsx`): from 1280 px, a rail in the left margin with a small robot riding it. This robot is the one character on the site (Moris lifted the no-mascot rule for it on Dec 16); illustrations stay faceless. CSS scroll-driven animation, transform only, tied to scroll position so nothing plays on its own. Hidden under reduced motion and where scroll timelines are unsupported. Ships no JS.
+
+Background
+- The page uses the drawing-sheet dot grid (`.sheet-grid`): hard 1 px dots in the border token every 24 px. No glows or color gradients.
 
 Illustrations
 - Inline SVG only (`components/sketches/StudySketches.tsx`): geometric, 2 px strokes at any size (`vector-effect: non-scaling-stroke`), theme tokens only.

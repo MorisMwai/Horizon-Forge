@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
  * Each one is a server-rendered inline SVG, so it costs no JavaScript and follows the theme.
  */
 
-type Dir = "right" | "left" | "down" | "up";
+export type Dir = "right" | "left" | "down" | "up";
 
 /** Open chevron arrowhead at (x, y) pointing in `dir`. */
 function Head({ x, y, dir }: { x: number; y: number; dir: Dir }) {
@@ -432,133 +432,197 @@ export function ReportingSketch({ decorative = false }: SketchProps = {}) {
   );
 }
 
-/* Hero concept: "Run a sample", final state. Five items, a bot token, an AI classify step, two outcomes. */
+/*
+ * Hero "Run a sample": a document pipeline. Files are digitized, classified, extracted and
+ * exported. Classify and extract each have a loop below them: low-confidence results go to a
+ * person to validate, and validated results train that model. Teal marks the person.
+ * The geometry is shared with components/HeroSample.tsx, which moves the file tokens.
+ */
 
-export function BotToken({ x, y }: { x: number; y: number }) {
-  // Geometric token: a rounded square with a node and two traces. No face.
-  return (
-    <g>
-      <rect x={x} y={y} width={48} height={48} rx={10} className={node} />
-      <circle cx={x + 24} cy={y + 24} r={6} className="fill-flow-highlight stroke-flow-highlight" />
-      <path d={`M${x + 8} ${y + 24} H${x + 18} M${x + 30} ${y + 24} H${x + 40} M${x + 24} ${y + 8} V${y + 18}`} className="stroke-flow-line" />
-    </g>
-  );
-}
-
-export function Classify({ cx, cy }: { cx: number; cy: number }) {
-  return (
-    <g>
-      <path d={`M${cx} ${cy - 30} L${cx + 30} ${cy} L${cx} ${cy + 30} L${cx - 30} ${cy} Z`} className={node} />
-      <Label x={cx} y={cy + 4}>
-        AI
-      </Label>
-    </g>
-  );
-}
-
-export function Outcome({
-  x,
-  y,
-  w,
-  count,
-  title,
-  accent = false,
-}: {
-  x: number;
-  y: number;
+export type Box = { x: number; y: number; w: number; h: number };
+export type Point = [number, number];
+type Loop = { train: Box; validate: Box };
+export type PipelineGeometry = {
   w: number;
-  count: number;
-  title: string;
-  accent?: boolean;
-}) {
+  h: number;
+  files: Box;
+  digitize: Box;
+  classify: Box;
+  extract: Box;
+  export: Box;
+  loops: { classify: Loop; extract: Loop };
+  /** Where file i waits before the run. */
+  queue: (i: number) => Point;
+  /** Where file i sits inside a stage box: each file keeps its own lane, so tokens never overlap. */
+  lane: (b: Box, i: number) => Point;
+  /** Fixed lines: arrows as [path, head x, head y, direction], plus plain teal links. */
+  arrows: [string, number, number, Dir][];
+  legend: Point;
+};
+
+export const pipelineWide: PipelineGeometry = {
+  w: 600,
+  h: 206,
+  files: { x: 4, y: 6, w: 40, h: 96 },
+  digitize: { x: 60, y: 30, w: 96, h: 44 },
+  classify: { x: 186, y: 30, w: 96, h: 44 },
+  extract: { x: 352, y: 30, w: 96, h: 44 },
+  export: { x: 496, y: 30, w: 100, h: 44 },
+  loops: {
+    classify: { train: { x: 150, y: 128, w: 72, h: 44 }, validate: { x: 236, y: 128, w: 72, h: 44 } },
+    extract: { train: { x: 330, y: 128, w: 72, h: 44 }, validate: { x: 416, y: 128, w: 72, h: 44 } },
+  },
+  queue: (i) => [16, 13 + i * 17],
+  lane: (b, i) => [b.x + 10 + i * 17, b.y + 22],
+  arrows: [
+    ["M46 52 H58", 58, 52, "right"],
+    ["M156 52 H184", 184, 52, "right"],
+    ["M282 52 H350", 350, 52, "right"],
+    ["M448 52 H494", 494, 52, "right"],
+    ["M264 76 V126", 264, 126, "down"],
+    ["M236 150 H224", 224, 150, "left"],
+    ["M204 126 V76", 204, 76, "up"],
+    ["M300 126 V104 H360 V76", 360, 76, "up"],
+    ["M436 76 V126", 436, 126, "down"],
+    ["M416 150 H404", 404, 150, "left"],
+    ["M380 126 V76", 380, 76, "up"],
+    ["M480 126 V104 H516 V76", 516, 76, "up"],
+  ],
+  legend: [8, 200],
+};
+
+export const pipelineNarrow: PipelineGeometry = {
+  w: 320,
+  h: 432,
+  files: { x: 20, y: 4, w: 150, h: 30 },
+  digitize: { x: 20, y: 54, w: 150, h: 44 },
+  classify: { x: 20, y: 126, w: 150, h: 44 },
+  extract: { x: 20, y: 236, w: 150, h: 44 },
+  export: { x: 20, y: 360, w: 150, h: 44 },
+  loops: {
+    classify: { train: { x: 200, y: 100, w: 96, h: 40 }, validate: { x: 200, y: 156, w: 96, h: 40 } },
+    extract: { train: { x: 200, y: 232, w: 96, h: 40 }, validate: { x: 200, y: 288, w: 96, h: 40 } },
+  },
+  queue: (i) => [30 + i * 24, 12],
+  lane: (b, i) => [b.x + 10 + i * 24, b.y + 22],
+  arrows: [
+    ["M95 36 V52", 95, 52, "down"],
+    ["M95 100 V124", 95, 124, "down"],
+    ["M172 164 H198", 198, 164, "right"],
+    ["M248 154 V142", 248, 142, "up"],
+    ["M198 132 H172", 172, 132, "left"],
+    ["M248 198 V214 H150 V234", 150, 234, "down"],
+    ["M95 172 V234", 95, 234, "down"],
+    ["M172 274 H184 V308 H198", 198, 308, "right"],
+    ["M248 286 V274", 248, 274, "up"],
+    ["M198 250 H172", 172, 250, "left"],
+    ["M248 330 V342 H150 V358", 150, 358, "down"],
+    ["M95 282 V358", 95, 358, "down"],
+  ],
+  legend: [8, 426],
+};
+
+/** Where a validated token sits inside a validate box. */
+export const validateSlot = (b: Box): Point => [b.x + b.w / 2 - 7, b.y + 20];
+
+export const heroLabel =
+  "Five files are digitized, classified, extracted and exported. A file with a low-confidence class or field goes to a person to validate, and validated results train the classifier and the extractor. Illustration, not live data.";
+
+function StageBox({ b, label }: { b: Box; label: string }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={56} rx={6} className={accent ? accentBox : node} />
-      <Label x={x + 12} y={y + 20} anchor="start" accent={accent}>
-        {title}
+      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} className={node} />
+      <Label x={b.x + 10} y={b.y + 15} anchor="start">
+        {label}
       </Label>
-      {Array.from({ length: count }, (_, i) => (
-        <rect
-          key={i}
-          x={x + 12 + i * 22}
-          y={y + 30}
-          width={16}
-          height={14}
-          rx={2}
-          className={accent ? "fill-flow-highlight stroke-flow-highlight" : "fill-flow-line stroke-flow-line"}
-        />
-      ))}
+    </g>
+  );
+}
+
+function LoopBoxes({ loop }: { loop: Loop }) {
+  const { train, validate } = loop;
+  return (
+    <g>
+      <Tint x={validate.x - 4} y={validate.y - 4} w={validate.w + 8} h={validate.h + 8} />
+      <rect x={train.x} y={train.y} width={train.w} height={train.h} rx={6} className={node} />
+      <Label x={train.x + 8} y={train.y + 15} anchor="start">
+        train
+      </Label>
+      <rect
+        x={validate.x}
+        y={validate.y}
+        width={validate.w}
+        height={validate.h}
+        rx={6}
+        strokeDasharray="4 3"
+        className={accentBox}
+      />
+      <Label x={validate.x + 8} y={validate.y + 15} anchor="start" accent>
+        validate
+      </Label>
+    </g>
+  );
+}
+
+/** The static final state: all five files exported, the two checked by a person in teal. */
+export const FLAGGED = [1, 3] as const;
+function FinalTokens({ g }: { g: PipelineGeometry }) {
+  return (
+    <g>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const [x, y] = g.lane(g.export, i);
+        const teal = (FLAGGED as readonly number[]).includes(i);
+        return (
+          <rect
+            key={i}
+            x={x}
+            y={y}
+            width={14}
+            height={14}
+            rx={2}
+            className={teal ? "fill-flow-highlight stroke-flow-highlight" : "fill-flow-line stroke-flow-line"}
+          />
+        );
+      })}
     </g>
   );
 }
 
 type HeroSampleProps = SketchProps & {
-  /** Moving item tokens drawn by the client runner. When set, the outcome boxes start empty. */
+  /** Moving file tokens drawn by the client runner. When set, the static final tokens are left out. */
   layer?: ReactNode;
 };
 
-export const heroLabel =
-  "Five queued items pass a bot and an AI classify step. Four are processed and one is sent to a person. Illustration, not live data.";
-
-/** Wide layout, 768 px and up. */
-export function HeroSampleWide({ decorative = false, layer }: HeroSampleProps = {}) {
+function Pipeline({ g, decorative = false, layer }: HeroSampleProps & { g: PipelineGeometry }) {
   return (
-    <Frame decorative={decorative} w={520} h={200} fig="00" tag="SAMPLE RUN" label={heroLabel}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <rect key={i} x={16} y={20 + i * 30} width={64} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
+    <Frame decorative={decorative} w={g.w} h={g.h} fig="00" tag="SAMPLE RUN / DOCUMENTS" label={heroLabel}>
+      <rect x={g.files.x} y={g.files.y} width={g.files.w} height={g.files.h} rx={4} strokeDasharray="4 3" className="stroke-flow-node-border" />
+      <StageBox b={g.digitize} label="digitize" />
+      <StageBox b={g.classify} label="classify" />
+      <StageBox b={g.extract} label="extract" />
+      <StageBox b={g.export} label="export" />
+      <LoopBoxes loop={g.loops.classify} />
+      <LoopBoxes loop={g.loops.extract} />
+      {g.arrows.map(([d, x, y, dir]) => (
+        <Arrow key={d} d={d} x={x} y={y} dir={dir} />
       ))}
-      <Label x={48} y={188}>
-        queue
+      <path d={`M${g.legend[0]} ${g.legend[1] - 4} H${g.legend[0] + 16}`} strokeWidth={3} className="stroke-flow-highlight" />
+      <Label x={g.legend[0] + 24} y={g.legend[1]} anchor="start" accent>
+        a person validates, the model learns
       </Label>
-      <Arrow d="M86 94 H120" x={120} y={94} dir="right" />
-      <BotToken x={126} y={70} />
-      <Label x={150} y={140}>
-        bot
-      </Label>
-      <Arrow d="M178 94 H222" x={222} y={94} dir="right" />
-      <Classify cx={258} cy={94} />
-      <Label x={258} y={140}>
-        classify
-      </Label>
-      <Arrow d="M288 94 H302 Q310 94 310 86 V62 Q310 54 318 54 H336" x={336} y={54} dir="right" />
-      <path d="M310 94 V126 Q310 134 318 134 H336" className="stroke-flow-highlight" />
-      <polyline points="331,129 336,134 331,139" className="stroke-flow-highlight" />
-      <Port x={288} y={94} />
-      <Outcome x={342} y={26} w={160} count={layer ? 0 : 4} title="processed" />
-      <Tint x={302} y={100} w={210} h={70} />
-      <Outcome x={342} y={106} w={160} count={layer ? 0 : 1} title="sent to a person" accent />
-      {layer}
+      {layer ?? <FinalTokens g={g} />}
     </Frame>
   );
 }
 
-/** Narrow layout, under 768 px: the same flow, top to bottom. */
-export function HeroSampleNarrow({ decorative = false, layer }: HeroSampleProps = {}) {
-  return (
-    <Frame decorative={decorative} w={320} h={328} fig="00" tag="SAMPLE RUN" label={heroLabel}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <rect key={i} x={30 + i * 54} y={12} width={44} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
-      ))}
-      <Arrow d="M160 38 V64" x={160} y={64} dir="down" />
-      <BotToken x={136} y={70} />
-      <Label x={200} y={98} anchor="start">
-        bot
-      </Label>
-      <Arrow d="M160 124 V150" x={160} y={150} dir="down" />
-      <Classify cx={160} cy={186} />
-      <Label x={200} y={190} anchor="start">
-        classify
-      </Label>
-      <Tint x={160} y={228} w={158} h={98} />
-      <Arrow d="M160 216 V236 H92 Q84 236 84 244 V258" x={84} y={258} dir="down" />
-      <path d="M160 236 H228 Q236 236 236 244 V258" className="stroke-flow-highlight" />
-      <polyline points="231,253 236,258 241,253" className="stroke-flow-highlight" />
-      <Port x={160} y={216} />
-      <Outcome x={8} y={264} w={152} count={layer ? 0 : 4} title="processed" />
-      <Outcome x={166} y={264} w={146} count={layer ? 0 : 1} title="sent to a person" accent />
-      {layer}
-    </Frame>
-  );
+/** Wide layout, 768 px and up. */
+export function HeroSampleWide(props: HeroSampleProps = {}) {
+  return <Pipeline g={pipelineWide} {...props} />;
+}
+
+/** Narrow layout, under 768 px: the same flow, top to bottom, loops on the right. */
+export function HeroSampleNarrow(props: HeroSampleProps = {}) {
+  return <Pipeline g={pipelineNarrow} {...props} />;
 }
 
 /**

@@ -1,7 +1,7 @@
-// Builds every logo asset from brand/mark.svg and the colour tokens in app/globals.css.
+// Builds every logo asset from brand/mark.svg and the color tokens in app/globals.css.
 // Run after changing either: `npm run build:icons`, then commit the outputs.
 //
-// Rasterising uses Playwright's Chromium, which is not a project dependency. If it is not
+// Rasterizing uses Playwright's Chromium, which is not a project dependency. If it is not
 // resolvable from the repo, point Node at a global install: NODE_PATH=$(npm root -g) npm run build:icons
 //
 // Outputs:
@@ -52,7 +52,7 @@ function svg(inner, { size, style = "", extra = "" } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"${dims}>${style}${extra}${inner}</svg>`;
 }
 
-// 1. Header mark data: colours come from the page's theme tokens.
+// 1. Header mark data: colors come from the page's theme tokens.
 mkdirSync("components/brand", { recursive: true });
 writeFileSync(
   "components/brand/mark-data.ts",
@@ -60,7 +60,7 @@ writeFileSync(
     `export const markRegular = ${JSON.stringify(regular.replace(/\s*\n\s*/g, ""))};\n`,
 );
 
-// 2. Favicon SVG: follows the browser's colour scheme.
+// 2. Favicon SVG: follows the browser's color scheme.
 const faviconStyle =
   `<style>:root{--mark-fg:${light.fg};--mark-accent:${light.accent}}` +
   `@media (prefers-color-scheme:dark){:root{--mark-fg:${dark.fg};--mark-accent:${dark.accent}}}</style>`;
@@ -80,7 +80,7 @@ async function png(html, width, height, omitBackground = false) {
   return page.screenshot({ type: "png", omitBackground, clip: { x: 0, y: 0, width, height } });
 }
 
-// 3. favicon.ico: transparent 16 and 32 px, dark-on-light colours (most tab bars are light;
+// 3. favicon.ico: transparent 16 and 32 px, dark-on-light colors (most tab bars are light;
 // browsers that support SVG favicons use icon.svg instead).
 const ico16 = await png(svg(small, { size: 16, style: vars(light) }), 16, 16, true);
 const ico32 = await png(svg(small, { size: 32, style: vars(light) }), 32, 32, true);

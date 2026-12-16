@@ -90,7 +90,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
                 />
               ) : null}
               {/* Outer span carries the one-time draw-in (with its stagger delay); the inner span
-                  carries the active colour, so stepping through is never delayed. */}
+                  carries the active color, so stepping through is never delayed. */}
               <span
                 aria-hidden
                 style={{ transitionDelay: `${i * 120}ms` }}

@@ -4,69 +4,59 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Play, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { HeroSampleNarrow, HeroSampleWide } from "@/components/sketches/StudySketches";
+import {
+  FLAGGED,
+  HeroSampleNarrow,
+  HeroSampleWide,
+  pipelineNarrow,
+  pipelineWide,
+  validateSlot,
+  type PipelineGeometry,
+  type Point,
+} from "@/components/sketches/StudySketches";
 import { useHydrated } from "@/lib/use-hydrated";
 
 /**
- * Hero "Run a sample": five queued items pass a bot and an AI classify step; four are processed
- * and one is sent to a person. Illustration only.
+ * Hero "Run a sample": five files are digitized, classified, extracted and exported. File 2 has a
+ * low-confidence class and file 4 a low-confidence field; each goes to a person to validate, then
+ * carries on. Illustration only.
  *
  * - Server HTML and no-JS: the static final state, no button.
  * - Reduced motion: the same static final state, no button.
  * - Otherwise a button replays the run on click only: one 300 ms transform per hop,
- *   a hop every 380 ms, about 3 s in total. No autoplay, no loop.
+ *   a hop every 380 ms, about 3.4 s in total. No autoplay, no loop.
  * - Screen readers get the SVG's label, a hidden ordered list of the steps, and one
  *   live-region message when a run ends.
  */
 
 const ITEMS = 5;
-/** The third item is the one the classify step sends to a person. */
-const PERSON = 2;
 const STEP_MS = 380;
-/** Item i leaves the queue on tick i + 1 and lands on tick i + 3. */
-const LAST_TICK = ITEMS - 1 + 3;
 
-type Point = [number, number];
-type Geometry = {
-  queue: (i: number) => Point;
-  bot: Point;
-  classify: Point;
-  processed: (k: number) => Point;
-  person: Point;
-};
-
-// Token top-left corners, in each drawing's own units (see HeroSampleWide and HeroSampleNarrow).
-const wide: Geometry = {
-  queue: (i) => [40, 23 + i * 30],
-  bot: [142, 87],
-  classify: [250, 87],
-  processed: (k) => [354 + k * 22, 56],
-  person: [354, 136],
-};
-const narrow: Geometry = {
-  queue: (i) => [44 + i * 54, 15],
-  bot: [152, 87],
-  classify: [152, 179],
-  processed: (k) => [20 + k * 22, 294],
-  person: [178, 294],
-};
-
-const stageOf = (i: number, tick: number | null) => (tick === null ? 3 : Math.max(0, Math.min(3, tick - i)));
-
-function position(g: Geometry, i: number, stage: number): Point {
-  if (stage === 0) return g.queue(i);
-  if (stage === 1) return g.bot;
-  if (stage === 2) return g.classify;
-  return i === PERSON ? g.person : g.processed(i < PERSON ? i : i - 1);
+/** Every position a file visits, in order. File i starts moving on tick i + 1. */
+function route(g: PipelineGeometry, i: number): Point[] {
+  const r: Point[] = [g.queue(i), g.lane(g.digitize, i), g.lane(g.classify, i)];
+  if (i === FLAGGED[0]) r.push(validateSlot(g.loops.classify.validate));
+  r.push(g.lane(g.extract, i));
+  if (i === FLAGGED[1]) r.push(validateSlot(g.loops.extract.validate));
+  r.push(g.lane(g.export, i));
+  return r;
 }
+const hops = (i: number) => route(pipelineWide, i).length - 1;
+const LAST_TICK = Math.max(...Array.from({ length: ITEMS }, (_, i) => i + hops(i)));
 
-function Tokens({ g, tick, instant }: { g: Geometry; tick: number | null; instant: boolean }) {
+/** How far along its route file i is at `tick`; null means the run has finished (or never ran). */
+const stepOf = (i: number, tick: number | null) => (tick === null ? hops(i) : Math.max(0, Math.min(hops(i), tick - i)));
+
+function Tokens({ g, tick, instant }: { g: PipelineGeometry; tick: number | null; instant: boolean }) {
   return (
     <g aria-hidden>
       {Array.from({ length: ITEMS }, (_, i) => {
-        const stage = stageOf(i, tick);
-        const [x, y] = position(g, i, stage);
-        const flagged = i === PERSON && stage >= 2;
+        const r = route(g, i);
+        const step = stepOf(i, tick);
+        const [x, y] = r[step];
+        // Teal from the moment a person picks the file up, and it stays teal through export.
+        const validatedAt = r.findIndex((p) => isValidate(g, p));
+        const teal = validatedAt > 0 && step >= validatedAt;
         return (
           <g
             key={i}
@@ -75,19 +65,26 @@ function Tokens({ g, tick, instant }: { g: Geometry; tick: number | null; instan
               transition: instant ? "none" : "transform 300ms var(--ease-out)",
             }}
           >
-            <rect width={16} height={14} rx={2} className="fill-flow-line stroke-flow-line" />
+            <rect width={14} height={14} rx={2} className="fill-flow-line stroke-flow-line" />
             <rect
-              width={16}
+              width={14}
               height={14}
               rx={2}
               className="fill-flow-highlight stroke-flow-highlight"
-              style={{ opacity: flagged ? 1 : 0, transition: instant ? "none" : "opacity 200ms var(--ease-out)" }}
+              style={{ opacity: teal ? 1 : 0, transition: instant ? "none" : "opacity 200ms var(--ease-out)" }}
             />
           </g>
         );
       })}
     </g>
   );
+}
+
+function isValidate(g: PipelineGeometry, p: Point) {
+  return [g.loops.classify.validate, g.loops.extract.validate].some((b) => {
+    const [x, y] = validateSlot(b);
+    return p[0] === x && p[1] === y;
+  });
 }
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";
@@ -106,11 +103,12 @@ function useMotionAllowed(): boolean {
 }
 
 const steps = [
-  "Five items wait in a queue.",
-  "A bot picks up each item.",
-  "An AI step classifies each item.",
-  "Four items are processed automatically.",
-  "One item is sent to a person to check.",
+  "Five files wait in a queue.",
+  "Each file is digitized into machine-readable text.",
+  "Each file is classified. One has a low-confidence class, so a person validates it.",
+  "Fields are extracted. One file has a low-confidence field, so a person validates it.",
+  "Validated results train the classifier and the extractor.",
+  "All five files are exported. Two were checked by a person.",
 ];
 
 export function HeroSample() {
@@ -143,29 +141,29 @@ export function HeroSample() {
           if (t >= LAST_TICK) {
             window.clearInterval(timer.current);
             setRan(true);
-            setMessage("Sample run finished: 4 processed, 1 sent to a person.");
+            setMessage("Sample run finished: 5 exported, 2 checked by a person.");
           }
         }, STEP_MS);
       }),
     );
   };
 
-  let processed = 0;
-  let toPerson = 0;
+  let exported = 0;
+  let checked = 0;
   for (let i = 0; i < ITEMS; i++) {
-    if (stageOf(i, tick) === 3) {
-      if (i === PERSON) toPerson += 1;
-      else processed += 1;
+    if (stepOf(i, tick) === hops(i)) {
+      exported += 1;
+      if ((FLAGGED as readonly number[]).includes(i)) checked += 1;
     }
   }
 
   return (
-    <figure className="mt-10 w-full max-w-xl rounded-lg border border-border bg-card p-3 text-card-foreground sm:p-4">
+    <figure className="w-full rounded-lg border border-border bg-card p-3 text-card-foreground sm:p-4">
       <div className="md:hidden">
-        <HeroSampleNarrow layer={<Tokens g={narrow} tick={tick} instant={instant} />} />
+        <HeroSampleNarrow layer={<Tokens g={pipelineNarrow} tick={tick} instant={instant} />} />
       </div>
       <div className="hidden md:block">
-        <HeroSampleWide layer={<Tokens g={wide} tick={tick} instant={instant} />} />
+        <HeroSampleWide layer={<Tokens g={pipelineWide} tick={tick} instant={instant} />} />
       </div>
 
       <ol className="sr-only">
@@ -180,7 +178,7 @@ export function HeroSample() {
       <figcaption className="mt-3 flex min-h-11 flex-wrap items-center justify-between gap-3">
         <span className="text-small text-foreground">
           <span aria-hidden={running || undefined}>
-            {processed} processed, {toPerson} sent to a person
+            {exported} exported, {checked} checked by a person
           </span>
           <span className="block font-mono text-label text-muted-foreground">Illustration, not live data</span>
         </span>
