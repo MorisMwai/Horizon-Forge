@@ -20,7 +20,7 @@ function contactLinks(): ContactLink[] {
 }
 
 const linkClass =
-  "group flex min-h-14 items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground transition-colors duration-fast hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "lift group flex min-h-14 items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground transition-colors duration-fast hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function Contact() {
   const email = siteConfig.contact.email;

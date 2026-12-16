@@ -17,7 +17,7 @@ function inlineMark(file: string): string {
 }
 
 const tile =
-  "flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors duration-fast hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "lift flex size-11 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors duration-fast hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function Footer() {
   const { linkedin, github, upwork } = siteConfig.links;
