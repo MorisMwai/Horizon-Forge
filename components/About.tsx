@@ -57,15 +57,15 @@ export default function About() {
         </div>
       ) : null}
 
-      <div className="mt-16 grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+      <div className="mt-16">
         <h3 id="tools-heading" className="font-mono text-label uppercase text-muted-foreground">
           Tools I work with
         </h3>
-        <div aria-labelledby="tools-heading" role="group" className="grid gap-8 sm:grid-cols-2">
+        <div aria-labelledby="tools-heading" role="group" className="mt-6 grid gap-8">
           {tiers.map((tier) => (
             <div key={tier.id}>
               <h4 className="text-small font-semibold text-foreground">{tier.name}</h4>
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {toolsInTier(tier.id).map((tool) => {
                   const logo = toolLogo(tool);
                   return (
