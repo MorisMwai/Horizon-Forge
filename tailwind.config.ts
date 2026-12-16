@@ -93,7 +93,6 @@ const config = {
         out: "var(--ease-out)",
       },
       keyframes: {
-        "draw-x": { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
         "rise-in": {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },

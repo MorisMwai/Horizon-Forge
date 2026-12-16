@@ -2,7 +2,7 @@ import { ArrowDown, Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/site.config";
-import { HeroFlow } from "@/components/HeroFlow";
+import { HeroSample } from "@/components/HeroSample";
 
 export default function Hero() {
   return (
@@ -24,7 +24,10 @@ export default function Hero() {
         keeps running when the process changes.
       </p>
 
-      <HeroFlow />
+      {/* On phones the buttons come first so "Get in touch" stays on the first screen. */}
+      <div className="w-full max-md:order-last">
+        <HeroSample />
+      </div>
 
       <div className="mt-10 flex flex-wrap gap-3">
         <Button asChild size="lg">
