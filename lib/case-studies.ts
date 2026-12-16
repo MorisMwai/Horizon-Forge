@@ -211,7 +211,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "taking-over-a-live-bank-reconciliation-system",
-    approved: false,
+    approved: true,
     title: "Taking over a live bank reconciliation system",
     summary:
       "Inheriting a running reconciliation system, learning it from its code, fixing its outages and balance logic, and starting a consolidated report.",
