@@ -9,7 +9,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="flex flex-col justify-center py-section md:min-h-[calc(100svh-4rem)]"
+      className="flex flex-col justify-center min-h-[calc(100svh-4rem)] py-section"
     >
       <p className="font-mono text-label uppercase text-muted-foreground">
         {siteConfig.title} · {siteConfig.location}
