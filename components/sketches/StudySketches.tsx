@@ -60,18 +60,67 @@ function Label({
 const node = "fill-flow-node stroke-flow-node-border";
 const accentBox = "fill-flow-node stroke-flow-highlight";
 
-function Frame({ label, viewBox, children }: { label: string; viewBox: string; children: ReactNode }) {
+/** Blueprint dot grid: one path of zero-length round-capped segments, so it costs a few hundred bytes. */
+function DotGrid({ w, h }: { w: number; h: number }) {
+  let d = "";
+  for (let y = 8; y < h; y += 16) for (let x = 8; x < w; x += 16) d += `M${x} ${y}h0`;
+  return <path d={d} strokeWidth={2.5} className="stroke-border" />;
+}
+
+/** Registration marks in the four corners, like a drawing sheet. */
+function Corners({ w, h }: { w: number; h: number }) {
+  const m = 10;
+  return (
+    <path
+      d={`M1 ${m} V1 H${m} M${w - m} 1 H${w - 1} V${m} M${w - 1} ${h - m} V${h - 1} H${w - m} M${m} ${h - 1} H1 V${h - m}`}
+      className="stroke-flow-node-border"
+    />
+  );
+}
+
+/** Connection port: a small filled dot where a line meets a node. */
+function Port({ x, y, accent = false }: { x: number; y: number; accent?: boolean }) {
+  return <circle cx={x} cy={y} r={2.5} className={`stroke-none ${accent ? "fill-flow-highlight" : "fill-flow-line"}`} />;
+}
+
+/** Flat tint behind the exception path. Same accent token at low opacity; no gradient. */
+function Tint({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return <rect x={x} y={y} width={w} height={h} rx={8} fillOpacity={0.1} className="stroke-none fill-flow-highlight" />;
+}
+
+function Frame({
+  label,
+  w,
+  h,
+  fig,
+  tag,
+  children,
+}: {
+  label: string;
+  w: number;
+  h: number;
+  fig: string;
+  tag: string;
+  children: ReactNode;
+}) {
+  const top = 26;
   return (
     <svg
       role="img"
       aria-label={label}
-      viewBox={viewBox}
+      viewBox={`0 ${-top} ${w} ${h + top}`}
       fill="none"
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
       className="block h-auto w-full [&_*]:[vector-effect:non-scaling-stroke]"
     >
+      <text x={0} y={-10} fontSize={10} letterSpacing={1} className="stroke-none fill-muted-foreground font-mono">
+        <tspan className="fill-flow-highlight">FIG.{fig}</tspan>
+        <tspan dx={8}>{tag}</tspan>
+      </text>
+      <DotGrid w={w} h={h} />
+      <Corners w={w} h={h} />
       {children}
     </svg>
   );
@@ -81,7 +130,10 @@ function Frame({ label, viewBox, children }: { label: string; viewBox: string; c
 export function MedicalSketch() {
   return (
     <Frame
-      viewBox="0 0 320 200"
+      w={320}
+      h={200}
+      fig="01"
+      tag="INTAKE / SPLIT / EXTRACT"
       label="An uploaded bundle is split into pages by type, fields are extracted, and one low-confidence field is flagged for review."
     >
       {[0, 1, 2].map((i) => (
@@ -97,13 +149,17 @@ export function MedicalSketch() {
         </g>
       ))}
       <Arrow d="M144 36 H166" x={166} y={36} dir="right" />
+      <Port x={144} y={36} />
+      <Port x={74} y={84} />
       <rect x={172} y={12} width={136} height={156} rx={6} className={node} />
+      <Tint x={178} y={92} w={124} h={32} />
       {[0, 1, 2, 3].map((i) => {
         const y = 26 + i * 36;
         const flagged = i === 2;
         return (
           <g key={i}>
-            <path d={`M184 ${y + 10} H216`} className="stroke-flow-line" />
+            <path d={`M184 ${y + 10} H222`} className={flagged ? "stroke-flow-highlight" : "stroke-flow-line"} />
+            <Port x={184} y={y + 10} accent={flagged} />
             <rect
               x={226}
               y={y}
@@ -141,9 +197,13 @@ export function PaymentsSketch() {
   const rowY = (i: number) => 32 + i * 28;
   return (
     <Frame
-      viewBox="0 0 320 200"
+      w={320}
+      h={200}
+      fig="02"
+      tag="MATCH BY REFERENCE"
       label="Statement rows and ledger rows are joined by reference. One statement row has no match and is carried forward to the next run."
     >
+      <Tint x={12} y={142} w={222} h={56} />
       <Label x={60} y={20}>
         Statement
       </Label>
@@ -167,10 +227,14 @@ export function PaymentsSketch() {
               {r}
             </Label>
             {unmatched ? null : (
-              <path
-                d={`M100 ${rowY(i) + 9} L220 ${rowY(right.indexOf(r)) + 9}`}
-                className="stroke-flow-line"
-              />
+              <g>
+                <path
+                  d={`M100 ${rowY(i) + 9} C160 ${rowY(i) + 9} 160 ${rowY(right.indexOf(r)) + 9} 220 ${rowY(right.indexOf(r)) + 9}`}
+                  className="stroke-flow-line"
+                />
+                <Port x={100} y={rowY(i) + 9} />
+                <Port x={220} y={rowY(right.indexOf(r)) + 9} />
+              </g>
             )}
           </g>
         );
@@ -183,7 +247,8 @@ export function PaymentsSketch() {
           </Label>
         </g>
       ))}
-      <Arrow d="M60 150 V181 H124" x={124} y={181} dir="right" />
+      <path d="M60 150 V173 Q60 181 68 181 H124" className="stroke-flow-highlight" />
+      <polyline points="119,176 124,181 119,186" className="stroke-flow-highlight" />
       <rect x={130} y={170} width={96} height={22} rx={3} strokeDasharray="4 3" className={accentBox} />
       <Label x={178} y={185} accent>
         next run
@@ -207,14 +272,21 @@ export function BankRecSketch() {
   );
   return (
     <Frame
-      viewBox="0 0 320 200"
+      w={320}
+      h={200}
+      fig="03"
+      tag="RECONCILE TO ZERO"
       label="The cashbook and the bank statement meet at a difference of zero, with the outstanding items listed underneath."
     >
       {box(16, "Cashbook")}
       {box(212, "Statement")}
       <Arrow d="M112 64 H132" x={132} y={64} dir="right" />
       <Arrow d="M208 64 H188" x={188} y={64} dir="left" />
-      <circle cx={160} cy={64} r={22} className={accentBox} />
+      <Tint x={128} y={30} w={64} h={84} />
+      <circle cx={160} cy={64} r={28} strokeDasharray="3 4" className="stroke-flow-highlight" />
+      <circle cx={160} cy={64} r={20} className={accentBox} />
+      <Port x={112} y={64} />
+      <Port x={208} y={64} />
       <Label x={160} y={69} accent>
         0
       </Label>
@@ -240,7 +312,10 @@ export function WinjoSketch() {
   const picks = [0, 1, 2, 0, 2, 1];
   return (
     <Frame
-      viewBox="0 0 320 200"
+      w={320}
+      h={200}
+      fig="05"
+      tag="PICK / LOCK / TICKET"
       label="A grid of games with one pick each, picks lock at the kickoff line, and the picks become a short ticket."
     >
       {picks.map((p, i) => {
@@ -268,6 +343,7 @@ export function WinjoSketch() {
           </g>
         );
       })}
+      <Tint x={8} y={152} w={200} h={44} />
       <path d="M16 168 H200" strokeDasharray="4 4" className="stroke-flow-highlight" />
       <rect x={168} y={160} width={16} height={13} rx={2} className={accentBox} />
       <path d="M171 160 V156 A5 5 0 0 1 181 156 V160" className="stroke-flow-highlight" />
@@ -275,6 +351,7 @@ export function WinjoSketch() {
         kickoff
       </Label>
       <Arrow d="M166 74 H204" x={204} y={74} dir="right" />
+      <Port x={166} y={74} />
       <path
         d="M216 20 H304 V60 A8 8 0 0 0 304 76 V140 H216 V76 A8 8 0 0 0 216 60 Z"
         className={node}
@@ -300,9 +377,13 @@ export function ReportingSketch() {
   );
   return (
     <Frame
-      viewBox="0 0 320 200"
+      w={320}
+      h={200}
+      fig="04"
+      tag="TABLES / MODEL / REPORT"
       label="Source tables feed a model, the model feeds dashboard tiles, and one tile drills through to a detail page."
     >
+      <Tint x={220} y={56} w={92} h={120} />
       {table(24)}
       {table(100)}
       <Arrow d="M76 88 H98" x={98} y={88} dir="right" />
@@ -314,6 +395,7 @@ export function ReportingSketch() {
         <g key={`${cx}-${cy}`}>
           <path d={`M150 88 L${cx} ${cy}`} className="stroke-flow-line" />
           <circle cx={cx} cy={cy} r={10} className={node} />
+          <Port x={cx} y={cy} />
         </g>
       ))}
       <rect x={126} y={76} width={48} height={24} rx={3} className={node} />
@@ -325,7 +407,8 @@ export function ReportingSketch() {
       <rect x={216} y={62} width={42} height={36} rx={3} className={node} />
       <rect x={264} y={62} width={44} height={36} rx={3} className={accentBox} />
       <path d="M274 80 H298" className="stroke-flow-highlight" />
-      <Arrow d="M286 102 V122" x={286} y={122} dir="down" />
+      <path d="M286 102 V122" className="stroke-flow-highlight" />
+      <polyline points="281,117 286,122 291,117" className="stroke-flow-highlight" />
       <rect x={226} y={128} width={82} height={42} rx={3} strokeDasharray="4 3" className={accentBox} />
       {[142, 156].map((y) => (
         <path key={y} d={`M236 ${y} H298`} className="stroke-flow-line" />
@@ -409,7 +492,7 @@ const heroLabel =
 /** Wide layout, 768 px and up. */
 export function HeroSampleWide() {
   return (
-    <Frame viewBox="0 0 520 200" label={heroLabel}>
+    <Frame w={520} h={200} fig="00" tag="SAMPLE RUN" label={heroLabel}>
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x={16} y={20 + i * 30} width={64} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
       ))}
@@ -426,9 +509,12 @@ export function HeroSampleWide() {
       <Label x={258} y={140}>
         classify
       </Label>
-      <Arrow d="M288 94 H310 V54 H336" x={336} y={54} dir="right" />
-      <Arrow d="M310 94 V134 H336" x={336} y={134} dir="right" />
+      <Arrow d="M288 94 H302 Q310 94 310 86 V62 Q310 54 318 54 H336" x={336} y={54} dir="right" />
+      <path d="M310 94 V126 Q310 134 318 134 H336" className="stroke-flow-highlight" />
+      <polyline points="331,129 336,134 331,139" className="stroke-flow-highlight" />
+      <Port x={288} y={94} />
       <Outcome x={342} y={26} w={160} count={4} title="processed" />
+      <Tint x={302} y={100} w={210} h={70} />
       <Outcome x={342} y={106} w={160} count={1} title="sent to a person" accent />
     </Frame>
   );
@@ -437,7 +523,7 @@ export function HeroSampleWide() {
 /** Narrow layout, under 768 px: the same flow, top to bottom. */
 export function HeroSampleNarrow() {
   return (
-    <Frame viewBox="0 0 320 328" label={heroLabel}>
+    <Frame w={320} h={328} fig="00" tag="SAMPLE RUN" label={heroLabel}>
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x={30 + i * 54} y={12} width={44} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
       ))}
@@ -451,8 +537,11 @@ export function HeroSampleNarrow() {
       <Label x={200} y={190} anchor="start">
         classify
       </Label>
-      <Arrow d="M160 216 V236 H84 V258" x={84} y={258} dir="down" />
-      <Arrow d="M160 236 H236 V258" x={236} y={258} dir="down" />
+      <Tint x={160} y={228} w={158} h={98} />
+      <Arrow d="M160 216 V236 H92 Q84 236 84 244 V258" x={84} y={258} dir="down" />
+      <path d="M160 236 H228 Q236 236 236 244 V258" className="stroke-flow-highlight" />
+      <polyline points="231,253 236,258 241,253" className="stroke-flow-highlight" />
+      <Port x={160} y={216} />
       <Outcome x={8} y={264} w={152} count={4} title="processed" />
       <Outcome x={166} y={264} w={146} count={1} title="sent to a person" accent />
     </Frame>

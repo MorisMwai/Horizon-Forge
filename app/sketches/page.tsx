@@ -57,7 +57,7 @@ const layoutMap: { section: string; pattern: Pattern; columns: string; reason: s
     pattern: "Stacked",
     columns: "Heading 1 to 8, cards 1 to 12, 2 a row, first card spans both",
     reason: "The sketches need width. Five cards is odd, so the first runs full width with its sketch beside the text.",
-    vsSuggestion: "Agrees. Open question: which study leads.",
+    vsSuggestion: "Agrees. Medical claims leads (your pick).",
   },
   {
     section: "Experience",
@@ -72,15 +72,14 @@ const layoutMap: { section: string; pattern: Pattern; columns: string; reason: s
     columns: "Heading 1 to 4, 2 by 2 cards 5 to 12",
     reason:
       "Only four certificates. Stacked would leave a thin row of four across the page, and it would make three patterns in a row at the bottom (split, stacked, centered). Split keeps it with Experience as one track record block.",
-    vsSuggestion: "Differs: you suggested stacked.",
+    vsSuggestion: "Differs from your first suggestion; you approved split.",
   },
   {
     section: "Contact",
     pattern: "Centered",
     columns: "Columns 3 to 10, text centered",
     reason: "One action and a short line. Centered marks the end of the page.",
-    vsSuggestion:
-      "Agrees, with one catch: the footer now repeats the same email button and profile links. I'd drop the footer's email block in C2 and keep mark, icons and ©.",
+    vsSuggestion: "Agrees. The footer keeps its email block too (your call).",
   },
   {
     section: "Footer",
@@ -108,12 +107,43 @@ function CardMock({ slug }: { slug: string }) {
       <div className="rounded-md border border-border bg-background p-3">
         <Sketch />
       </div>
+      <p className="mt-2 flex items-center gap-2 font-mono text-label text-muted-foreground">
+        <span aria-hidden className="inline-block h-2 w-4 rounded-sm bg-flow-highlight" />
+        Control point
+      </p>
       <p className="mt-4 font-mono text-label uppercase text-muted-foreground">{s.setting}</p>
       <h3 className="mt-2 text-h3 font-semibold">{s.title}</h3>
       <span className="mt-3 inline-flex items-center gap-1.5 text-small font-medium text-primary">
         Read the case study
         <ArrowRight aria-hidden className="size-4" />
       </span>
+    </div>
+  );
+}
+
+function FeaturedMock() {
+  const s = caseStudies.find((c) => c.slug === "medical-claims-document-processing");
+  if (!s) return null;
+  return (
+    <div className="grid gap-4">
+      <div className="grid gap-6 rounded-lg border border-border bg-card p-5 text-card-foreground md:grid-cols-12 md:items-center">
+        <div className="rounded-md border border-border bg-background p-3 md:col-span-7">
+          <MedicalSketch />
+        </div>
+        <div className="md:col-span-5">
+          <p className="font-mono text-label uppercase text-muted-foreground">{s.setting}</p>
+          <h3 className="mt-2 text-h3 font-semibold">{s.title}</h3>
+          <p className="mt-2 text-body text-muted-foreground">{s.summary}</p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-small font-medium text-primary">
+            Read the case study
+            <ArrowRight aria-hidden className="size-4" />
+          </span>
+        </div>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <CardMock slug="daily-payments-reconciliation" />
+        <CardMock slug="taking-over-a-live-bank-reconciliation-system" />
+      </div>
     </div>
   );
 }
@@ -208,12 +238,33 @@ export default function SketchesPage() {
         </div>
       </section>
 
+      <section aria-labelledby="work-heading" className="mt-16">
+        <h2 id="work-heading" className="text-h2 font-semibold tracking-tight">
+          Work section: lead card
+        </h2>
+        <p className="mt-2 max-w-2xl text-body text-muted-foreground">
+          Medical claims leads at full width with its sketch beside the text; the rest follow two a row. One column on
+          phones.
+        </p>
+        <div className="mt-6 grid gap-4">
+          <Panel theme="light">
+            <FeaturedMock />
+          </Panel>
+          <Panel theme="dark">
+            <FeaturedMock />
+          </Panel>
+        </div>
+      </section>
+
       <section aria-labelledby="cards-heading" className="mt-16">
         <h2 id="cards-heading" className="text-h2 font-semibold tracking-tight">
           Case-study card sketches
         </h2>
         <p className="mt-2 max-w-2xl text-body text-muted-foreground">
-          One per card, also used at the top of each study page. Labels are synthetic.
+          One per card, also used at the top of each study page. Same drawing-sheet language for all five: a dot grid,
+          registration marks, a figure tag, ports where lines meet nodes. Teal marks only the control point each system was
+          designed around: the field sent for review, the row carried forward, the zero difference, the drill to detail,
+          the lock at kickoff. Labels are synthetic.
         </p>
         <div className="mt-6 space-y-10">
           {Object.keys(sketchFor).map((slug) => (
