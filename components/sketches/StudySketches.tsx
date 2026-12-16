@@ -433,7 +433,7 @@ export function ReportingSketch({ decorative = false }: SketchProps = {}) {
 }
 
 /*
- * Hero "Run a sample": a document pipeline. Files are digitised, classified, extracted and
+ * Hero "Run a sample": a document pipeline. Files are digitized, classified, extracted and
  * exported. Classify and extract each have a loop below them: low-confidence results go to a
  * person to validate, and validated results train that model. Teal marks the person.
  * The geometry is shared with components/HeroSample.tsx, which moves the file tokens.
@@ -446,7 +446,7 @@ export type PipelineGeometry = {
   w: number;
   h: number;
   files: Box;
-  digitise: Box;
+  digitize: Box;
   classify: Box;
   extract: Box;
   export: Box;
@@ -464,7 +464,7 @@ export const pipelineWide: PipelineGeometry = {
   w: 600,
   h: 206,
   files: { x: 4, y: 6, w: 40, h: 96 },
-  digitise: { x: 60, y: 30, w: 96, h: 44 },
+  digitize: { x: 60, y: 30, w: 96, h: 44 },
   classify: { x: 186, y: 30, w: 96, h: 44 },
   extract: { x: 352, y: 30, w: 96, h: 44 },
   export: { x: 496, y: 30, w: 100, h: 44 },
@@ -495,7 +495,7 @@ export const pipelineNarrow: PipelineGeometry = {
   w: 320,
   h: 432,
   files: { x: 20, y: 4, w: 150, h: 30 },
-  digitise: { x: 20, y: 54, w: 150, h: 44 },
+  digitize: { x: 20, y: 54, w: 150, h: 44 },
   classify: { x: 20, y: 126, w: 150, h: 44 },
   extract: { x: 20, y: 236, w: 150, h: 44 },
   export: { x: 20, y: 360, w: 150, h: 44 },
@@ -526,7 +526,7 @@ export const pipelineNarrow: PipelineGeometry = {
 export const validateSlot = (b: Box): Point => [b.x + b.w / 2 - 7, b.y + 20];
 
 export const heroLabel =
-  "Five files are digitised, classified, extracted and exported. A file with a low-confidence class or field goes to a person to validate, and validated results train the classifier and the extractor. Illustration, not live data.";
+  "Five files are digitized, classified, extracted and exported. A file with a low-confidence class or field goes to a person to validate, and validated results train the classifier and the extractor. Illustration, not live data.";
 
 function StageBox({ b, label }: { b: Box; label: string }) {
   return (
@@ -597,7 +597,7 @@ function Pipeline({ g, decorative = false, layer }: HeroSampleProps & { g: Pipel
   return (
     <Frame decorative={decorative} w={g.w} h={g.h} fig="00" tag="SAMPLE RUN / DOCUMENTS" label={heroLabel}>
       <rect x={g.files.x} y={g.files.y} width={g.files.w} height={g.files.h} rx={4} strokeDasharray="4 3" className="stroke-flow-node-border" />
-      <StageBox b={g.digitise} label="digitise" />
+      <StageBox b={g.digitize} label="digitize" />
       <StageBox b={g.classify} label="classify" />
       <StageBox b={g.extract} label="extract" />
       <StageBox b={g.export} label="export" />

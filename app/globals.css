@@ -4,9 +4,9 @@
 
 @layer base {
   /*
-   * Design tokens. Every colour is an HSL triplet consumed as hsl(var(--x)).
-   * Components and illustrations read these; none hard-code colours.
-   * Run `npm run check:contrast` after changing any colour.
+   * Design tokens. Every color is an HSL triplet consumed as hsl(var(--x)).
+   * Components and illustrations read these; none hard-code colors.
+   * Run `npm run check:contrast` after changing any color.
    */
   /* .theme-light and .theme-dark pin one theme inside a panel (preview sketch page). */
   :root,
@@ -42,7 +42,7 @@
     --flow-line: 220 9% 52%;
     --flow-highlight: 173 80% 24%;
     --flow-label: 222 22% 11%;
-    /* Neutral tile behind brand logos, light in both themes so logo colours stay legible. */
+    /* Neutral tile behind brand logos, light in both themes so logo colors stay legible. */
     --logo-tile: 220 14% 96%;
 
     /* Type */
@@ -238,7 +238,7 @@
 
 /*
  * Scroll trace (components/ScrollTrace.tsx): a rail in the left margin at 1280 px and up, with the
- * geometric bot token from the hero riding it as the page scrolls and a teal line drawn behind it.
+ * small robot riding it as the page scrolls and a teal line drawn behind it.
  * Pure CSS scroll-driven animation, transform only, tied to scroll position (nothing plays on its
  * own). Hidden where scroll timelines are unsupported and under reduced motion.
  */

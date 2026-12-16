@@ -17,7 +17,7 @@ import {
 import { useHydrated } from "@/lib/use-hydrated";
 
 /**
- * Hero "Run a sample": five files are digitised, classified, extracted and exported. File 2 has a
+ * Hero "Run a sample": five files are digitized, classified, extracted and exported. File 2 has a
  * low-confidence class and file 4 a low-confidence field; each goes to a person to validate, then
  * carries on. Illustration only.
  *
@@ -34,7 +34,7 @@ const STEP_MS = 380;
 
 /** Every position a file visits, in order. File i starts moving on tick i + 1. */
 function route(g: PipelineGeometry, i: number): Point[] {
-  const r: Point[] = [g.queue(i), g.lane(g.digitise, i), g.lane(g.classify, i)];
+  const r: Point[] = [g.queue(i), g.lane(g.digitize, i), g.lane(g.classify, i)];
   if (i === FLAGGED[0]) r.push(validateSlot(g.loops.classify.validate));
   r.push(g.lane(g.extract, i));
   if (i === FLAGGED[1]) r.push(validateSlot(g.loops.extract.validate));
@@ -104,7 +104,7 @@ function useMotionAllowed(): boolean {
 
 const steps = [
   "Five files wait in a queue.",
-  "Each file is digitised into machine-readable text.",
+  "Each file is digitized into machine-readable text.",
   "Each file is classified. One has a low-confidence class, so a person validates it.",
   "Fields are extracted. One file has a low-confidence field, so a person validates it.",
   "Validated results train the classifier and the extractor.",

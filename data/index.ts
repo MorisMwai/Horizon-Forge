@@ -13,7 +13,7 @@ export const navItems = [
 
 export type Role = {
   title: string;
-  /** Shown when a role within an entry belongs to a different organisation. */
+  /** Shown when a role within an entry belongs to a different organization. */
   org?: string;
   period: string;
 };

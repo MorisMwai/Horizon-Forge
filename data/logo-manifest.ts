@@ -2,7 +2,7 @@
  * Logo manifest. One entry per brand shown in the Tools section.
  *
  * status "logo": the brand's guidelines allow a self-hosted, unaltered logo in a list like ours.
- *   The file lives in public/logos/ exactly as downloaded from assetUrl (no recolouring).
+ *   The file lives in public/logos/ exactly as downloaded from assetUrl (no recoloring).
  * status "text": the guidelines forbid it, need written permission, or leave it unclear,
  *   so the brand is shown as a text label only.
  *
@@ -40,7 +40,7 @@ export const logoManifest = {
     assetUrl: null,
     guidelinesUrl: "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
     status: "text",
-    reason: "Microsoft does not allow its logos or product icons without a licence; names in text are fine.",
+    reason: "Microsoft does not allow its logos or product icons without a license; names in text are fine.",
     checked: "2026-12-15",
   },
   aws: {
@@ -48,7 +48,7 @@ export const logoManifest = {
     assetUrl: null,
     guidelinesUrl: "https://aws.amazon.com/trademark-guidelines/",
     status: "text",
-    reason: "AWS logos need a licence from AWS; names in text are fine.",
+    reason: "AWS logos need a license from AWS; names in text are fine.",
     checked: "2026-12-15",
   },
   postgresql: {
