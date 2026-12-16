@@ -1,4 +1,4 @@
-import { toolGroups, toolLogo } from "@/data/tools";
+import { tiers, toolsInTier, toolLogo } from "@/data/tools";
 
 export default function About() {
   return (
@@ -17,13 +17,9 @@ export default function About() {
           </p>
           <p>
             Today I design and deliver automation with UiPath, Microsoft Power Platform and
-            Python, running on Microsoft Azure and AWS. The part I care about most is the design
+            Python. The part I care about most is the design
             before the build: what should be a bot and what should be an API call, where a person
             stays in the loop, and how the whole thing is monitored once it is live.
-          </p>
-          <p>
-            I use AI coding assistants for drafting and scaffolding. I own the design decisions,
-            review and testing.
           </p>
         </div>
       </div>
@@ -33,11 +29,11 @@ export default function About() {
           Tools I work with
         </h3>
         <div aria-labelledby="tools-heading" role="group" className="grid gap-8 sm:grid-cols-2">
-          {toolGroups.map((group) => (
-            <div key={group.name}>
-              <h4 className="text-small font-semibold text-foreground">{group.name}</h4>
+          {tiers.map((tier) => (
+            <div key={tier.id}>
+              <h4 className="text-small font-semibold text-foreground">{tier.name}</h4>
               <ul className="mt-3 space-y-2">
-                {group.tools.map((tool) => {
+                {toolsInTier(tier.id).map((tool) => {
                   const logo = toolLogo(tool);
                   return (
                     <li

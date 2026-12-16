@@ -38,6 +38,10 @@ To preview the production build, serve the `out/` folder with any static file se
 
 Most text changes happen in `data/index.ts`. Page title, description and social preview text are in `app/layout.tsx`.
 
+## Banned-terms scan
+
+`npm run build` ends with `scripts/scan-banned-terms.mjs`, which fails the build if any listed term appears anywhere in `out/`. The list is never committed. It comes from the `BANNED_TERMS` environment variable (comma or newline separated; a GitHub Actions secret and a Vercel environment variable) or, locally, from a gitignored `.banned-terms.local` file with one term per line. The scan prints only "scan passed" or the file that contains a hit. Without a list it fails on GitHub Actions and Vercel production builds, and warns elsewhere.
+
 ## Deployment
 
 Every push to `main` deploys to production on Vercel. Pull requests get a preview deployment.
