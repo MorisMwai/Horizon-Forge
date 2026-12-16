@@ -1,10 +1,9 @@
-import Link from "next/link";
-
 import { howIWork } from "@/data/how-i-work";
+import { LifecycleSketch } from "@/components/sketches/StudySketches";
 import { tiers, toolsInTier, toolLogo } from "@/data/tools";
 
 export default function About() {
-  const principles = howIWork();
+  const stages = howIWork();
   return (
     <section id="about" aria-labelledby="about-heading" className="border-t border-border py-section">
       <div className="grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
@@ -36,24 +35,52 @@ export default function About() {
         </div>
       </div>
 
-      {principles.length > 0 ? (
-        <div className="mt-16 grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+      {stages.length > 0 ? (
+        <div className="mt-16">
           <h3 id="how-heading" className="font-mono text-label uppercase text-muted-foreground">
             How I work
           </h3>
-          <ul aria-labelledby="how-heading" className="space-y-4">
-            {principles.map((p) => (
-              <li key={p.href} className="border-l-2 border-primary/60 pl-4">
-                <p className="text-body text-foreground">{p.text}</p>
-                <Link
-                  href={p.href}
-                  className="mt-1 inline-block text-small text-muted-foreground underline-offset-4 transition-colors duration-fast hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          <p className="mt-3 max-w-2xl text-body text-muted-foreground">
+            The same stages every automation goes through, from understanding the process to
+            watching it run. At each one, the practice I follow and the pitfall it
+            stops.
+          </p>
+          <div className="mt-8 hidden max-w-3xl md:block">
+            <LifecycleSketch decorative stages={stages.map((s) => s.name)} />
+          </div>
+          <ol
+            aria-labelledby="how-heading"
+            className="mt-8 grid gap-0 md:grid-cols-2 md:gap-4 lg:grid-cols-3"
+          >
+            {stages.map((s, i) => (
+              <li
+                key={s.id}
+                className="group relative pb-8 pl-10 max-md:last:pb-0 md:rounded-lg md:border md:border-border md:bg-card md:p-5"
+              >
+                {/* Phone timeline rail and stage node; on wider screens the sketch above does this job. */}
+                <span
+                  aria-hidden
+                  className="absolute left-[0.6875rem] top-7 h-full w-0.5 bg-border group-last:hidden md:hidden"
+                />
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-0.5 flex size-6 items-center justify-center rounded-full border-2 border-flow-node-border bg-background font-mono text-[0.625rem] text-muted-foreground md:hidden"
                 >
-                  From: {p.studyTitle}
-                </Link>
+                  {i + 1}
+                </span>
+                <p className="font-mono text-label uppercase text-muted-foreground">
+                  <span className="text-primary">{String(i + 1).padStart(2, "0")}</span> {s.name}
+                </p>
+                <p className="mt-2 text-body text-foreground">{s.decision}</p>
+                <p className="mt-3 flex items-start gap-2 text-small text-muted-foreground">
+                  <span aria-hidden className="mt-[0.6rem] h-[3px] w-3 shrink-0 rounded-full bg-flow-highlight" />
+                  <span>
+                    <span className="font-medium text-foreground">Pitfall stopped:</span> {s.pitfall}
+                  </span>
+                </p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       ) : null}
 

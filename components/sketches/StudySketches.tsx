@@ -560,3 +560,56 @@ export function HeroSampleNarrow({ decorative = false, layer }: HeroSampleProps 
     </Frame>
   );
 }
+
+/**
+ * How I work: six lifecycle stages in a row, each with a gate below it where a pitfall stops,
+ * and a return line from monitoring back to understanding. Teal marks the gates.
+ */
+export function LifecycleSketch({ stages, decorative = false }: SketchProps & { stages: string[] }) {
+  const w = 720;
+  const step = w / stages.length;
+  const bw = 92;
+  const cx = (i: number) => step * i + step / 2;
+  return (
+    <Frame
+      decorative={decorative}
+      w={w}
+      h={168}
+      fig="06"
+      tag="LIFECYCLE / GATES"
+      label={`Automation lifecycle: ${stages.join(", ")}, then back to the start. Each stage has a gate that stops a pitfall.`}
+    >
+      <Arrow
+        d={`M${cx(stages.length - 1)} 44 V20 H${cx(0)} V38`}
+        x={cx(0)}
+        y={42}
+        dir="down"
+      />
+      {stages.map((name, i) => {
+        const x = cx(i);
+        return (
+          <g key={name}>
+            <rect x={x - bw / 2} y={44} width={bw} height={40} rx={6} className={node} />
+            <Label x={x} y={68}>
+              {name}
+            </Label>
+            {i < stages.length - 1 ? (
+              <>
+                <Arrow d={`M${x + bw / 2} 64 H${cx(i + 1) - bw / 2 - 2}`} x={cx(i + 1) - bw / 2 - 2} y={64} dir="right" />
+                <Port x={x + bw / 2} y={64} />
+              </>
+            ) : null}
+            <path d={`M${x} 84 V112`} strokeDasharray="4 3" className="stroke-flow-line" />
+            <Port x={x} y={84} />
+            <path d={`M${x - 14} 116 H${x + 14}`} strokeWidth={3} className="stroke-flow-highlight" />
+            <path d={`M${x - 4} 126 l8 8 M${x + 4} 126 l-8 8`} className="stroke-flow-node-border" />
+          </g>
+        );
+      })}
+      <path d="M20 160 H36" strokeWidth={3} className="stroke-flow-highlight" />
+      <Label x={44} y={164} anchor="start" accent>
+        gate: the pitfall stops here
+      </Label>
+    </Frame>
+  );
+}
