@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/check-case-study-markers.mjs && next build && node scripts/prune-placeholder.mjs",
+    "build": "node scripts/check-case-study-markers.mjs && next build && node scripts/prune-placeholder.mjs && node scripts/scan-banned-terms.mjs",
+    "check:banned-terms": "node scripts/scan-banned-terms.mjs",
     "start": "next start",
     "lint": "eslint .",
     "check:contrast": "node scripts/check-contrast.mjs"

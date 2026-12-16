@@ -18,7 +18,7 @@ export type Variant = {
   matching: string;
   decisions: string[];
   outcomes: Outcome[];
-  status: string;
+  status?: string;
 };
 
 export type FlowStep = { step: string; detail: string };
@@ -32,8 +32,9 @@ export type CaseStudy = {
   /** Who the work was for, generalised. */
   setting: string;
   kind: "Employer project" | "Personal project";
-  status: string;
-  period: string;
+  /** Left out until confirmed. */
+  status?: string;
+  period?: string;
   context: string[];
   role: string[];
   approach: string[];
@@ -63,9 +64,9 @@ export const caseStudies: CaseStudy[] = [
     setting: "A financial services group's claims team",
     kind: "Employer project",
     status: "Deployed to a production environment, in business testing.",
-    period: "2026: production environment from October, business testing from November. Start date [needed].",
+    period: "2026: production environment from October, business testing from November.",
     context: [
-      "Claim documents such as invoices, discharge summaries, pre-authorisations and letters of undertaking were vetted by hand. [needed: the manual steps and the volumes involved]",
+      "Claim documents such as invoices, discharge summaries, pre-authorisations and letters of undertaking were vetted by hand.",
     ],
     role: [
       "Sole engineer on the automation and document AI track. A separate engineer built the claims portal and its backend.",
@@ -121,12 +122,10 @@ export const caseStudies: CaseStudy[] = [
       "Two Python reconciliations, one for outbound payments and one for incoming payments, each with a matching strategy that fits what its data can prove.",
     setting: "A financial services group's finance and operations teams",
     kind: "Employer project",
-    status: "Both variants run daily [confirm]. Formal sign-off is pending.",
-    period: "2026. Outbound variant started [needed: April or May]; incoming variant running since September.",
+    period: "2026.",
     context: [
       "Operations staff reconciled payments by hand every day in spreadsheets, matching internal records against bank and mobile money statements.",
       "One process covers outbound payment instructions in two currencies. The other covers incoming payments from two mobile money channels and one bank.",
-      "[needed: the manual time each process took before]",
     ],
     role: [
       "Sole engineer on both. I designed and built the matching engines, database schemas, ingestion, reports and alerting.",
@@ -165,7 +164,6 @@ export const caseStudies: CaseStudy[] = [
               source: "measured",
             },
           ],
-          status: "In production [confirm]. Formal sign-off pending.",
         },
         {
           name: "Incoming payments",
@@ -187,7 +185,6 @@ export const caseStudies: CaseStudy[] = [
             },
             { text: "Customer numbers read correctly in over 99% of matched rows (496 of 499).", source: "measured" },
           ],
-          status: "Running daily since September 2026 [confirm]. User acceptance testing completed in November 2026; go-live sign-off pending.",
         },
       ],
     },
@@ -220,12 +217,10 @@ export const caseStudies: CaseStudy[] = [
       "Inheriting a running reconciliation system, learning it from its code, fixing its outages and balance logic, and starting a consolidated report.",
     setting: "A financial services group's finance team",
     kind: "Employer project",
-    status: "Live [confirm]. Balance fixes confirmed in production in November 2026; the consolidated report is partly built.",
     period: "Took over in mid-2026.",
     context: [
       "Reconcilers match cashbook balances against bank statements every day, for each bank account in scope.",
       "A system automating this was already running when I took it over in mid-2026. I learned the system from its code.",
-      "[needed: submissions per day and manual hours per day, from the process owner]",
     ],
     role: [
       "Sole engineer after the takeover. I diagnosed and fixed production outages, corrected the balance logic, and designed and built the first phases of a consolidated report.",
@@ -278,16 +273,13 @@ export const caseStudies: CaseStudy[] = [
       "SQL datasets, a Power BI semantic model and Power Platform components that put a homebuilder's models, sales and parts usage in one place.",
     setting: "A residential construction company",
     kind: "Employer project",
-    status: "Enhancements implemented during the engagement [confirm: production status of each].",
-    period: "[confirm: engagement dates]",
     context: [
       "The company wanted clearer visibility of operational data across its homebuilding process. Reporting drew on large transactional datasets in SQL Server, brought together in Power BI across sales, construction, model offerings, parts usage and operational metrics.",
       "Model records did not agree between the sales and takeoff systems. Discontinued models dropped out of current offerings, so reports showed misleading zero sales, and it was hard to see which model and elevation combinations had never sold.",
       "Decisions about parts had to be cross-checked against purchase orders and takeoff records.",
-      "[needed: the manual reporting effort before, the process owners and the data volumes]",
     ],
     role: [
-      "I wrote the SQL transformations, improved the Power BI semantic model, wrote DAX measures, enhanced the reports, and built Power Platform components for embedded interaction and workflow. [needed: team structure]",
+      "I wrote the SQL transformations, improved the Power BI semantic model, wrote DAX measures, enhanced the reports, and built Power Platform components for embedded interaction and workflow.",
     ],
     approach: [
       "SQL Server was the main data source. SQL queries and common table expressions prepared the reporting datasets.",
@@ -409,7 +401,8 @@ export const MARKER = /\s*\[(?:needed|confirm)(?::[^\]]*)?\]/g;
  * Markers are for review only. On preview builds they show as written; anywhere else they are
  * stripped (and scripts/check-case-study-markers.mjs fails the build if an approved study has one).
  */
-export function clean(text: string): string {
+export function clean(text: string | undefined): string {
+  if (!text) return "";
   return showUnapproved ? text : text.replace(MARKER, "").trim();
 }
 

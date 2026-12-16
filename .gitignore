@@ -43,3 +43,6 @@ next-env.d.ts
 # Lighthouse CI output
 /lhci-report
 /.lighthouseci
+
+# Banned-terms list for scripts/scan-banned-terms.mjs (never commit)
+/.banned-terms.local

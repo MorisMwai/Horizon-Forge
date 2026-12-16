@@ -109,18 +109,22 @@ export default async function CaseStudyPage({ params }: Props) {
               {study.title}
             </h1>
             <p className="mt-4 text-h3 font-normal text-muted-foreground">{study.summary}</p>
-            <dl className="mt-6 grid gap-4 text-small sm:grid-cols-2">
-              <div>
-                <dt className="font-mono text-label uppercase text-muted-foreground">Status</dt>
-                <dd className="mt-1 text-foreground">{clean(study.status)}</dd>
-              </div>
-              {clean(study.period) ? (
-                <div>
-                  <dt className="font-mono text-label uppercase text-muted-foreground">When</dt>
-                  <dd className="mt-1 text-foreground">{clean(study.period)}</dd>
-                </div>
-              ) : null}
-            </dl>
+            {clean(study.status) || clean(study.period) ? (
+              <dl className="mt-6 grid gap-4 text-small sm:grid-cols-2">
+                {clean(study.status) ? (
+                  <div>
+                    <dt className="font-mono text-label uppercase text-muted-foreground">Status</dt>
+                    <dd className="mt-1 text-foreground">{clean(study.status)}</dd>
+                  </div>
+                ) : null}
+                {clean(study.period) ? (
+                  <div>
+                    <dt className="font-mono text-label uppercase text-muted-foreground">When</dt>
+                    <dd className="mt-1 text-foreground">{clean(study.period)}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
           </header>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -160,10 +164,12 @@ export default async function CaseStudyPage({ params }: Props) {
                         <div className="mt-4 text-small">
                           <Outcomes items={v.outcomes} />
                         </div>
-                        <p className="mt-4 text-small">
-                          <span className="font-medium text-card-foreground">Status: </span>
-                          {clean(v.status)}
-                        </p>
+                        {clean(v.status) ? (
+                          <p className="mt-4 text-small">
+                            <span className="font-medium text-card-foreground">Status: </span>
+                            {clean(v.status)}
+                          </p>
+                        ) : null}
                       </div>
                     ))}
                   </div>
