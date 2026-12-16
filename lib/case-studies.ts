@@ -122,7 +122,7 @@ export const caseStudies: CaseStudy[] = [
       "Two Python reconciliations, one for outbound payments and one for incoming payments, each with a matching strategy that fits what its data can prove.",
     setting: "A financial services group's finance and operations teams",
     kind: "Employer project",
-    period: "2026.",
+    period: "2026",
     context: [
       "Operations staff reconciled payments by hand every day in spreadsheets, matching internal records against bank and mobile money statements.",
       "One process covers outbound payment instructions in two currencies. The other covers incoming payments from two mobile money channels and one bank.",
