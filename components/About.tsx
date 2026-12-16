@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { howIWork } from "@/data/how-i-work";
 import { LifecycleSketch } from "@/components/sketches/StudySketches";
 import { tiers, toolsInTier, toolLogo } from "@/data/tools";
@@ -44,7 +42,7 @@ export default function About() {
           </h3>
           <p className="mt-3 max-w-2xl text-body text-muted-foreground">
             The same stages every automation goes through, from understanding the process to
-            watching it run. At each one, a decision from my own projects and the pitfall it
+            watching it run. At each one, the practice I follow and the pitfall it
             stops.
           </p>
           <div className="mt-8 hidden max-w-3xl md:block">
@@ -80,12 +78,6 @@ export default function About() {
                     <span className="font-medium text-foreground">Pitfall stopped:</span> {s.pitfall}
                   </span>
                 </p>
-                <Link
-                  href={s.href}
-                  className="mt-2 inline-block text-small text-muted-foreground underline-offset-4 transition-colors duration-fast hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  From: {s.studyTitle}
-                </Link>
               </li>
             ))}
           </ol>

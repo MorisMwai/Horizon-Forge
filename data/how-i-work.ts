@@ -1,12 +1,12 @@
 import { caseStudies } from "@/lib/case-studies";
 
 /**
- * "How I work": one decision per stage of the automation lifecycle, in the order UiPath's Studio
+ * "How I work": the delivery journey, one practice per stage of the automation lifecycle, in the order UiPath's Studio
  * guide uses (process understanding, design, development, test, release, monitoring).
  *
- * Every `decision` and `pitfall` restates something an approved case study already says, and links
- * to it. Do not add a stage claim that no approved study backs. A stage whose study is not
- * approved is not shown.
+ * The site shows each practice as a general habit, with no project named (Moris, Dec 16). `study`
+ * is kept as the internal evidence: every practice must be something an approved case study
+ * shows. A stage whose study is not approved is not shown.
  */
 export type Stage = {
   id: string;
@@ -23,15 +23,15 @@ export const stages: Stage[] = [
     id: "understand",
     name: "Understand",
     decision:
-      "Match the process to what its data can prove: incoming payments post automatically only when the reference matches, and the rest go to a person.",
-    pitfall: "Automatic postings that guess",
+      "Work out what the data can prove before deciding what runs on its own and where a person stays in the loop.",
+    pitfall: "Automating a guess",
     study: "daily-payments-reconciliation",
   },
   {
     id: "design",
     name: "Design",
     decision:
-      "Every path ends in a definite outcome: polling instead of fire-and-forget, and documents the robot cannot process get their own status codes.",
+      "Design every path, exceptions included, to end in a definite outcome the caller can see.",
     pitfall: "Requests that never report back",
     study: "medical-claims-document-processing",
   },
@@ -47,7 +47,7 @@ export const stages: Stage[] = [
     id: "test",
     name: "Test",
     decision:
-      "In a live system, test each dependency on its own first, then make small, targeted fixes.",
+      "Test each dependency on its own before touching a live system, then keep each fix small.",
     pitfall: "Testing against the live job",
     study: "taking-over-a-live-bank-reconciliation-system",
   },
@@ -55,7 +55,7 @@ export const stages: Stage[] = [
     id: "release",
     name: "Release",
     decision:
-      "Separate development, test and production environments, with the document models versioned per release.",
+      "Separate development, test and production environments, with every release versioned.",
     pitfall: "Untested changes reaching production",
     study: "medical-claims-document-processing",
   },
@@ -63,17 +63,13 @@ export const stages: Stage[] = [
     id: "monitor",
     name: "Monitor",
     decision:
-      "Any run failure sends an alert to a person, a rule I added after one failure went unnoticed.",
+      "Any run failure alerts a person, and unresolved items stay visible until someone closes them.",
     pitfall: "Failures nobody sees",
     study: "daily-payments-reconciliation",
   },
 ];
 
-export type ShownStage = Stage & { href: string; studyTitle: string };
 
-export function howIWork(): ShownStage[] {
-  return stages.flatMap((s) => {
-    const study = caseStudies.find((c) => c.slug === s.study && c.approved);
-    return study ? [{ ...s, href: `/work/${study.slug}`, studyTitle: study.title }] : [];
-  });
+export function howIWork(): Stage[] {
+  return stages.filter((s) => caseStudies.some((c) => c.slug === s.study && c.approved));
 }
