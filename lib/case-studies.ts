@@ -267,7 +267,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "operational-reporting-and-data-engineering",
-    approved: false,
+    approved: true,
     title: "Operational reporting and data engineering",
     summary:
       "SQL datasets, a Power BI semantic model and Power Platform components that put a homebuilder's models, sales and parts usage in one place.",
