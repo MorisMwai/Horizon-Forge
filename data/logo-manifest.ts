@@ -94,3 +94,30 @@ export const logoManifest = {
 } satisfies Record<string, LogoEntry>;
 
 export type BrandKey = keyof typeof logoManifest;
+
+/**
+ * Social marks for the footer's profile links. Same rules as above: "logo" only when the brand
+ * allows a self-hosted, unmodified mark as a link to your own profile; otherwise a text label.
+ */
+export const socialLogos = {
+  github: {
+    brand: "GitHub",
+    assetUrl: "https://raw.githubusercontent.com/primer/octicons/main/icons/mark-github-24.svg",
+    guidelinesUrl: "https://docs.github.com/en/site-policy/other-site-policies/github-logo-policy",
+    status: "logo",
+    file: "/logos/github-mark.svg",
+    reason:
+      "The logo policy allows the mark on your website to link to your GitHub account, in black or white, unmodified. File is GitHub's own mark-github icon from Primer Octicons (MIT), byte for byte.",
+    checked: "2026-12-16",
+  },
+  linkedin: {
+    brand: "LinkedIn",
+    assetUrl: "https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip",
+    guidelinesUrl: "https://brand.linkedin.com/in-logo",
+    status: "text",
+    reason:
+      "Guidelines allow the [in] logo as a link to your profile (blue, black or white, unmodified), but the official file cannot be downloaded from this build environment. Text until the file is added.",
+    checked: "2026-12-16",
+  },
+} satisfies Record<string, LogoEntry>;
+
