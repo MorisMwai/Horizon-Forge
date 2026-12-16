@@ -20,7 +20,8 @@ export default function Hero() {
       </h1>
 
       <p className="mt-6 max-w-2xl text-h3 font-normal text-muted-foreground">
-        I build automation that tells a person when it can&apos;t finish the job.
+        Bots are the easy part. I design the automation systems around them, so the work
+        keeps running when the process changes.
       </p>
 
       <HeroFlow />

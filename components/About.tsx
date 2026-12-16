@@ -29,6 +29,10 @@ export default function About() {
             Some of it is intelligent automation: document models that classify claim documents,
             extract their fields and send low-confidence fields to a person to check.
           </p>
+          <p>
+            Currently exploring agentic automation, where a model chooses the next step itself. I
+            have not delivered any yet.
+          </p>
         </div>
       </div>
 
