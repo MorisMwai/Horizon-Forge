@@ -24,7 +24,10 @@ export default function Hero() {
         keeps running when the process changes.
       </p>
 
-      <HeroSample />
+      {/* On phones the buttons come first so "Get in touch" stays on the first screen. */}
+      <div className="w-full max-md:order-last">
+        <HeroSample />
+      </div>
 
       <div className="mt-10 flex flex-wrap gap-3">
         <Button asChild size="lg">
