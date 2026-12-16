@@ -60,7 +60,7 @@ export const caseStudies: CaseStudy[] = [
     approved: true,
     title: "Medical claims document processing",
     summary:
-      "A UiPath Document Understanding pipeline that classifies, splits and reads claim documents uploaded through a claims portal.",
+      "Intelligent automation for claim documents: UiPath Document Understanding classifies and splits each upload, extracts the fields, and flags low-confidence fields for a person to check.",
     setting: "A financial services group's claims team",
     kind: "Employer project",
     status: "Deployed to a production environment, in business testing.",
