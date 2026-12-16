@@ -8,10 +8,7 @@ export type Tool = {
   /** One line: what I use it for. Only claims backed by the experience and case studies. */
   use: string;
   brand: BrandKey;
-  /**
-   * "day-to-day": the tool appears in a current CIC case study.
-   * "familiar": everything else.
-   */
+  /** Set by Moris per tool. Day to day: used in current work. Familiar: known, not daily. */
   tier: Tier;
 };
 
@@ -24,14 +21,14 @@ export const tools: Tool[] = [
   // Day to day
   { name: "UiPath", use: "Robots, Orchestrator and Document Understanding for document-heavy work", brand: "uipath", tier: "day-to-day" },
   { name: "Power Automate", use: "Cloud flows that add approvals and workflow around reports and apps", brand: "microsoft", tier: "day-to-day" },
-  { name: "Power Apps", use: "Front ends where people start, review or approve automated work", brand: "microsoft", tier: "day-to-day" },
   { name: "Python", use: "Reconciliation engines, scheduled jobs and APIs with FastAPI", brand: "python", tier: "day-to-day" },
   { name: "Microsoft SQL Server", use: "Staging, matching and reporting datasets", brand: "microsoft", tier: "day-to-day" },
   { name: "PostgreSQL", use: "Storage for application data and processing results", brand: "postgresql", tier: "day-to-day" },
+  { name: "GitHub", use: "Source control, reviews and CI with GitHub Actions", brand: "github", tier: "day-to-day" },
   // Familiar
+  { name: "Power Apps", use: "Front ends where people start, review or approve automated work", brand: "microsoft", tier: "familiar" },
   { name: "Power BI", use: "Semantic models, DAX measures and reports", brand: "microsoft", tier: "familiar" },
   { name: "TypeScript", use: "Web front ends with Next.js and React", brand: "typescript", tier: "familiar" },
-  { name: "GitHub", use: "Source control, reviews and CI with GitHub Actions", brand: "github", tier: "familiar" },
   {
     name: "Microsoft Azure",
     use: "Cloud fundamentals and hands-on exposure to the DevOps side, from earlier engineering roles. Not part of my day-to-day automation work.",
