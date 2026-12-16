@@ -48,7 +48,7 @@ Motion
 - CSS only, transform and opacity only, 150 to 300 ms per step, no loops.
 - Everything is static under `prefers-reduced-motion`, and all content is visible without JavaScript.
 - Exception, logo mark: plays once on page load (the hollow nodes pop in along the path, the path fades in to join them, then the filled end node lands, about 800 ms in total) and replays on hover or focus of the Home link.
-- Exception, hero "Run a sample" (planned): may chain staged transitions, each under 400 ms and 6 s in total, only on click, once per click, no autoplay, no loop.
+- Exception, hero "Run a sample" (`components/HeroSample.tsx`): on click only, five tokens hop queue, bot, classify, outcome. Each hop is one 300 ms transform, a hop every 380 ms, about 3 s per run (cap 6 s). No autoplay, no loop. Without JS or under reduced motion it shows the static final state and no button.
 
 Illustrations
 - Inline SVG only (`components/sketches/StudySketches.tsx`): geometric, 2 px strokes at any size (`vector-effect: non-scaling-stroke`), theme tokens only.

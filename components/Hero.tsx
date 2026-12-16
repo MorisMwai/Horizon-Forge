@@ -2,7 +2,7 @@ import { ArrowDown, Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/site.config";
-import { HeroFlow } from "@/components/HeroFlow";
+import { HeroSample } from "@/components/HeroSample";
 
 export default function Hero() {
   return (
@@ -24,7 +24,7 @@ export default function Hero() {
         keeps running when the process changes.
       </p>
 
-      <HeroFlow />
+      <HeroSample />
 
       <div className="mt-10 flex flex-wrap gap-3">
         <Button asChild size="lg">

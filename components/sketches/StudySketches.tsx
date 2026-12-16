@@ -22,7 +22,7 @@ function Head({ x, y, dir }: { x: number; y: number; dir: Dir }) {
   return <polyline points={pts} className="stroke-flow-line" />;
 }
 
-function Arrow({ d, x, y, dir }: { d: string; x: number; y: number; dir: Dir }) {
+export function Arrow({ d, x, y, dir }: { d: string; x: number; y: number; dir: Dir }) {
   return (
     <g>
       <path d={d} className="stroke-flow-line" />
@@ -31,7 +31,7 @@ function Arrow({ d, x, y, dir }: { d: string; x: number; y: number; dir: Dir }) 
   );
 }
 
-function Label({
+export function Label({
   x,
   y,
   children,
@@ -79,12 +79,12 @@ function Corners({ w, h }: { w: number; h: number }) {
 }
 
 /** Connection port: a small filled dot where a line meets a node. */
-function Port({ x, y, accent = false }: { x: number; y: number; accent?: boolean }) {
+export function Port({ x, y, accent = false }: { x: number; y: number; accent?: boolean }) {
   return <circle cx={x} cy={y} r={2.5} className={`stroke-none ${accent ? "fill-flow-highlight" : "fill-flow-line"}`} />;
 }
 
 /** Flat tint behind the exception path. Same accent token at low opacity; no gradient. */
-function Tint({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+export function Tint({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return <rect x={x} y={y} width={w} height={h} rx={8} fillOpacity={0.1} className="stroke-none fill-flow-highlight" />;
 }
 
@@ -93,7 +93,7 @@ export type SketchProps = {
   decorative?: boolean;
 };
 
-function Frame({
+export function Frame({
   decorative = false,
   label,
   w,
@@ -434,7 +434,7 @@ export function ReportingSketch({ decorative = false }: SketchProps = {}) {
 
 /* Hero concept: "Run a sample", final state. Five items, a bot token, an AI classify step, two outcomes. */
 
-function BotToken({ x, y }: { x: number; y: number }) {
+export function BotToken({ x, y }: { x: number; y: number }) {
   // Geometric token: a rounded square with a node and two traces. No face.
   return (
     <g>
@@ -445,7 +445,7 @@ function BotToken({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Classify({ cx, cy }: { cx: number; cy: number }) {
+export function Classify({ cx, cy }: { cx: number; cy: number }) {
   return (
     <g>
       <path d={`M${cx} ${cy - 30} L${cx + 30} ${cy} L${cx} ${cy + 30} L${cx - 30} ${cy} Z`} className={node} />
@@ -456,7 +456,7 @@ function Classify({ cx, cy }: { cx: number; cy: number }) {
   );
 }
 
-function Outcome({
+export function Outcome({
   x,
   y,
   w,
@@ -492,11 +492,16 @@ function Outcome({
   );
 }
 
-const heroLabel =
+type HeroSampleProps = SketchProps & {
+  /** Moving item tokens drawn by the client runner. When set, the outcome boxes start empty. */
+  layer?: ReactNode;
+};
+
+export const heroLabel =
   "Five queued items pass a bot and an AI classify step. Four are processed and one is sent to a person. Illustration, not live data.";
 
 /** Wide layout, 768 px and up. */
-export function HeroSampleWide({ decorative = false }: SketchProps = {}) {
+export function HeroSampleWide({ decorative = false, layer }: HeroSampleProps = {}) {
   return (
     <Frame decorative={decorative} w={520} h={200} fig="00" tag="SAMPLE RUN" label={heroLabel}>
       {[0, 1, 2, 3, 4].map((i) => (
@@ -519,15 +524,16 @@ export function HeroSampleWide({ decorative = false }: SketchProps = {}) {
       <path d="M310 94 V126 Q310 134 318 134 H336" className="stroke-flow-highlight" />
       <polyline points="331,129 336,134 331,139" className="stroke-flow-highlight" />
       <Port x={288} y={94} />
-      <Outcome x={342} y={26} w={160} count={4} title="processed" />
+      <Outcome x={342} y={26} w={160} count={layer ? 0 : 4} title="processed" />
       <Tint x={302} y={100} w={210} h={70} />
-      <Outcome x={342} y={106} w={160} count={1} title="sent to a person" accent />
+      <Outcome x={342} y={106} w={160} count={layer ? 0 : 1} title="sent to a person" accent />
+      {layer}
     </Frame>
   );
 }
 
 /** Narrow layout, under 768 px: the same flow, top to bottom. */
-export function HeroSampleNarrow({ decorative = false }: SketchProps = {}) {
+export function HeroSampleNarrow({ decorative = false, layer }: HeroSampleProps = {}) {
   return (
     <Frame decorative={decorative} w={320} h={328} fig="00" tag="SAMPLE RUN" label={heroLabel}>
       {[0, 1, 2, 3, 4].map((i) => (
@@ -548,8 +554,9 @@ export function HeroSampleNarrow({ decorative = false }: SketchProps = {}) {
       <path d="M160 236 H228 Q236 236 236 244 V258" className="stroke-flow-highlight" />
       <polyline points="231,253 236,258 241,253" className="stroke-flow-highlight" />
       <Port x={160} y={216} />
-      <Outcome x={8} y={264} w={152} count={4} title="processed" />
-      <Outcome x={166} y={264} w={146} count={1} title="sent to a person" accent />
+      <Outcome x={8} y={264} w={152} count={layer ? 0 : 4} title="processed" />
+      <Outcome x={166} y={264} w={146} count={layer ? 0 : 1} title="sent to a person" accent />
+      {layer}
     </Frame>
   );
 }
