@@ -1,0 +1,460 @@
+import type { ReactNode } from "react";
+
+/**
+ * Static concept sketches for the case-study cards and the hero "Run a sample" idea.
+ *
+ * Rules (README, Design rules): geometric, 2 px strokes at any size, theme tokens only,
+ * no gradients, shadows, faces, people or mascot, synthetic labels, no invented numbers.
+ * Each one is a server-rendered inline SVG, so it costs no JavaScript and follows the theme.
+ */
+
+type Dir = "right" | "left" | "down" | "up";
+
+/** Open chevron arrowhead at (x, y) pointing in `dir`. */
+function Head({ x, y, dir }: { x: number; y: number; dir: Dir }) {
+  const s = 5;
+  const pts = {
+    right: `${x - s},${y - s} ${x},${y} ${x - s},${y + s}`,
+    left: `${x + s},${y - s} ${x},${y} ${x + s},${y + s}`,
+    down: `${x - s},${y - s} ${x},${y} ${x + s},${y - s}`,
+    up: `${x - s},${y + s} ${x},${y} ${x + s},${y + s}`,
+  }[dir];
+  return <polyline points={pts} className="stroke-flow-line" />;
+}
+
+function Arrow({ d, x, y, dir }: { d: string; x: number; y: number; dir: Dir }) {
+  return (
+    <g>
+      <path d={d} className="stroke-flow-line" />
+      <Head x={x} y={y} dir={dir} />
+    </g>
+  );
+}
+
+function Label({
+  x,
+  y,
+  children,
+  anchor = "middle",
+  accent = false,
+}: {
+  x: number;
+  y: number;
+  children: ReactNode;
+  anchor?: "start" | "middle" | "end";
+  accent?: boolean;
+}) {
+  return (
+    <text
+      x={x}
+      y={y}
+      textAnchor={anchor}
+      fontSize={12}
+      className={`stroke-none font-mono ${accent ? "fill-flow-highlight" : "fill-flow-label"}`}
+    >
+      {children}
+    </text>
+  );
+}
+
+const node = "fill-flow-node stroke-flow-node-border";
+const accentBox = "fill-flow-node stroke-flow-highlight";
+
+function Frame({ label, viewBox, children }: { label: string; viewBox: string; children: ReactNode }) {
+  return (
+    <svg
+      role="img"
+      aria-label={label}
+      viewBox={viewBox}
+      fill="none"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="block h-auto w-full [&_*]:[vector-effect:non-scaling-stroke]"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** Medical claims: an upload split into pages by type, fields extracted, one field flagged for a person. */
+export function MedicalSketch() {
+  return (
+    <Frame
+      viewBox="0 0 320 200"
+      label="An uploaded bundle is split into pages by type, fields are extracted, and one low-confidence field is flagged for review."
+    >
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={22 - i * 4} y={50 + i * 4} width={44} height={60} rx={3} className={node} />
+      ))}
+      <Arrow d="M74 84 H94" x={94} y={84} dir="right" />
+      {["A", "B", "C"].map((t, i) => (
+        <g key={t}>
+          <rect x={100} y={12 + i * 54} width={40} height={48} rx={3} className={node} />
+          <Label x={120} y={40 + i * 54}>
+            {t}
+          </Label>
+        </g>
+      ))}
+      <Arrow d="M144 36 H166" x={166} y={36} dir="right" />
+      <rect x={172} y={12} width={136} height={156} rx={6} className={node} />
+      {[0, 1, 2, 3].map((i) => {
+        const y = 26 + i * 36;
+        const flagged = i === 2;
+        return (
+          <g key={i}>
+            <path d={`M184 ${y + 10} H216`} className="stroke-flow-line" />
+            <rect
+              x={226}
+              y={y}
+              width={70}
+              height={20}
+              rx={3}
+              strokeDasharray={flagged ? "4 3" : undefined}
+              className={flagged ? accentBox : node}
+            />
+            {flagged ? (
+              <Label x={261} y={y + 14} accent>
+                check
+              </Label>
+            ) : null}
+          </g>
+        );
+      })}
+      <Label x={40} y={192}>
+        Upload
+      </Label>
+      <Label x={120} y={192}>
+        Split
+      </Label>
+      <Label x={240} y={192}>
+        Fields
+      </Label>
+    </Frame>
+  );
+}
+
+/** Payments: two columns joined by reference, one unmatched row carried to the next run. */
+export function PaymentsSketch() {
+  const left = ["R3", "R1", "R4", "R2", "R6"];
+  const right = ["R1", "R3", "R2", "R4"];
+  const rowY = (i: number) => 32 + i * 28;
+  return (
+    <Frame
+      viewBox="0 0 320 200"
+      label="Statement rows and ledger rows are joined by reference. One statement row has no match and is carried forward to the next run."
+    >
+      <Label x={60} y={20}>
+        Statement
+      </Label>
+      <Label x={260} y={20}>
+        Ledger
+      </Label>
+      {left.map((r, i) => {
+        const unmatched = !right.includes(r);
+        return (
+          <g key={r}>
+            <rect
+              x={20}
+              y={rowY(i)}
+              width={80}
+              height={18}
+              rx={3}
+              strokeDasharray={unmatched ? "4 3" : undefined}
+              className={unmatched ? accentBox : node}
+            />
+            <Label x={30} y={rowY(i) + 13} anchor="start" accent={unmatched}>
+              {r}
+            </Label>
+            {unmatched ? null : (
+              <path
+                d={`M100 ${rowY(i) + 9} L220 ${rowY(right.indexOf(r)) + 9}`}
+                className="stroke-flow-line"
+              />
+            )}
+          </g>
+        );
+      })}
+      {right.map((r, i) => (
+        <g key={r}>
+          <rect x={220} y={rowY(i)} width={80} height={18} rx={3} className={node} />
+          <Label x={290} y={rowY(i) + 13} anchor="end">
+            {r}
+          </Label>
+        </g>
+      ))}
+      <Arrow d="M60 150 V181 H124" x={124} y={181} dir="right" />
+      <rect x={130} y={170} width={96} height={22} rx={3} strokeDasharray="4 3" className={accentBox} />
+      <Label x={178} y={185} accent>
+        next run
+      </Label>
+    </Frame>
+  );
+}
+
+/** Bank rec: cashbook and statement meet at a zero difference, outstanding items listed below. */
+export function BankRecSketch() {
+  const box = (x: number, title: string) => (
+    <g>
+      <rect x={x} y={20} width={92} height={80} rx={6} className={node} />
+      <Label x={x + 46} y={40}>
+        {title}
+      </Label>
+      {[56, 70, 84].map((y) => (
+        <path key={y} d={`M${x + 14} ${y} H${x + 78}`} className="stroke-flow-line" />
+      ))}
+    </g>
+  );
+  return (
+    <Frame
+      viewBox="0 0 320 200"
+      label="The cashbook and the bank statement meet at a difference of zero, with the outstanding items listed underneath."
+    >
+      {box(16, "Cashbook")}
+      {box(212, "Statement")}
+      <Arrow d="M112 64 H132" x={132} y={64} dir="right" />
+      <Arrow d="M208 64 H188" x={188} y={64} dir="left" />
+      <circle cx={160} cy={64} r={22} className={accentBox} />
+      <Label x={160} y={69} accent>
+        0
+      </Label>
+      <Label x={160} y={104}>
+        difference
+      </Label>
+      <rect x={60} y={122} width={200} height={66} rx={6} className={node} />
+      <Label x={74} y={142} anchor="start">
+        Outstanding
+      </Label>
+      {[158, 174].map((y) => (
+        <g key={y}>
+          <circle cx={78} cy={y} r={3} className="fill-flow-line stroke-none" />
+          <path d={`M90 ${y} H244`} className="stroke-flow-line" />
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
+/** Winjo: a grid of games with picks, a lock at the kickoff line, a short ticket. */
+export function WinjoSketch() {
+  const picks = [0, 1, 2, 0, 2, 1];
+  return (
+    <Frame
+      viewBox="0 0 320 200"
+      label="A grid of games with one pick each, picks lock at the kickoff line, and the picks become a short ticket."
+    >
+      {picks.map((p, i) => {
+        const y = 12 + i * 24;
+        return (
+          <g key={i}>
+            <path d={`M16 ${y + 8} H40 M52 ${y + 8} H76`} className="stroke-flow-line" />
+            {["1", "X", "2"].map((t, j) => (
+              <g key={t}>
+                <rect
+                  x={90 + j * 24}
+                  y={y}
+                  width={18}
+                  height={16}
+                  rx={3}
+                  className={j === p ? "fill-flow-highlight stroke-flow-highlight" : node}
+                />
+                {j === p ? null : (
+                  <text x={99 + j * 24} y={y + 12} textAnchor="middle" fontSize={10} className="stroke-none fill-flow-label font-mono">
+                    {t}
+                  </text>
+                )}
+              </g>
+            ))}
+          </g>
+        );
+      })}
+      <path d="M16 168 H200" strokeDasharray="4 4" className="stroke-flow-highlight" />
+      <rect x={168} y={160} width={16} height={13} rx={2} className={accentBox} />
+      <path d="M171 160 V156 A5 5 0 0 1 181 156 V160" className="stroke-flow-highlight" />
+      <Label x={16} y={188} anchor="start">
+        kickoff
+      </Label>
+      <Arrow d="M166 74 H204" x={204} y={74} dir="right" />
+      <path
+        d="M216 20 H304 V60 A8 8 0 0 0 304 76 V140 H216 V76 A8 8 0 0 0 216 60 Z"
+        className={node}
+      />
+      <Label x={260} y={40}>
+        Ticket
+      </Label>
+      {[56, 92, 108, 124].map((y, i) =>
+        i === 0 ? null : <path key={y} d={`M228 ${y} H292`} className="stroke-flow-line" />,
+      )}
+      <path d="M224 68 H296" strokeDasharray="3 3" className="stroke-flow-node-border" />
+    </Frame>
+  );
+}
+
+/** Reporting: tables, then a model, then dashboard tiles with a drillthrough arrow. */
+export function ReportingSketch() {
+  const table = (y: number) => (
+    <g key={y}>
+      <rect x={12} y={y} width={60} height={48} rx={3} className={node} />
+      <path d={`M12 ${y + 14} H72 M12 ${y + 28} H72 M34 ${y} V${y + 48}`} className="stroke-flow-node-border" />
+    </g>
+  );
+  return (
+    <Frame
+      viewBox="0 0 320 200"
+      label="Source tables feed a model, the model feeds dashboard tiles, and one tile drills through to a detail page."
+    >
+      {table(24)}
+      {table(100)}
+      <Arrow d="M76 88 H98" x={98} y={88} dir="right" />
+      {[
+        [150, 36],
+        [112, 140],
+        [188, 140],
+      ].map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <path d={`M150 88 L${cx} ${cy}`} className="stroke-flow-line" />
+          <circle cx={cx} cy={cy} r={10} className={node} />
+        </g>
+      ))}
+      <rect x={126} y={76} width={48} height={24} rx={3} className={node} />
+      <Arrow d="M196 88 H210" x={210} y={88} dir="right" />
+      <rect x={216} y={20} width={42} height={36} rx={3} className={node} />
+      <path d="M226 48 V40 M236 48 V32 M246 48 V36" className="stroke-flow-line" />
+      <rect x={264} y={20} width={44} height={36} rx={3} className={node} />
+      <path d="M272 46 L282 38 L292 42 L300 30" className="stroke-flow-line" />
+      <rect x={216} y={62} width={42} height={36} rx={3} className={node} />
+      <rect x={264} y={62} width={44} height={36} rx={3} className={accentBox} />
+      <path d="M274 80 H298" className="stroke-flow-highlight" />
+      <Arrow d="M286 102 V122" x={286} y={122} dir="down" />
+      <rect x={226} y={128} width={82} height={42} rx={3} strokeDasharray="4 3" className={accentBox} />
+      {[142, 156].map((y) => (
+        <path key={y} d={`M236 ${y} H298`} className="stroke-flow-line" />
+      ))}
+      <Label x={42} y={192}>
+        Tables
+      </Label>
+      <Label x={150} y={192}>
+        Model
+      </Label>
+      <Label x={262} y={192}>
+        Dashboard
+      </Label>
+    </Frame>
+  );
+}
+
+/* Hero concept: "Run a sample", final state. Five items, a bot token, an AI classify step, two outcomes. */
+
+function BotToken({ x, y }: { x: number; y: number }) {
+  // Geometric token: a rounded square with a node and two traces. No face.
+  return (
+    <g>
+      <rect x={x} y={y} width={48} height={48} rx={10} className={node} />
+      <circle cx={x + 24} cy={y + 24} r={6} className="fill-flow-highlight stroke-flow-highlight" />
+      <path d={`M${x + 8} ${y + 24} H${x + 18} M${x + 30} ${y + 24} H${x + 40} M${x + 24} ${y + 8} V${y + 18}`} className="stroke-flow-line" />
+    </g>
+  );
+}
+
+function Classify({ cx, cy }: { cx: number; cy: number }) {
+  return (
+    <g>
+      <path d={`M${cx} ${cy - 30} L${cx + 30} ${cy} L${cx} ${cy + 30} L${cx - 30} ${cy} Z`} className={node} />
+      <Label x={cx} y={cy + 4}>
+        AI
+      </Label>
+    </g>
+  );
+}
+
+function Outcome({
+  x,
+  y,
+  w,
+  count,
+  title,
+  accent = false,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  count: number;
+  title: string;
+  accent?: boolean;
+}) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={56} rx={6} className={accent ? accentBox : node} />
+      <Label x={x + 12} y={y + 20} anchor="start" accent={accent}>
+        {title}
+      </Label>
+      {Array.from({ length: count }, (_, i) => (
+        <rect
+          key={i}
+          x={x + 12 + i * 22}
+          y={y + 30}
+          width={16}
+          height={14}
+          rx={2}
+          className={accent ? "fill-flow-highlight stroke-flow-highlight" : "fill-flow-line stroke-flow-line"}
+        />
+      ))}
+    </g>
+  );
+}
+
+const heroLabel =
+  "Five queued items pass a bot and an AI classify step. Four are processed and one is sent to a person. Illustration, not live data.";
+
+/** Wide layout, 768 px and up. */
+export function HeroSampleWide() {
+  return (
+    <Frame viewBox="0 0 520 200" label={heroLabel}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={16} y={20 + i * 30} width={64} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
+      ))}
+      <Label x={48} y={188}>
+        queue
+      </Label>
+      <Arrow d="M86 94 H120" x={120} y={94} dir="right" />
+      <BotToken x={126} y={70} />
+      <Label x={150} y={140}>
+        bot
+      </Label>
+      <Arrow d="M178 94 H222" x={222} y={94} dir="right" />
+      <Classify cx={258} cy={94} />
+      <Label x={258} y={140}>
+        classify
+      </Label>
+      <Arrow d="M288 94 H310 V54 H336" x={336} y={54} dir="right" />
+      <Arrow d="M310 94 V134 H336" x={336} y={134} dir="right" />
+      <Outcome x={342} y={26} w={160} count={4} title="processed" />
+      <Outcome x={342} y={106} w={160} count={1} title="sent to a person" accent />
+    </Frame>
+  );
+}
+
+/** Narrow layout, under 768 px: the same flow, top to bottom. */
+export function HeroSampleNarrow() {
+  return (
+    <Frame viewBox="0 0 320 328" label={heroLabel}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} x={30 + i * 54} y={12} width={44} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
+      ))}
+      <Arrow d="M160 38 V64" x={160} y={64} dir="down" />
+      <BotToken x={136} y={70} />
+      <Label x={200} y={98} anchor="start">
+        bot
+      </Label>
+      <Arrow d="M160 124 V150" x={160} y={150} dir="down" />
+      <Classify cx={160} cy={186} />
+      <Label x={200} y={190} anchor="start">
+        classify
+      </Label>
+      <Arrow d="M160 216 V236 H84 V258" x={84} y={258} dir="down" />
+      <Arrow d="M160 236 H236 V258" x={236} y={258} dir="down" />
+      <Outcome x={8} y={264} w={152} count={4} title="processed" />
+      <Outcome x={166} y={264} w={146} count={1} title="sent to a person" accent />
+    </Frame>
+  );
+}

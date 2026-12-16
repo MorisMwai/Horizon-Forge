@@ -50,6 +50,11 @@ Motion
 - Exception, logo mark: plays once on page load (the hollow nodes pop in along the path, the path fades in to join them, then the filled end node lands, about 800 ms in total) and replays on hover or focus of the Home link.
 - Exception, hero "Run a sample" (planned): may chain staged transitions, each under 400 ms and 6 s in total, only on click, once per click, no autoplay, no loop.
 
+Illustrations
+- Inline SVG only (`components/sketches/StudySketches.tsx`): geometric, 2 px strokes at any size (`vector-effect: non-scaling-stroke`), theme tokens only.
+- No gradients, shadows, faces, people or mascot. Synthetic labels only, no invented numbers. Each one under 8 kB gzipped.
+- Preview them, with the layout map, at `/sketches` on a preview deployment.
+
 ## Banned-terms scan
 
 `npm run build` ends with `scripts/scan-banned-terms.mjs`, which fails the build if any listed term appears anywhere in `out/`. The list is never committed. It comes from the `BANNED_TERMS` environment variable (comma or newline separated; a GitHub Actions secret and a Vercel environment variable) or, locally, from a gitignored `.banned-terms.local` file with one term per line. The scan prints only "scan passed" or the file that contains a hit. Without a list it fails on GitHub Actions and Vercel production builds, and warns elsewhere.
