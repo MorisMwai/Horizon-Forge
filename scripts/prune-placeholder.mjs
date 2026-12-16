@@ -11,3 +11,9 @@ if (existsSync(dir)) {
 }
 
 if (existsSync("out/work") && readdirSync("out/work").length === 0) rmSync("out/work", { recursive: true });
+
+// The /sketches page is preview-only. Remove it from every build that is not a preview.
+const preview = process.env.VERCEL_ENV === "preview" || process.env.SHOW_UNAPPROVED === "1";
+if (!preview) {
+  for (const p of ["out/sketches", "out/sketches.html", "out/sketches.txt"]) rmSync(p, { recursive: true, force: true });
+}

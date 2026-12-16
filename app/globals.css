@@ -8,7 +8,9 @@
    * Components and illustrations read these; none hard-code colours.
    * Run `npm run check:contrast` after changing any colour.
    */
-  :root {
+  /* .theme-light and .theme-dark pin one theme inside a panel (preview sketch page). */
+  :root,
+  .theme-light {
     /* Surfaces and text */
     --background: 40 20% 98%;
     --foreground: 222 22% 11%;
@@ -70,7 +72,8 @@
     --ease-out: cubic-bezier(0.2, 0, 0, 1);
   }
 
-  .dark {
+  .dark,
+  .theme-dark {
     --background: 222 24% 7%;
     --foreground: 220 20% 93%;
     --card: 222 20% 10%;
