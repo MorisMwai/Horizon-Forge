@@ -1,6 +1,10 @@
+import Link from "next/link";
+
+import { howIWork } from "@/data/how-i-work";
 import { tiers, toolsInTier, toolLogo } from "@/data/tools";
 
 export default function About() {
+  const principles = howIWork();
   return (
     <section id="about" aria-labelledby="about-heading" className="border-t border-border py-section">
       <div className="grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
@@ -21,8 +25,33 @@ export default function About() {
             before the build: what should be a bot and what should be an API call, where a person
             stays in the loop, and how the whole thing is monitored once it is live.
           </p>
+          <p>
+            Some of it is intelligent automation: document models that classify claim documents,
+            extract their fields and send low-confidence fields to a person to check.
+          </p>
         </div>
       </div>
+
+      {principles.length > 0 ? (
+        <div className="mt-16 grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+          <h3 id="how-heading" className="font-mono text-label uppercase text-muted-foreground">
+            How I work
+          </h3>
+          <ul aria-labelledby="how-heading" className="space-y-4">
+            {principles.map((p) => (
+              <li key={p.href} className="border-l-2 border-primary/60 pl-4">
+                <p className="text-body text-foreground">{p.text}</p>
+                <Link
+                  href={p.href}
+                  className="mt-1 inline-block text-small text-muted-foreground underline-offset-4 transition-colors duration-fast hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  From: {p.studyTitle}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <div className="mt-16 grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
         <h3 id="tools-heading" className="font-mono text-label uppercase text-muted-foreground">
