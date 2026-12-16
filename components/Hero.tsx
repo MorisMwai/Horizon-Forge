@@ -9,7 +9,7 @@ export default function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="flex flex-col justify-center py-section md:min-h-[calc(100svh-4rem)]"
+      className="flex flex-col justify-center min-h-[calc(100svh-4rem)] py-section"
     >
       <p className="font-mono text-label uppercase text-muted-foreground">
         {siteConfig.title} · {siteConfig.location}
@@ -20,8 +20,7 @@ export default function Hero() {
       </h1>
 
       <p className="mt-6 max-w-2xl text-h3 font-normal text-muted-foreground">
-        Bots are the easy part. I design the automation systems around them, so the work
-        keeps running when the process changes.
+        I build automation that tells a person when it can&apos;t finish the job.
       </p>
 
       <HeroFlow />
