@@ -324,7 +324,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "winjo",
-    approved: false,
+    approved: true,
     title: "Winjo: football jackpot decision support",
     summary:
       "A personal web app that reads pasted jackpot coupons, prices each game from market odds, and locks its suggestions before kickoff.",
