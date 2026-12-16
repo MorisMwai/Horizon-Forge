@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { navItems } from "@/data";
+import { LogoMark } from "@/components/brand/LogoMark";
 import { siteConfig } from "@/site.config";
 import { MobileNav } from "@/components/MobileNav";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -15,12 +16,17 @@ export default function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-4 px-gutter">
-        <Link
-          href="/#top"
-          className="font-mono text-small font-medium tracking-tight text-foreground transition-colors duration-fast hover:text-primary"
-        >
-          {siteConfig.name}
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/#top"
+            aria-label="Home"
+            className="group -m-2 rounded-md p-2 text-foreground transition-colors duration-fast hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <LogoMark size={28} className="mark-anim" />
+          </Link>
+          {/* The name stays real text, next to the Home link rather than inside it. */}
+          <span className="font-mono text-small font-medium tracking-tight text-foreground">{siteConfig.name}</span>
+        </div>
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-1">

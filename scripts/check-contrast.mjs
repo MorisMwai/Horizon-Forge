@@ -1,5 +1,5 @@
 // Checks WCAG 2.2 contrast for every text and UI token pair in app/globals.css,
-// in both the light (:root) and dark (.dark) themes. Exits 1 on any failure.
+// in both the light (:root, .theme-light) and dark (.dark, .theme-dark) themes. Exits 1 on any failure.
 import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
@@ -56,8 +56,8 @@ const pairs = [
   ["ring", "background", 3],
 ];
 
-const light = block(":root");
-const themes = { light, dark: { ...light, ...block(".dark") } };
+const light = block(".theme-light");
+const themes = { light, dark: { ...light, ...block(".theme-dark") } };
 
 let failed = 0;
 for (const [theme, vars] of Object.entries(themes)) {
