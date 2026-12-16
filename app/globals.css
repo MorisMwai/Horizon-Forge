@@ -224,3 +224,49 @@
     animation: none;
   }
 }
+
+/*
+ * Page background: the drawing-sheet dot grid from the illustrations, at page scale. Hard 1px dots
+ * in the border token, so it follows the theme and never competes with text. Cards keep their own
+ * solid fill on top of it.
+ */
+.sheet-grid {
+  background-image: radial-gradient(circle at center, hsl(var(--border)) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+}
+
+/*
+ * Scroll trace (components/ScrollTrace.tsx): a rail in the left margin at 1280 px and up, with the
+ * geometric bot token from the hero riding it as the page scrolls and a teal line drawn behind it.
+ * Pure CSS scroll-driven animation, transform only, tied to scroll position (nothing plays on its
+ * own). Hidden where scroll timelines are unsupported and under reduced motion.
+ */
+.scroll-trace {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1280px) {
+    .scroll-trace {
+      display: block;
+      container-type: size;
+    }
+    .scroll-trace-token {
+      animation: trace-token linear both;
+      animation-timeline: scroll(root block);
+    }
+    .scroll-trace-fill {
+      transform-origin: 50% 0;
+      animation: trace-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes trace-token {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100cqh - 100%)); }
+}
+@keyframes trace-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}

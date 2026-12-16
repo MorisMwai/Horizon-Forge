@@ -161,7 +161,7 @@ function HeroMock() {
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-small text-foreground">
-            4 processed, 1 sent to a person
+            5 exported, 2 checked by a person
             <span className="block text-label text-muted-foreground">Illustration, not live data</span>
           </p>
           <span className="inline-flex min-h-11 items-center rounded-md border border-border px-4 text-small font-medium">
