@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Mail } from "lucide-react";
 
 import { socialLogos } from "@/data/logo-manifest";
 import { siteConfig } from "@/site.config";
@@ -21,7 +20,6 @@ const tile =
 
 export default function Footer() {
   const { linkedin, github, upwork } = siteConfig.links;
-  const email = siteConfig.contact.email;
   const socials: Social[] = [
     ...(linkedin ? [{ key: "linkedin" as const, label: "LinkedIn", href: linkedin }] : []),
     ...(github ? [{ key: "github" as const, label: "GitHub", href: github }] : []),
@@ -29,20 +27,12 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-content gap-8 px-gutter py-12 md:grid-cols-12 md:items-end">
+      <div className="mx-auto grid max-w-content gap-8 px-gutter py-12 md:grid-cols-12 md:items-center">
         <div className="md:col-span-7">
           <p className="flex items-center gap-3 font-mono text-small font-medium tracking-tight text-foreground">
             <LogoMark size={24} />
             {siteConfig.name}
           </p>
-          <p className="mt-4 max-w-md text-body text-muted-foreground">Email is the quickest way to reach me.</p>
-          <a
-            href={`mailto:${email}`}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 text-small font-medium text-primary-foreground transition-opacity duration-fast hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <Mail aria-hidden className="size-4" />
-            {email}
-          </a>
         </div>
 
         <div className="flex flex-col gap-4 md:col-span-5 md:items-end">
