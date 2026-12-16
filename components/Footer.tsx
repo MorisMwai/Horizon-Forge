@@ -59,7 +59,15 @@ export default function Footer() {
                     aria-label={logo.status === "logo" ? name : undefined}
                     className={logo.status === "logo" ? tile : `${tile} w-auto px-3 text-small`}
                   >
-                    {logo.status === "logo" && "file" in logo ? (
+                    {logo.status === "logo" && "fileDark" in logo ? (
+                      // Unmodified raster files from the brand's pack: black in light theme, white in dark.
+                      <>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static export, file must stay byte for byte */}
+                        <img src={logo.file} alt="" width={22} height={20} loading="lazy" decoding="async" className="h-5 w-auto dark:hidden" />
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static export, file must stay byte for byte */}
+                        <img src={logo.fileDark} alt="" width={22} height={20} loading="lazy" decoding="async" className="hidden h-5 w-auto dark:block" />
+                      </>
+                    ) : logo.status === "logo" && "file" in logo ? (
                       // Unmodified brand file; black in light theme, white in dark, as the brand allows.
                       <svg
                         aria-hidden

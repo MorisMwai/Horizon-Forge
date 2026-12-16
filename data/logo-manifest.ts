@@ -18,6 +18,8 @@ export type LogoEntry = {
   status: LogoStatus;
   /** Path under public/ when status is "logo". */
   file?: string;
+  /** Optional second official file for the dark theme (e.g. the brand's white version). */
+  fileDark?: string;
   /** Why the status is what it is, in one line. */
   reason: string;
   /** ISO date the guidelines were last read. */
@@ -114,9 +116,11 @@ export const socialLogos = {
     brand: "LinkedIn",
     assetUrl: "https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip",
     guidelinesUrl: "https://brand.linkedin.com/in-logo",
-    status: "text",
+    status: "logo",
+    file: "/logos/linkedin-inbug-black.png",
+    fileDark: "/logos/linkedin-inbug-white.png",
     reason:
-      "Guidelines allow the [in] logo as a link to your profile (blue, black or white, unmodified), but the official file cannot be downloaded from this build environment. Text until the file is added.",
+      "Guidelines allow the [in] logo as a link to your profile in blue, black or white, unmodified. Files are InBug-Black.png and InBug-White.png from LinkedIn's in-logo.zip, byte for byte; black in light theme, white in dark.",
     checked: "2026-12-16",
   },
 } satisfies Record<string, LogoEntry>;
