@@ -27,13 +27,13 @@ export default function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="border-t border-border py-section">
-      <div className="grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
-        <h2 id="contact-heading" className="text-h2 font-semibold tracking-tight">
+      <div className="mx-auto max-w-2xl">
+        <h2 id="contact-heading" className="text-h2 font-semibold tracking-tight md:text-center">
           Contact
         </h2>
 
-        <div>
-          <p className="max-w-prose text-body text-muted-foreground">
+        <div className="mt-stack">
+          <p className="mx-auto max-w-prose text-body text-muted-foreground md:text-center">
             Email is the best way to reach me. If you want more background first, my LinkedIn and
             GitHub are below.
           </p>

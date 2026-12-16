@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { FlowDiagram } from "@/components/FlowDiagram";
+import { StudySketch, hasSketch } from "@/components/StudySketch";
 import { clean, cleanList, visibleCaseStudies, type Outcome } from "@/lib/case-studies";
 import { siteConfig } from "@/site.config";
 
@@ -100,30 +101,41 @@ export default async function CaseStudyPage({ params }: Props) {
             All work
           </a>
 
-          <header className="mt-8 max-w-3xl">
-            <p className="font-mono text-label uppercase text-muted-foreground">
-              {study.setting}
-              {!study.approved ? " · awaiting sign-off" : null}
-            </p>
-            <h1 className="mt-3 text-h1 font-semibold tracking-tight" style={{ viewTransitionName: `study-${study.slug}` }}>
-              {study.title}
-            </h1>
-            <p className="mt-4 text-h3 font-normal text-muted-foreground">{study.summary}</p>
-            {clean(study.status) || clean(study.period) ? (
-              <dl className="mt-6 grid gap-4 text-small sm:grid-cols-2">
-                {clean(study.status) ? (
-                  <div>
-                    <dt className="font-mono text-label uppercase text-muted-foreground">Status</dt>
-                    <dd className="mt-1 text-foreground">{clean(study.status)}</dd>
-                  </div>
-                ) : null}
-                {clean(study.period) ? (
-                  <div>
-                    <dt className="font-mono text-label uppercase text-muted-foreground">When</dt>
-                    <dd className="mt-1 text-foreground">{clean(study.period)}</dd>
-                  </div>
-                ) : null}
-              </dl>
+          <header className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
+            <div className="max-w-3xl">
+              <p className="font-mono text-label uppercase text-muted-foreground">
+                {study.setting}
+                {!study.approved ? " · awaiting sign-off" : null}
+              </p>
+              <h1 className="mt-3 text-h1 font-semibold tracking-tight" style={{ viewTransitionName: `study-${study.slug}` }}>
+                {study.title}
+              </h1>
+              <p className="mt-4 text-h3 font-normal text-muted-foreground">{study.summary}</p>
+              {clean(study.status) || clean(study.period) ? (
+                <dl className="mt-6 grid gap-4 text-small sm:grid-cols-2">
+                  {clean(study.status) ? (
+                    <div>
+                      <dt className="font-mono text-label uppercase text-muted-foreground">Status</dt>
+                      <dd className="mt-1 text-foreground">{clean(study.status)}</dd>
+                    </div>
+                  ) : null}
+                  {clean(study.period) ? (
+                    <div>
+                      <dt className="font-mono text-label uppercase text-muted-foreground">When</dt>
+                      <dd className="mt-1 text-foreground">{clean(study.period)}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+              ) : null}
+            </div>
+            {hasSketch(study.slug) ? (
+              <figure className="rounded-lg border border-border bg-background p-3 sm:p-4">
+                <StudySketch slug={study.slug} />
+                <figcaption className="mt-2 flex items-center gap-2 font-mono text-label text-muted-foreground">
+                  <span aria-hidden className="inline-block h-2 w-4 shrink-0 rounded-sm bg-flow-highlight" />
+                  Teal marks the control point
+                </figcaption>
+              </figure>
             ) : null}
           </header>
 

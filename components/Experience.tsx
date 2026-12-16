@@ -4,9 +4,11 @@ export default function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-heading" className="border-t border-border py-section">
       <div className="grid gap-stack md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
-        <h2 id="experience-heading" className="text-h2 font-semibold tracking-tight">
-          Experience
-        </h2>
+        <div className="md:sticky md:top-24 md:self-start">
+          <h2 id="experience-heading" className="text-h2 font-semibold tracking-tight">
+            Experience
+          </h2>
+        </div>
 
         <div>
           <ol className="space-y-12">

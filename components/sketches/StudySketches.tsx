@@ -88,7 +88,13 @@ function Tint({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return <rect x={x} y={y} width={w} height={h} rx={8} fillOpacity={0.1} className="stroke-none fill-flow-highlight" />;
 }
 
+export type SketchProps = {
+  /** Inside a link or next to text that says the same thing: hide from assistive tech. */
+  decorative?: boolean;
+};
+
 function Frame({
+  decorative = false,
   label,
   w,
   h,
@@ -96,6 +102,7 @@ function Frame({
   tag,
   children,
 }: {
+  decorative?: boolean;
   label: string;
   w: number;
   h: number;
@@ -106,8 +113,7 @@ function Frame({
   const top = 26;
   return (
     <svg
-      role="img"
-      aria-label={label}
+      {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
       viewBox={`0 ${-top} ${w} ${h + top}`}
       fill="none"
       strokeWidth={2}
@@ -127,9 +133,9 @@ function Frame({
 }
 
 /** Medical claims: an upload split into pages by type, fields extracted, one field flagged for a person. */
-export function MedicalSketch() {
+export function MedicalSketch({ decorative = false }: SketchProps = {}) {
   return (
-    <Frame
+    <Frame decorative={decorative}
       w={320}
       h={200}
       fig="01"
@@ -191,12 +197,12 @@ export function MedicalSketch() {
 }
 
 /** Payments: two columns joined by reference, one unmatched row carried to the next run. */
-export function PaymentsSketch() {
+export function PaymentsSketch({ decorative = false }: SketchProps = {}) {
   const left = ["R3", "R1", "R4", "R2", "R6"];
   const right = ["R1", "R3", "R2", "R4"];
   const rowY = (i: number) => 32 + i * 28;
   return (
-    <Frame
+    <Frame decorative={decorative}
       w={320}
       h={200}
       fig="02"
@@ -258,7 +264,7 @@ export function PaymentsSketch() {
 }
 
 /** Bank rec: cashbook and statement meet at a zero difference, outstanding items listed below. */
-export function BankRecSketch() {
+export function BankRecSketch({ decorative = false }: SketchProps = {}) {
   const box = (x: number, title: string) => (
     <g>
       <rect x={x} y={20} width={92} height={80} rx={6} className={node} />
@@ -271,7 +277,7 @@ export function BankRecSketch() {
     </g>
   );
   return (
-    <Frame
+    <Frame decorative={decorative}
       w={320}
       h={200}
       fig="03"
@@ -308,10 +314,10 @@ export function BankRecSketch() {
 }
 
 /** Winjo: a grid of games with picks, a lock at the kickoff line, a short ticket. */
-export function WinjoSketch() {
+export function WinjoSketch({ decorative = false }: SketchProps = {}) {
   const picks = [0, 1, 2, 0, 2, 1];
   return (
-    <Frame
+    <Frame decorative={decorative}
       w={320}
       h={200}
       fig="05"
@@ -368,7 +374,7 @@ export function WinjoSketch() {
 }
 
 /** Reporting: tables, then a model, then dashboard tiles with a drillthrough arrow. */
-export function ReportingSketch() {
+export function ReportingSketch({ decorative = false }: SketchProps = {}) {
   const table = (y: number) => (
     <g key={y}>
       <rect x={12} y={y} width={60} height={48} rx={3} className={node} />
@@ -376,7 +382,7 @@ export function ReportingSketch() {
     </g>
   );
   return (
-    <Frame
+    <Frame decorative={decorative}
       w={320}
       h={200}
       fig="04"
@@ -490,9 +496,9 @@ const heroLabel =
   "Five queued items pass a bot and an AI classify step. Four are processed and one is sent to a person. Illustration, not live data.";
 
 /** Wide layout, 768 px and up. */
-export function HeroSampleWide() {
+export function HeroSampleWide({ decorative = false }: SketchProps = {}) {
   return (
-    <Frame w={520} h={200} fig="00" tag="SAMPLE RUN" label={heroLabel}>
+    <Frame decorative={decorative} w={520} h={200} fig="00" tag="SAMPLE RUN" label={heroLabel}>
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x={16} y={20 + i * 30} width={64} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
       ))}
@@ -521,9 +527,9 @@ export function HeroSampleWide() {
 }
 
 /** Narrow layout, under 768 px: the same flow, top to bottom. */
-export function HeroSampleNarrow() {
+export function HeroSampleNarrow({ decorative = false }: SketchProps = {}) {
   return (
-    <Frame w={320} h={328} fig="00" tag="SAMPLE RUN" label={heroLabel}>
+    <Frame decorative={decorative} w={320} h={328} fig="00" tag="SAMPLE RUN" label={heroLabel}>
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x={30 + i * 54} y={12} width={44} height={20} rx={3} strokeDasharray="4 3" className="stroke-flow-node-border" />
       ))}
