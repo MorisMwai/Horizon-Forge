@@ -36,10 +36,10 @@ function token(selector, name) {
   return `hsl(${m[1]} ${m[2]}% ${m[3]}%)`;
 }
 
-const light = { fg: token(".theme-light", "foreground"), accent: token(".theme-light", "primary"), bg: token(".theme-light", "background") };
+const light = { fg: token(".theme-light", "primary"), accent: token(".theme-light", "brand-secondary"), bg: token(".theme-light", "background") };
 const dark = {
-  fg: token(".theme-dark", "foreground"),
-  accent: token(".theme-dark", "primary"),
+  fg: token(".theme-dark", "primary"),
+  accent: token(".theme-dark", "brand-secondary"),
   bg: token(".theme-dark", "background"),
   muted: token(".theme-dark", "muted-foreground"),
 };

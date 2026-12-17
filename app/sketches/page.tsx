@@ -262,7 +262,7 @@ export default function SketchesPage() {
         </h2>
         <p className="mt-2 max-w-2xl text-body text-muted-foreground">
           One per card, also used at the top of each study page. Same drawing-sheet language for all five: a dot grid,
-          registration marks, a figure tag, ports where lines meet nodes. Teal marks only the control point each system was
+          registration marks, a figure tag, ports where lines meet nodes. The primary color marks only the control point each system was
           designed around: the field sent for review, the row carried forward, the zero difference, the drill to detail,
           the lock at kickoff. Labels are synthetic.
         </p>

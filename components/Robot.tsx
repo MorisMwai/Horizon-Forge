@@ -174,7 +174,7 @@ export function Robot({ placement }: { placement: Placement }) {
   );
 }
 
-/** The drawing: a round teal body, a screen face, an amber antenna tip and a checked document. */
+/** The drawing: a round body in the primary color, a screen face, an antenna tip in the secondary color and a checked document. */
 function RobotFigure({ mood, look, wave }: { mood: Mood; look: [number, number]; wave: boolean }) {
   const [lx, ly] = look;
   return (
