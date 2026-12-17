@@ -21,7 +21,7 @@ export const siteConfig = {
   },
   /** Footer notice for the product names in data/tools.ts. Update it when that list changes. */
   trademarkNotice:
-    "UiPath is a trademark of UiPath Inc. Microsoft, Azure, Power Apps, Power Automate, Power BI, SQL Server and TypeScript are trademarks of the Microsoft group of companies. AWS is a trademark of Amazon.com, Inc. or its affiliates. Python is a trademark of the Python Software Foundation. PostgreSQL is a registered trademark of the PostgreSQL Community Association. GitHub and the GitHub logo are trademarks of GitHub, Inc. LinkedIn is a trademark of LinkedIn Corporation. Vercel is a trademark of Vercel Inc. This site is not affiliated with or endorsed by any of them.",
+    "UiPath is a trademark of UiPath Inc. Microsoft, Azure, .NET, Power Apps, Power Automate, Power BI, SQL Server and TypeScript are trademarks of the Microsoft group of companies. AWS is a trademark of Amazon.com, Inc. or its affiliates. Python is a trademark of the Python Software Foundation. PostgreSQL is a registered trademark of the PostgreSQL Community Association. GitHub and the GitHub logo are trademarks of GitHub, Inc. LinkedIn is a trademark of LinkedIn Corporation. Postman is a trademark of Postman, Inc. This site is not affiliated with or endorsed by any of them.",
 } as const;
 
 export type SiteConfig = typeof siteConfig;

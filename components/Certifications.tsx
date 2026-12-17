@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 
 import { certifications } from "@/data";
+import { ScrollRow } from "@/components/ScrollRow";
 import { GlyphWatermark, isWideGlyph, ToolGlyph } from "@/components/ToolGlyph";
 
 export default function Certifications() {
@@ -11,11 +12,11 @@ export default function Certifications() {
           Certifications
         </h2>
 
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ScrollRow label="certifications">
           {certifications.map((c) => (
             <li
               key={c.verifyUrl}
-              className="lift group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card p-5 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
+              className="lift group relative flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-lg sm:w-[calc(50%-0.375rem)] border border-border bg-card p-5 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
             >
               <GlyphWatermark glyph={c.glyph} />
               <div className="relative flex items-start gap-3">
@@ -47,7 +48,7 @@ export default function Certifications() {
               </a>
             </li>
           ))}
-        </ul>
+        </ScrollRow>
       </div>
     </section>
   );
