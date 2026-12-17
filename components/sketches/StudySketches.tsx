@@ -44,7 +44,7 @@ export function Label({
   children: ReactNode;
   anchor?: "start" | "middle" | "end";
   accent?: boolean;
-  /** Amber: a step where a person steps in. */
+  /** Secondary color: a step where a person steps in. */
   human?: boolean;
 }) {
   return (
@@ -62,7 +62,7 @@ export function Label({
 
 const node = "fill-flow-node stroke-flow-node-border";
 const accentBox = "fill-flow-node stroke-flow-highlight";
-/** A step where a person steps in: amber, dashed by the caller. */
+/** A step where a person steps in: secondary color, dashed by the caller. */
 const humanBox = "fill-flow-node stroke-flow-human";
 
 /** Blueprint dot grid: one path of zero-length round-capped segments, so it costs a few hundred bytes. */
@@ -88,7 +88,7 @@ export function Port({ x, y, accent = false, human = false }: { x: number; y: nu
   return <circle cx={x} cy={y} r={2.5} className={`stroke-none ${human ? "fill-flow-human" : accent ? "fill-flow-highlight" : "fill-flow-line"}`} />;
 }
 
-/** Flat tint behind the exception path (teal) or a human step (amber, `human`). Low opacity, no gradient. */
+/** Flat tint behind the exception path (primary color) or a human step (secondary color, `human`). Low opacity, no gradient. */
 export function Tint({ x, y, w, h, human = false }: { x: number; y: number; w: number; h: number; human?: boolean }) {
   return <rect x={x} y={y} width={w} height={h} rx={8} fillOpacity={0.1} className={`stroke-none ${human ? "fill-flow-human" : "fill-flow-highlight"}`} />;
 }
@@ -432,7 +432,7 @@ export function ReportingSketch({ decorative = false }: SketchProps = {}) {
 /*
  * Hero "Run a sample": a document pipeline. Files are digitized, classified, extracted and
  * exported. Classify and extract each have a loop below them: low-confidence results go to a
- * person to validate, and validated results train that model. Amber marks the person.
+ * person to validate, and validated results train that model. The secondary color marks the person.
  * The geometry is shared with components/HeroSample.tsx, which moves the file tokens.
  */
 
@@ -452,7 +452,7 @@ export type PipelineGeometry = {
   queue: (i: number) => Point;
   /** Where file i sits inside a stage box: each file keeps its own lane, so tokens never overlap. */
   lane: (b: Box, i: number) => Point;
-  /** Fixed lines: arrows as [path, head x, head y, direction], plus plain teal links. */
+  /** Fixed lines: arrows as [path, head x, head y, direction], plus plain highlighted links. */
   arrows: [string, number, number, Dir][];
   legend: Point;
 };
@@ -561,7 +561,7 @@ function LoopBoxes({ loop }: { loop: Loop }) {
   );
 }
 
-/** The static final state: all five files exported, the two checked by a person in amber. */
+/** The static final state: all five files exported, the two checked by a person in the secondary color. */
 export const FLAGGED = [1, 3] as const;
 function FinalTokens({ g }: { g: PipelineGeometry }) {
   return (
@@ -626,7 +626,7 @@ export function HeroSampleNarrow(props: HeroSampleProps = {}) {
  * How I work: six lifecycle stages in a row, each with a gate below it where a pitfall stops,
  * and a return line from monitoring back to understanding: the loop runs once per increment.
  * `active` (optional) highlights one stage, marks the ones before it as passed and dims the
- * other gates. Teal marks the gates, and the active stage when there is one.
+ * other gates. The primary color marks the gates, and the active stage when there is one.
  */
 export function LifecycleSketch({
   stages,

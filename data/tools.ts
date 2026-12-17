@@ -12,7 +12,8 @@ export type Tool = {
   glyph: Glyph;
   /**
    * Official full-color product icon under public/logos/, shown unaltered beside the name. Microsoft's
-   * Power Platform icon terms forbid cropping, rotating or recoloring, so these never get the watermark.
+   * Power Platform and Azure icon terms forbid cropping, rotating or recoloring; AWS icons get the same
+   * treatment. These never get the watermark.
    */
   icon?: string;
   /** Set by Moris per tool. Day to day: used in current work. Familiar: known, not daily. */
@@ -36,13 +37,8 @@ export const tools: Tool[] = [
   { name: "Power Apps", use: "Front ends where people start, review or approve automated work", brand: "microsoft", glyph: { generic: "app" }, icon: "/logos/power-platform/power-apps.svg", tier: "familiar" },
   { name: "Power BI", use: "Semantic models, DAX measures and reports", brand: "microsoft", glyph: { generic: "chart" }, tier: "familiar" },
   { name: "TypeScript", use: "Web front ends with Next.js and React", brand: "typescript", glyph: { brand: "typescript" }, tier: "familiar" },
-  {
-    name: "Microsoft Azure",
-    use: "Cloud fundamentals and hands-on exposure to the DevOps side, from earlier engineering roles. Not part of my day-to-day automation work.",
-    brand: "microsoft",
-    glyph: { generic: "cloud" }, tier: "familiar",
-  },
-  { name: "AWS", use: "Cloud foundations, certified as a Cloud Practitioner", brand: "aws", glyph: { generic: "cloudCog" }, tier: "familiar" },
+  { name: "Microsoft Azure", use: "Cloud fundamentals and DevOps exposure from earlier roles", brand: "microsoft", glyph: { generic: "cloud" }, icon: "/logos/azure/azure.svg", tier: "familiar" },
+  { name: "AWS", use: "Cloud foundations, certified as a Cloud Practitioner", brand: "aws", glyph: { generic: "cloudCog" }, icon: "/logos/aws/aws-cloud.svg", tier: "familiar" },
   { name: "Vercel", use: "Hosting for web front ends, including this site", brand: "vercel", glyph: { brand: "vercel" }, tier: "familiar" },
 ];
 

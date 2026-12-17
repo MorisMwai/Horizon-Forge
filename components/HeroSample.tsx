@@ -54,7 +54,7 @@ function Tokens({ g, tick, instant }: { g: PipelineGeometry; tick: number | null
         const r = route(g, i);
         const step = stepOf(i, tick);
         const [x, y] = r[step];
-        // Teal from the moment a person picks the file up, and it stays teal through export.
+        // Secondary color from the moment a person picks the file up, through export.
         const validatedAt = r.findIndex((p) => isValidate(g, p));
         const checked = validatedAt > 0 && step >= validatedAt;
         return (

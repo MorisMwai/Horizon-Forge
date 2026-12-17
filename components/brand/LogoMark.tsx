@@ -13,7 +13,7 @@ export function LogoMark({ size = 28, className }: { size?: number; className?: 
       height={size}
       viewBox="0 0 32 32"
       className={className}
-      style={{ ["--mark-fg" as string]: "currentColor", ["--mark-accent" as string]: "hsl(var(--primary))" }}
+      style={{ ["--mark-fg" as string]: "hsl(var(--primary))", ["--mark-accent" as string]: "hsl(var(--brand-secondary))" }}
       dangerouslySetInnerHTML={{ __html: markRegular }}
     />
   );

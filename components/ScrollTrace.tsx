@@ -1,7 +1,7 @@
 import { Robot } from "@/components/Robot";
 
 /**
- * Left-margin scroll trace: a dashed rail, a teal line that draws down it as the page scrolls, and
+ * Left-margin scroll trace: a dashed rail, a line in the primary color that draws down it as the page scrolls, and
  * the site's robot riding the tip (the one character on the site, approved by Moris on Dec 16).
  * CSS does the scroll motion, see `.scroll-trace` in app/globals.css. The rail ignores the pointer;
  * only the robot can be poked and dragged (components/Robot.tsx).

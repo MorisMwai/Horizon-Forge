@@ -58,11 +58,11 @@ export default function About() {
           {tiers.map((tier) => (
             <div key={tier.id}>
               <h4 className="text-small font-semibold text-foreground">{tier.name}</h4>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-3 grid auto-rows-fr gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {toolsInTier(tier.id).map((tool) => (
                   <li
                     key={tool.name}
-                    className="lift group relative flex items-start gap-3 overflow-hidden rounded-lg border border-border bg-card px-4 py-3 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
+                    className="lift group relative flex min-h-[5.25rem] items-start lg:min-h-[6.25rem] xl:min-h-[5.25rem] gap-3 overflow-hidden rounded-lg border border-border bg-card px-4 py-3 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
                   >
                     {tool.icon ? null : <GlyphWatermark glyph={tool.glyph} />}
                     <span className="relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-foreground motion-safe:transition-colors motion-safe:duration-base group-hover:text-primary">
