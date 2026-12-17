@@ -8,7 +8,7 @@ import { LifecycleSketch } from "@/components/sketches/StudySketches";
 type Stage = { id: string; name: string; decision: string; pitfall: string };
 
 /**
- * How I work: six lifecycle stages as tiles, linked to the FIG.06 sketch and a progress track.
+ * How I work: six lifecycle stages as tiles, linked to the lifecycle sketch and a progress track.
  *
  * Hovering a tile (precise pointers only) previews its stage; a click, tap or Enter pins it, and
  * a second press unpins. The sketch lights the stage, marks the ones before it as passed, and the

@@ -98,7 +98,6 @@ export function Frame({
   label,
   w,
   h,
-  fig,
   tag,
   children,
 }: {
@@ -106,7 +105,6 @@ export function Frame({
   label: string;
   w: number;
   h: number;
-  fig: string;
   tag: string;
   children: ReactNode;
 }) {
@@ -122,8 +120,7 @@ export function Frame({
       className="block h-auto w-full [&_*]:[vector-effect:non-scaling-stroke]"
     >
       <text x={0} y={-10} fontSize={10} letterSpacing={1} className="stroke-none fill-muted-foreground font-mono">
-        <tspan className="fill-flow-highlight">FIG.{fig}</tspan>
-        <tspan dx={8}>{tag}</tspan>
+        {tag}
       </text>
       <DotGrid w={w} h={h} />
       <Corners w={w} h={h} />
@@ -138,7 +135,6 @@ export function MedicalSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="01"
       tag="INTAKE / SPLIT / EXTRACT"
       label="An uploaded bundle is split into pages by type, fields are extracted, and one low-confidence field is flagged for review."
     >
@@ -205,7 +201,6 @@ export function PaymentsSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="02"
       tag="MATCH BY REFERENCE"
       label="Statement rows and ledger rows are joined by reference. One statement row has no match and is carried forward to the next run."
     >
@@ -280,7 +275,6 @@ export function BankRecSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="03"
       tag="RECONCILE TO ZERO"
       label="The cashbook and the bank statement meet at a difference of zero, with the outstanding items listed underneath."
     >
@@ -320,7 +314,6 @@ export function WinjoSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="05"
       tag="PICK / LOCK / TICKET"
       label="A grid of games with one pick each, picks lock at the kickoff line, and the picks become a short ticket."
     >
@@ -385,7 +378,6 @@ export function ReportingSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="04"
       tag="TABLES / MODEL / REPORT"
       label="Source tables feed a model, the model feeds dashboard tiles, and one tile drills through to a detail page."
     >
@@ -595,7 +587,7 @@ type HeroSampleProps = SketchProps & {
 
 function Pipeline({ g, decorative = false, layer }: HeroSampleProps & { g: PipelineGeometry }) {
   return (
-    <Frame decorative={decorative} w={g.w} h={g.h} fig="00" tag="SAMPLE RUN / DOCUMENTS" label={heroLabel}>
+    <Frame decorative={decorative} w={g.w} h={g.h} tag="SAMPLE RUN / DOCUMENTS" label={heroLabel}>
       <rect x={g.files.x} y={g.files.y} width={g.files.w} height={g.files.h} rx={4} strokeDasharray="4 3" className="stroke-flow-node-border" />
       <StageBox b={g.digitize} label="digitize" />
       <StageBox b={g.classify} label="classify" />
@@ -646,7 +638,6 @@ export function LifecycleSketch({
       decorative={decorative}
       w={w}
       h={168}
-      fig="06"
       tag="LIFECYCLE / GATES / ITERATE"
       label={`Automation lifecycle: ${stages.join(", ")}, then back to the start for the next increment. Each stage has a gate that stops a pitfall.`}
     >

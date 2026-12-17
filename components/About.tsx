@@ -1,6 +1,7 @@
 import { howIWork } from "@/data/how-i-work";
 import { HowIWork } from "@/components/HowIWork";
-import { tiers, toolsInTier, toolLogo } from "@/data/tools";
+import { tiers, toolsInTier } from "@/data/tools";
+import { GlyphWatermark, isWideGlyph, ToolGlyph } from "@/components/ToolGlyph";
 
 export default function About() {
   const stages = howIWork();
@@ -58,27 +59,21 @@ export default function About() {
             <div key={tier.id}>
               <h4 className="text-small font-semibold text-foreground">{tier.name}</h4>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {toolsInTier(tier.id).map((tool) => {
-                  const logo = toolLogo(tool);
-                  return (
-                    <li
-                      key={tool.name}
-                      className="flex items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground transition-colors duration-fast hover:border-primary/60"
-                    >
-                      {logo ? (
-                        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-logo-tile">
-                          {/* Unaltered brand file, self-hosted. Name is in the text beside it. */}
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={logo} alt="" width={20} height={20} className="size-5" />
-                        </span>
-                      ) : null}
-                      <span className="min-w-0">
-                        <span className="block text-small font-medium">{tool.name}</span>
-                        <span className="block text-label text-muted-foreground">{tool.use}</span>
-                      </span>
-                    </li>
-                  );
-                })}
+                {toolsInTier(tier.id).map((tool) => (
+                  <li
+                    key={tool.name}
+                    className="lift group relative flex items-start gap-3 overflow-hidden rounded-lg border border-border bg-card px-4 py-3 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
+                  >
+                    <GlyphWatermark glyph={tool.glyph} />
+                    <span className="relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-foreground motion-safe:transition-colors motion-safe:duration-base group-hover:text-primary">
+                      <ToolGlyph glyph={tool.glyph} className={isWideGlyph(tool.glyph) ? "h-auto w-6" : "size-[18px]"} />
+                    </span>
+                    <span className="relative min-w-0">
+                      <span className="block text-small font-medium">{tool.name}</span>
+                      <span className="block text-label text-muted-foreground">{tool.use}</span>
+                    </span>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}

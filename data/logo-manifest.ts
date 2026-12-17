@@ -7,6 +7,11 @@
  *   so the brand is shown as a text label only.
  *
  * Re-check a brand before changing its status, and update `checked`.
+ *
+ * Dec 17: Moris chose to show freely published marks on the Tools and Certifications cards despite
+ * the statuses below. Those marks come from Simple Icons (data/brand-icons.ts) and are drawn in the
+ * theme's colors; brands with no free mark (Microsoft, AWS) get a generic icon. The statuses still
+ * record what each brand's own guidelines say.
  */
 export type LogoStatus = "logo" | "text";
 

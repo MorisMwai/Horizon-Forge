@@ -19,11 +19,6 @@ export const siteConfig = {
     /** Optional. Leave empty to hide the Upwork link. */
     upwork: "",
   },
-  /**
-   * Show logos for brands whose guidelines allow it (see data/logo-manifest.ts).
-   * Off: every tool is a text label, which keeps the row consistent while only one brand qualifies.
-   */
-  showToolLogos: false as boolean,
   /** Footer notice for the product names in data/tools.ts. Update it when that list changes. */
   trademarkNotice:
     "UiPath is a trademark of UiPath Inc. Microsoft, Azure, Power Apps, Power Automate, Power BI, SQL Server and TypeScript are trademarks of the Microsoft group of companies. AWS is a trademark of Amazon.com, Inc. or its affiliates. Python is a trademark of the Python Software Foundation. PostgreSQL is a registered trademark of the PostgreSQL Community Association. GitHub and the GitHub logo are trademarks of GitHub, Inc. LinkedIn is a trademark of LinkedIn Corporation. Vercel is a trademark of Vercel Inc. This site is not affiliated with or endorsed by any of them.",

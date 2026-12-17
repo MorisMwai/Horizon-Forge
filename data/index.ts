@@ -1,3 +1,4 @@
+import type { Glyph } from "@/components/ToolGlyph";
 import { visibleCaseStudies, visibleSmallerAutomationsNote } from "@/lib/case-studies";
 
 const hasWork = visibleCaseStudies().length > 0 || visibleSmallerAutomationsNote() !== null;
@@ -89,6 +90,8 @@ export type Certification = {
    * self-hosting, so no badge is set and the issuer name is shown instead. No hotlinking.
    */
   badge?: string;
+  /** Issuer glyph for the card: a Simple Icons mark where one exists, else a generic icon. */
+  glyph: Glyph;
 };
 
 /** True until the end of the expiry month. Evaluated at build time. */
@@ -108,12 +111,14 @@ const allCertifications: Certification[] = [
     issued: "May 2025",
     expires: "May 2028",
     verifyUrl: "https://www.credly.com/badges/f4a0758f-87dc-4a1e-b089-b589d4df9d33",
+    glyph: { generic: "cloudCog" },
   },
   {
     name: "AWS re/Start Graduate",
     issuer: "Amazon Web Services",
     issued: "May 2025",
     verifyUrl: "https://www.credly.com/badges/b8fff847-4197-4250-95dc-7b1765eb74d5",
+    glyph: { generic: "cloud" },
   },
   {
     name: "UiPath Certified Professional Specialized AI Associate",
@@ -121,12 +126,14 @@ const allCertifications: Certification[] = [
     issued: "Jan 2025",
     expires: "Jan 2028",
     verifyUrl: "https://credentials.uipath.com/d8f07e73-6982-47fc-8c78-4d6e9bda0c56",
+    glyph: { brand: "uipath" },
   },
   {
     name: "McKinsey.org Forward Program",
     issuer: "McKinsey.org",
     issued: "Jul 2024",
     verifyUrl: "https://www.credly.com/badges/5509fad8-4a53-4d1b-98cb-da8a750c6d40",
+    glyph: { generic: "school" },
   },
 ];
 
