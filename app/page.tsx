@@ -6,6 +6,7 @@ import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { Robot } from "@/components/Robot";
 import { ScrollTrace } from "@/components/ScrollTrace";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <Header />
       <main id="main" className="sheet-grid relative overflow-clip bg-background">
         <ScrollTrace />
+        <Robot placement="peek" />
         <div className="mx-auto max-w-content px-gutter">
           <Hero />
           <About />

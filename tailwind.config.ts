@@ -55,11 +55,13 @@ const config = {
           foreground: "hsl(var(--card-foreground))",
         },
         "logo-tile": "hsl(var(--logo-tile))",
+        "robot-accent": "hsl(var(--robot-accent))",
         flow: {
           node: "hsl(var(--flow-node))",
           "node-border": "hsl(var(--flow-node-border))",
           line: "hsl(var(--flow-line))",
           highlight: "hsl(var(--flow-highlight))",
+          human: "hsl(var(--flow-human))",
           label: "hsl(var(--flow-label))",
         },
       },

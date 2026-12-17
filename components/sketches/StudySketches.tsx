@@ -37,12 +37,15 @@ export function Label({
   children,
   anchor = "middle",
   accent = false,
+  human = false,
 }: {
   x: number;
   y: number;
   children: ReactNode;
   anchor?: "start" | "middle" | "end";
   accent?: boolean;
+  /** Amber: a step where a person steps in. */
+  human?: boolean;
 }) {
   return (
     <text
@@ -50,7 +53,7 @@ export function Label({
       y={y}
       textAnchor={anchor}
       fontSize={12}
-      className={`stroke-none font-mono ${accent ? "fill-flow-highlight" : "fill-flow-label"}`}
+      className={`stroke-none font-mono ${human ? "fill-flow-human" : accent ? "fill-flow-highlight" : "fill-flow-label"}`}
     >
       {children}
     </text>
@@ -59,6 +62,8 @@ export function Label({
 
 const node = "fill-flow-node stroke-flow-node-border";
 const accentBox = "fill-flow-node stroke-flow-highlight";
+/** A step where a person steps in: amber, dashed by the caller. */
+const humanBox = "fill-flow-node stroke-flow-human";
 
 /** Blueprint dot grid: one path of zero-length round-capped segments, so it costs a few hundred bytes. */
 function DotGrid({ w, h }: { w: number; h: number }) {
@@ -79,13 +84,13 @@ function Corners({ w, h }: { w: number; h: number }) {
 }
 
 /** Connection port: a small filled dot where a line meets a node. */
-export function Port({ x, y, accent = false }: { x: number; y: number; accent?: boolean }) {
-  return <circle cx={x} cy={y} r={2.5} className={`stroke-none ${accent ? "fill-flow-highlight" : "fill-flow-line"}`} />;
+export function Port({ x, y, accent = false, human = false }: { x: number; y: number; accent?: boolean; human?: boolean }) {
+  return <circle cx={x} cy={y} r={2.5} className={`stroke-none ${human ? "fill-flow-human" : accent ? "fill-flow-highlight" : "fill-flow-line"}`} />;
 }
 
-/** Flat tint behind the exception path. Same accent token at low opacity; no gradient. */
-export function Tint({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  return <rect x={x} y={y} width={w} height={h} rx={8} fillOpacity={0.1} className="stroke-none fill-flow-highlight" />;
+/** Flat tint behind the exception path (teal) or a human step (amber, `human`). Low opacity, no gradient. */
+export function Tint({ x, y, w, h, human = false }: { x: number; y: number; w: number; h: number; human?: boolean }) {
+  return <rect x={x} y={y} width={w} height={h} rx={8} fillOpacity={0.1} className={`stroke-none ${human ? "fill-flow-human" : "fill-flow-highlight"}`} />;
 }
 
 export type SketchProps = {
@@ -98,7 +103,6 @@ export function Frame({
   label,
   w,
   h,
-  fig,
   tag,
   children,
 }: {
@@ -106,7 +110,6 @@ export function Frame({
   label: string;
   w: number;
   h: number;
-  fig: string;
   tag: string;
   children: ReactNode;
 }) {
@@ -122,8 +125,7 @@ export function Frame({
       className="block h-auto w-full [&_*]:[vector-effect:non-scaling-stroke]"
     >
       <text x={0} y={-10} fontSize={10} letterSpacing={1} className="stroke-none fill-muted-foreground font-mono">
-        <tspan className="fill-flow-highlight">FIG.{fig}</tspan>
-        <tspan dx={8}>{tag}</tspan>
+        {tag}
       </text>
       <DotGrid w={w} h={h} />
       <Corners w={w} h={h} />
@@ -138,7 +140,6 @@ export function MedicalSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="01"
       tag="INTAKE / SPLIT / EXTRACT"
       label="An uploaded bundle is split into pages by type, fields are extracted, and one low-confidence field is flagged for review."
     >
@@ -158,14 +159,14 @@ export function MedicalSketch({ decorative = false }: SketchProps = {}) {
       <Port x={144} y={36} />
       <Port x={74} y={84} />
       <rect x={172} y={12} width={136} height={156} rx={6} className={node} />
-      <Tint x={178} y={92} w={124} h={32} />
+      <Tint x={178} y={92} w={124} h={32} human />
       {[0, 1, 2, 3].map((i) => {
         const y = 26 + i * 36;
         const flagged = i === 2;
         return (
           <g key={i}>
-            <path d={`M184 ${y + 10} H222`} className={flagged ? "stroke-flow-highlight" : "stroke-flow-line"} />
-            <Port x={184} y={y + 10} accent={flagged} />
+            <path d={`M184 ${y + 10} H222`} className={flagged ? "stroke-flow-human" : "stroke-flow-line"} />
+            <Port x={184} y={y + 10} human={flagged} />
             <rect
               x={226}
               y={y}
@@ -173,10 +174,10 @@ export function MedicalSketch({ decorative = false }: SketchProps = {}) {
               height={20}
               rx={3}
               strokeDasharray={flagged ? "4 3" : undefined}
-              className={flagged ? accentBox : node}
+              className={flagged ? humanBox : node}
             />
             {flagged ? (
-              <Label x={261} y={y + 14} accent>
+              <Label x={261} y={y + 14} human>
                 check
               </Label>
             ) : null}
@@ -205,7 +206,6 @@ export function PaymentsSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="02"
       tag="MATCH BY REFERENCE"
       label="Statement rows and ledger rows are joined by reference. One statement row has no match and is carried forward to the next run."
     >
@@ -280,7 +280,6 @@ export function BankRecSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="03"
       tag="RECONCILE TO ZERO"
       label="The cashbook and the bank statement meet at a difference of zero, with the outstanding items listed underneath."
     >
@@ -320,7 +319,6 @@ export function WinjoSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="05"
       tag="PICK / LOCK / TICKET"
       label="A grid of games with one pick each, picks lock at the kickoff line, and the picks become a short ticket."
     >
@@ -385,7 +383,6 @@ export function ReportingSketch({ decorative = false }: SketchProps = {}) {
     <Frame decorative={decorative}
       w={320}
       h={200}
-      fig="04"
       tag="TABLES / MODEL / REPORT"
       label="Source tables feed a model, the model feeds dashboard tiles, and one tile drills through to a detail page."
     >
@@ -435,7 +432,7 @@ export function ReportingSketch({ decorative = false }: SketchProps = {}) {
 /*
  * Hero "Run a sample": a document pipeline. Files are digitized, classified, extracted and
  * exported. Classify and extract each have a loop below them: low-confidence results go to a
- * person to validate, and validated results train that model. Teal marks the person.
+ * person to validate, and validated results train that model. Amber marks the person.
  * The geometry is shared with components/HeroSample.tsx, which moves the file tokens.
  */
 
@@ -543,7 +540,7 @@ function LoopBoxes({ loop }: { loop: Loop }) {
   const { train, validate } = loop;
   return (
     <g>
-      <Tint x={validate.x - 4} y={validate.y - 4} w={validate.w + 8} h={validate.h + 8} />
+      <Tint x={validate.x - 4} y={validate.y - 4} w={validate.w + 8} h={validate.h + 8} human />
       <rect x={train.x} y={train.y} width={train.w} height={train.h} rx={6} className={node} />
       <Label x={train.x + 8} y={train.y + 15} anchor="start">
         train
@@ -555,23 +552,23 @@ function LoopBoxes({ loop }: { loop: Loop }) {
         height={validate.h}
         rx={6}
         strokeDasharray="4 3"
-        className={accentBox}
+        className={humanBox}
       />
-      <Label x={validate.x + 8} y={validate.y + 15} anchor="start" accent>
+      <Label x={validate.x + 8} y={validate.y + 15} anchor="start" human>
         validate
       </Label>
     </g>
   );
 }
 
-/** The static final state: all five files exported, the two checked by a person in teal. */
+/** The static final state: all five files exported, the two checked by a person in amber. */
 export const FLAGGED = [1, 3] as const;
 function FinalTokens({ g }: { g: PipelineGeometry }) {
   return (
     <g>
       {[0, 1, 2, 3, 4].map((i) => {
         const [x, y] = g.lane(g.export, i);
-        const teal = (FLAGGED as readonly number[]).includes(i);
+        const checked = (FLAGGED as readonly number[]).includes(i);
         return (
           <rect
             key={i}
@@ -580,7 +577,7 @@ function FinalTokens({ g }: { g: PipelineGeometry }) {
             width={14}
             height={14}
             rx={2}
-            className={teal ? "fill-flow-highlight stroke-flow-highlight" : "fill-flow-line stroke-flow-line"}
+            className={checked ? "fill-flow-human stroke-flow-human" : "fill-flow-line stroke-flow-line"}
           />
         );
       })}
@@ -595,7 +592,7 @@ type HeroSampleProps = SketchProps & {
 
 function Pipeline({ g, decorative = false, layer }: HeroSampleProps & { g: PipelineGeometry }) {
   return (
-    <Frame decorative={decorative} w={g.w} h={g.h} fig="00" tag="SAMPLE RUN / DOCUMENTS" label={heroLabel}>
+    <Frame decorative={decorative} w={g.w} h={g.h} tag="SAMPLE RUN / DOCUMENTS" label={heroLabel}>
       <rect x={g.files.x} y={g.files.y} width={g.files.w} height={g.files.h} rx={4} strokeDasharray="4 3" className="stroke-flow-node-border" />
       <StageBox b={g.digitize} label="digitize" />
       <StageBox b={g.classify} label="classify" />
@@ -606,8 +603,8 @@ function Pipeline({ g, decorative = false, layer }: HeroSampleProps & { g: Pipel
       {g.arrows.map(([d, x, y, dir]) => (
         <Arrow key={d} d={d} x={x} y={y} dir={dir} />
       ))}
-      <path d={`M${g.legend[0]} ${g.legend[1] - 4} H${g.legend[0] + 16}`} strokeWidth={3} className="stroke-flow-highlight" />
-      <Label x={g.legend[0] + 24} y={g.legend[1]} anchor="start" accent>
+      <path d={`M${g.legend[0]} ${g.legend[1] - 4} H${g.legend[0] + 16}`} strokeWidth={3} className="stroke-flow-human" />
+      <Label x={g.legend[0] + 24} y={g.legend[1]} anchor="start" human>
         a person validates, the model learns
       </Label>
       {layer ?? <FinalTokens g={g} />}
@@ -646,7 +643,6 @@ export function LifecycleSketch({
       decorative={decorative}
       w={w}
       h={168}
-      fig="06"
       tag="LIFECYCLE / GATES / ITERATE"
       label={`Automation lifecycle: ${stages.join(", ")}, then back to the start for the next increment. Each stage has a gate that stops a pitfall.`}
     >

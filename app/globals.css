@@ -37,10 +37,12 @@
     --ring: 173 80% 28%;
 
     /* Flow diagrams */
-    --flow-node: 0 0% 100%;
-    --flow-node-border: 220 9% 52%;
-    --flow-line: 220 9% 52%;
+    --flow-node: 210 25% 96%;
+    --flow-node-border: 220 14% 38%;
+    --flow-line: 220 10% 48%;
     --flow-highlight: 173 80% 24%;
+    --flow-human: 28 90% 36%;
+    --robot-accent: 35 90% 48%;
     --flow-label: 222 22% 11%;
     /* Neutral tile behind brand logos, light in both themes so logo colors stay legible. */
     --logo-tile: 220 14% 96%;
@@ -96,10 +98,12 @@
     --input: 220 9% 46%;
     --ring: 172 66% 50%;
 
-    --flow-node: 222 20% 10%;
-    --flow-node-border: 220 9% 46%;
-    --flow-line: 220 9% 46%;
+    --flow-node: 222 20% 15%;
+    --flow-node-border: 220 14% 64%;
+    --flow-line: 220 10% 54%;
     --flow-highlight: 172 66% 50%;
+    --flow-human: 38 92% 60%;
+    --robot-accent: 38 92% 60%;
     --flow-label: 220 20% 93%;
     --logo-tile: 220 14% 92%;
   }
@@ -269,4 +273,40 @@
 @keyframes trace-fill {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
+}
+
+/*
+ * Robot (components/Robot.tsx). The rail copy lives inside the scroll trace above. The peek copy
+ * covers every other case: phones, tablets, laptops under 1280 px and browsers without scroll
+ * timelines. Both are hidden under reduced motion. Poke and wave are one-shot (no loops).
+ */
+@media (prefers-reduced-motion: reduce) {
+  .robot-peek {
+    display: none;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1280px) {
+    .robot-peek {
+      display: none;
+    }
+  }
+}
+.robot-poke {
+  animation: robot-poke 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: 50% 100%;
+}
+.robot-wave {
+  animation: robot-wave 520ms ease-in-out;
+}
+@keyframes robot-poke {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.12, 0.86); }
+  60% { transform: scale(0.94, 1.08) translateY(-4px); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes robot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-22deg); }
+  65% { transform: rotate(10deg); }
 }

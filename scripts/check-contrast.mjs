@@ -52,6 +52,13 @@ const pairs = [
   ["flow-highlight", "background", 3],
   ["flow-line", "background", 3],
   ["flow-node-border", "background", 3],
+  ["flow-node-border", "card", 3],
+  ["flow-node-border", "flow-node", 3],
+  ["flow-line", "card", 3],
+  ["flow-highlight", "flow-node", 3],
+  ["flow-human", "flow-node", 4.5],
+  ["flow-human", "background", 4.5],
+  ["flow-human", "card", 4.5],
   ["input", "background", 3],
   ["ring", "background", 3],
 ];

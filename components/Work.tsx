@@ -19,9 +19,15 @@ export default function Work() {
             Preview build: case studies awaiting sign-off are shown here and never in production.
           </p>
         ) : null}
-        <p className="mt-3 flex items-center gap-2 text-small text-muted-foreground">
-          <span aria-hidden className="inline-block h-2 w-4 shrink-0 rounded-sm bg-flow-highlight" />
-          In each sketch, teal marks the control point the system is built around.
+        <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-small text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <span aria-hidden className="inline-block h-2 w-4 shrink-0 rounded-sm bg-flow-highlight" />
+            Teal: the control point each system is built around.
+          </span>
+          <span className="flex items-center gap-2">
+            <span aria-hidden className="inline-block h-2 w-4 shrink-0 rounded-sm bg-flow-human" />
+            Amber: where a person steps in.
+          </span>
         </p>
       </div>
 

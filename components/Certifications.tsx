@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 
 import { certifications } from "@/data";
+import { GlyphWatermark, isWideGlyph, ToolGlyph } from "@/components/ToolGlyph";
 
 export default function Certifications() {
   return (
@@ -12,18 +13,26 @@ export default function Certifications() {
 
         <ul className="grid gap-3 sm:grid-cols-2">
           {certifications.map((c) => (
-            <li key={c.verifyUrl} className="flex flex-col rounded-lg border border-border bg-card p-5 text-card-foreground">
-              <div className="flex items-start gap-3">
+            <li
+              key={c.verifyUrl}
+              className="lift group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card p-5 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
+            >
+              <GlyphWatermark glyph={c.glyph} />
+              <div className="relative flex items-start gap-3">
                 {c.badge ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.badge} alt="" width={48} height={48} className="size-12 shrink-0" />
-                ) : null}
+                  <img src={c.badge} alt="" width={56} height={56} loading="lazy" decoding="async" className="size-14 shrink-0 motion-safe:transition-transform motion-safe:duration-base motion-safe:group-hover:scale-105" />
+                ) : (
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-muted text-foreground motion-safe:transition-colors motion-safe:duration-base group-hover:text-primary">
+                    <ToolGlyph glyph={c.glyph} className={isWideGlyph(c.glyph) ? "h-auto w-9" : "size-6"} />
+                  </span>
+                )}
                 <div className="min-w-0">
                   <p className="font-mono text-label uppercase text-muted-foreground">{c.issuer}</p>
                   <h3 className="mt-1 text-body font-semibold leading-snug">{c.name}</h3>
                 </div>
               </div>
-              <p className="mt-3 font-mono text-label text-muted-foreground">
+              <p className="relative mt-3 font-mono text-label text-muted-foreground">
                 Issued {c.issued}
                 {c.expires ? ` · Valid to ${c.expires}` : null}
               </p>
@@ -31,7 +40,7 @@ export default function Certifications() {
                 href={c.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-6 items-center gap-1.5 self-start text-small font-medium text-primary underline-offset-4 transition-colors duration-fast hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                className="relative mt-4 inline-flex min-h-6 items-center gap-1.5 self-start text-small font-medium text-primary underline-offset-4 transition-colors duration-fast hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
                 Verify<span className="sr-only"> {c.name} (opens in a new tab)</span>
                 <ExternalLink aria-hidden className="size-3.5" />

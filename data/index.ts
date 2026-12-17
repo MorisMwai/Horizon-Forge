@@ -1,3 +1,4 @@
+import type { Glyph } from "@/components/ToolGlyph";
 import { visibleCaseStudies, visibleSmallerAutomationsNote } from "@/lib/case-studies";
 
 const hasWork = visibleCaseStudies().length > 0 || visibleSmallerAutomationsNote() !== null;
@@ -84,11 +85,12 @@ export type Certification = {
   /** Public verification page. Only list credentials that have one. */
   verifyUrl: string;
   /**
-   * Self-hosted badge image under public/, only where the issuer's terms allow self-hosting.
-   * Credly's earner terms (read 2026-12-15) allow sharing through Credly but say nothing about
-   * self-hosting, so no badge is set and the issuer name is shown instead. No hotlinking.
+   * Self-hosted badge image under public/badges/: the earner's own badge file, sent by Moris on
+   * Dec 17 and shown unaltered (only resized). No hotlinking.
    */
   badge?: string;
+  /** Issuer glyph for the card: a Simple Icons mark where one exists, else a generic icon. */
+  glyph: Glyph;
 };
 
 /** True until the end of the expiry month. Evaluated at build time. */
@@ -108,12 +110,16 @@ const allCertifications: Certification[] = [
     issued: "May 2025",
     expires: "May 2028",
     verifyUrl: "https://www.credly.com/badges/f4a0758f-87dc-4a1e-b089-b589d4df9d33",
+    badge: "/badges/aws-cloud-practitioner.png",
+    glyph: { generic: "cloudCog" },
   },
   {
     name: "AWS re/Start Graduate",
     issuer: "Amazon Web Services",
     issued: "May 2025",
     verifyUrl: "https://www.credly.com/badges/b8fff847-4197-4250-95dc-7b1765eb74d5",
+    badge: "/badges/aws-restart-graduate.png",
+    glyph: { generic: "cloud" },
   },
   {
     name: "UiPath Certified Professional Specialized AI Associate",
@@ -121,12 +127,16 @@ const allCertifications: Certification[] = [
     issued: "Jan 2025",
     expires: "Jan 2028",
     verifyUrl: "https://credentials.uipath.com/d8f07e73-6982-47fc-8c78-4d6e9bda0c56",
+    badge: "/badges/uipath-specialized-ai-associate.png",
+    glyph: { brand: "uipath" },
   },
   {
     name: "McKinsey.org Forward Program",
     issuer: "McKinsey.org",
     issued: "Jul 2024",
     verifyUrl: "https://www.credly.com/badges/5509fad8-4a53-4d1b-98cb-da8a750c6d40",
+    badge: "/badges/mckinsey-forward.png",
+    glyph: { generic: "school" },
   },
 ];
 
