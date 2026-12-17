@@ -1,5 +1,6 @@
 import { howIWork } from "@/data/how-i-work";
 import { HowIWork } from "@/components/HowIWork";
+import { ScrollRow } from "@/components/ScrollRow";
 import { tiers, toolsInTier } from "@/data/tools";
 import { GlyphWatermark, isWideGlyph, ToolGlyph } from "@/components/ToolGlyph";
 
@@ -56,13 +57,15 @@ export default function About() {
         </h3>
         <div aria-labelledby="tools-heading" role="group" className="mt-6 grid gap-8">
           {tiers.map((tier) => (
-            <div key={tier.id}>
-              <h4 className="text-small font-semibold text-foreground">{tier.name}</h4>
-              <ul className="mt-3 grid auto-rows-fr gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <ScrollRow
+              key={tier.id}
+              label={`${tier.name} tools`}
+              heading={<h4 className="text-small font-semibold text-foreground">{tier.name}</h4>}
+            >
                 {toolsInTier(tier.id).map((tool) => (
                   <li
                     key={tool.name}
-                    className="lift group relative flex min-h-[5.25rem] items-start lg:min-h-[6.25rem] xl:min-h-[5.25rem] gap-3 overflow-hidden rounded-lg border border-border bg-card px-4 py-3 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
+                    className="lift group relative flex w-[80%] shrink-0 snap-start items-start min-h-[6.125rem] sm:w-[calc(50%-0.375rem)] sm:min-h-[5.25rem] lg:w-[calc((100%-1.5rem)/3)] lg:min-h-[6.125rem] xl:min-h-[5.25rem] gap-3 overflow-hidden rounded-lg border border-border bg-card px-4 py-3 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
                   >
                     {tool.icon ? null : <GlyphWatermark glyph={tool.glyph} />}
                     <span className="relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-foreground motion-safe:transition-colors motion-safe:duration-base group-hover:text-primary">
@@ -80,8 +83,7 @@ export default function About() {
                     </span>
                   </li>
                 ))}
-              </ul>
-            </div>
+            </ScrollRow>
           ))}
         </div>
       </div>

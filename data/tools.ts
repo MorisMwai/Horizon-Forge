@@ -7,7 +7,8 @@ export type Tool = {
   name: string;
   /** One line: what I use it for. Only claims backed by the experience and case studies. */
   use: string;
-  brand: BrandKey;
+  /** Trademark owner, for the logo manifest. Left out for concepts, such as REST APIs, that have no owner. */
+  brand?: BrandKey;
   /** Brand mark where Simple Icons publishes one (CC0 file), else a generic icon. Used for the watermark. */
   glyph: Glyph;
   /**
@@ -39,7 +40,8 @@ export const tools: Tool[] = [
   { name: "TypeScript", use: "Web front ends with Next.js and React", brand: "typescript", glyph: { brand: "typescript" }, tier: "familiar" },
   { name: "Microsoft Azure", use: "Cloud fundamentals and DevOps exposure from earlier roles", brand: "microsoft", glyph: { generic: "cloud" }, icon: "/logos/azure/azure.svg", tier: "familiar" },
   { name: "AWS", use: "Cloud foundations, certified as a Cloud Practitioner", brand: "aws", glyph: { generic: "cloudCog" }, icon: "/logos/aws/aws-cloud.svg", tier: "familiar" },
-  { name: "Vercel", use: "Hosting for web front ends, including this site", brand: "vercel", glyph: { brand: "vercel" }, tier: "familiar" },
+  { name: ".NET", use: "C# and VB.NET in UiPath workflows, plus earlier .NET Core APIs", brand: "microsoft", glyph: { brand: "dotnet" }, tier: "familiar" },
+  { name: "REST APIs", use: "Connecting automations to business systems, tested in Postman", glyph: { generic: "api" }, tier: "familiar" },
 ];
 
 export function toolsInTier(tier: Tier): Tool[] {

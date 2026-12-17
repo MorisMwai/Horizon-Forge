@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 
 import { siteConfig } from "@/site.config";
 import { CopyEmail } from "@/components/CopyEmail";
@@ -22,8 +22,12 @@ function contactLinks(): ContactLink[] {
 const linkClass =
   "lift group flex min-h-14 items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground transition-colors duration-fast hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+const iconClass =
+  "size-4 shrink-0 text-muted-foreground transition-colors duration-fast group-hover:text-primary";
+
 export default function Contact() {
   const email = siteConfig.contact.email;
+  const rows = contactLinks();
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="border-t border-border py-section">
@@ -34,8 +38,8 @@ export default function Contact() {
 
         <div className="mt-stack">
           <p className="mx-auto max-w-prose text-body text-muted-foreground md:text-center">
-            Email is the best way to reach me. If you want more background first, my LinkedIn and
-            GitHub are below.
+            Email is the best way to reach me. If you want more background first, my LinkedIn, GitHub
+            and CV are below.
           </p>
 
           <div className="mt-6 flex gap-3">
@@ -51,22 +55,23 @@ export default function Contact() {
             <CopyEmail email={email} />
           </div>
 
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-            {contactLinks().map((l) => (
+          <ul className={`mt-3 grid gap-3 ${rows.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+            {rows.map((l) => (
               <li key={l.label}>
                 <a
                   href={l.href}
                   {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : { download: "" })}
-                  className={linkClass}
+                  className={`${linkClass} h-full`}
                 >
                   <span className="min-w-0">
                     <span className="block text-small font-medium">{l.label}</span>
                     <span className="block text-label text-muted-foreground">{l.detail}</span>
                   </span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-4 shrink-0 text-muted-foreground transition-colors duration-fast group-hover:text-primary"
-                  />
+                  {l.external ? (
+                    <ArrowUpRight aria-hidden className={iconClass} />
+                  ) : (
+                    <Download aria-hidden className={iconClass} />
+                  )}
                   {l.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                 </a>
               </li>

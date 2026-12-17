@@ -131,6 +131,14 @@ const allCertifications: Certification[] = [
     glyph: { brand: "uipath" },
   },
   {
+    name: "Postman API Fundamentals Student Expert",
+    issuer: "Postman",
+    issued: "Sep 2024",
+    verifyUrl: "https://badges.parchment.com/public/assertions/cKv5-YjLQ1O0hnlQwj4L4A",
+    badge: "/badges/postman-api-fundamentals-student-expert.png",
+    glyph: { brand: "postman" },
+  },
+  {
     name: "McKinsey.org Forward Program",
     issuer: "McKinsey.org",
     issued: "Jul 2024",

@@ -1,4 +1,4 @@
-import { AppWindow, Award, BarChart3, Cloud, CloudCog, Database, GraduationCap, Workflow, type LucideIcon } from "lucide-react";
+import { AppWindow, Award, BarChart3, Cloud, CloudCog, Database, GraduationCap, Webhook, Workflow, type LucideIcon } from "lucide-react";
 
 import { brandPaths, type BrandIcon } from "@/data/brand-icons";
 
@@ -14,6 +14,7 @@ const generic = {
   cloudCog: CloudCog,
   award: Award,
   school: GraduationCap,
+  api: Webhook,
 } satisfies Record<string, LucideIcon>;
 
 /** Wide marks get a viewBox cropped to the artwork so they can be sized by width (see About tiles). */
