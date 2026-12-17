@@ -74,4 +74,4 @@ Illustrations
 Every push to `main` deploys to production on Vercel. Pull requests get a preview deployment.
 
 ## Color
-Indigo is the primary color (name, buttons, links, the control point in each sketch). Teal is the secondary color, used only where it means something: steps where a person steps in, the logo's end node, the robot's antenna and cheeks. Moris chose indigo plus teal on Dec 17 after trying teal plus amber (PR 24); rolling back means changing the `--primary`, `--flow-highlight`, `--flow-human`, `--robot-accent` and `--brand-secondary` values in app/globals.css, then running `npm run build:icons`.
+Teal is the primary color (name, buttons, links, the control point in each sketch). Amber is the secondary color, used only where it means something: steps where a person steps in, the logo's end node, the robot's antenna and cheeks. Moris tried indigo plus teal (PR 25) on Dec 17 and went back to teal plus amber. To switch again, change the `--primary`, `--accent`, `--accent-foreground`, `--ring`, `--flow-highlight`, `--flow-human`, `--robot-accent` and `--brand-secondary` values in app/globals.css, then run `npm run build:icons`.

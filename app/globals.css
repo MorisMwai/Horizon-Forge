@@ -22,28 +22,28 @@
     --muted-foreground: 220 9% 36%;
 
     /* Brand and states */
-    --primary: 243 75% 56%;
+    --primary: 173 80% 24%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 14% 94%;
     --secondary-foreground: 222 22% 11%;
-    --accent: 243 80% 96%;
-    --accent-foreground: 243 70% 38%;
+    --accent: 173 45% 92%;
+    --accent-foreground: 173 80% 18%;
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
     /* Lines and focus */
     --border: 220 13% 86%;
     --input: 220 9% 52%;
-    --ring: 243 75% 56%;
+    --ring: 173 80% 28%;
 
     /* Flow diagrams */
     --flow-node: 210 25% 96%;
     --flow-node-border: 220 14% 38%;
     --flow-line: 220 10% 48%;
-    --flow-highlight: 243 75% 56%;
-    --flow-human: 173 80% 24%;
-    --robot-accent: 173 70% 38%;
-    --brand-secondary: 173 80% 30%;
+    --flow-highlight: 173 80% 24%;
+    --flow-human: 28 90% 36%;
+    --robot-accent: 35 90% 48%;
+    --brand-secondary: 35 90% 48%;
     --flow-label: 222 22% 11%;
     /* Neutral tile behind brand logos, light in both themes so logo colors stay legible. */
     --logo-tile: 220 14% 96%;
@@ -86,26 +86,26 @@
     --muted: 222 16% 16%;
     --muted-foreground: 220 10% 68%;
 
-    --primary: 234 89% 74%;
+    --primary: 172 66% 50%;
     --primary-foreground: 222 24% 7%;
     --secondary: 222 16% 16%;
     --secondary-foreground: 220 20% 93%;
-    --accent: 243 30% 18%;
-    --accent-foreground: 234 89% 84%;
+    --accent: 173 40% 16%;
+    --accent-foreground: 172 66% 72%;
     --destructive: 0 70% 62%;
     --destructive-foreground: 222 24% 7%;
 
     --border: 222 14% 20%;
     --input: 220 9% 46%;
-    --ring: 234 89% 74%;
+    --ring: 172 66% 50%;
 
     --flow-node: 222 20% 15%;
     --flow-node-border: 220 14% 64%;
     --flow-line: 220 10% 54%;
-    --flow-highlight: 234 89% 74%;
-    --flow-human: 172 66% 50%;
-    --robot-accent: 172 66% 50%;
-    --brand-secondary: 172 66% 50%;
+    --flow-highlight: 172 66% 50%;
+    --flow-human: 38 92% 60%;
+    --robot-accent: 38 92% 60%;
+    --brand-secondary: 38 92% 60%;
     --flow-label: 220 20% 93%;
     --logo-tile: 220 14% 92%;
   }
