@@ -21,7 +21,7 @@ export default function Certifications() {
               <div className="relative flex items-start gap-3">
                 {c.badge ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.badge} alt="" width={56} height={56} loading="lazy" decoding="async" className="size-14 shrink-0 motion-safe:transition-transform motion-safe:duration-base motion-safe:group-hover:-rotate-3 motion-safe:group-hover:scale-105" />
+                  <img src={c.badge} alt="" width={56} height={56} loading="lazy" decoding="async" className="size-14 shrink-0 motion-safe:transition-transform motion-safe:duration-base motion-safe:group-hover:scale-105" />
                 ) : (
                   <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-muted text-foreground motion-safe:transition-colors motion-safe:duration-base group-hover:text-primary">
                     <ToolGlyph glyph={c.glyph} className={isWideGlyph(c.glyph) ? "h-auto w-9" : "size-6"} />

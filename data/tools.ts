@@ -8,8 +8,13 @@ export type Tool = {
   /** One line: what I use it for. Only claims backed by the experience and case studies. */
   use: string;
   brand: BrandKey;
-  /** Brand mark where Simple Icons publishes one (CC0 file), else a generic icon. */
+  /** Brand mark where Simple Icons publishes one (CC0 file), else a generic icon. Used for the watermark. */
   glyph: Glyph;
+  /**
+   * Official full-color product icon under public/logos/, shown unaltered beside the name. Microsoft's
+   * Power Platform icon terms forbid cropping, rotating or recoloring, so these never get the watermark.
+   */
+  icon?: string;
   /** Set by Moris per tool. Day to day: used in current work. Familiar: known, not daily. */
   tier: Tier;
 };
@@ -22,13 +27,13 @@ export const tiers: { id: Tier; name: string }[] = [
 export const tools: Tool[] = [
   // Day to day
   { name: "UiPath", use: "Robots, Orchestrator and Document Understanding for document-heavy work", brand: "uipath", glyph: { brand: "uipath" }, tier: "day-to-day" },
-  { name: "Power Automate", use: "Cloud flows that add approvals and workflow around reports and apps", brand: "microsoft", glyph: { generic: "workflow" }, tier: "day-to-day" },
+  { name: "Power Automate", use: "Cloud flows that add approvals and workflow around reports and apps", brand: "microsoft", glyph: { generic: "workflow" }, icon: "/logos/power-platform/power-automate.svg", tier: "day-to-day" },
   { name: "Python", use: "Reconciliation engines, scheduled jobs and APIs with FastAPI", brand: "python", glyph: { brand: "python" }, tier: "day-to-day" },
   { name: "Microsoft SQL Server", use: "Staging, matching and reporting datasets", brand: "microsoft", glyph: { generic: "database" }, tier: "day-to-day" },
   { name: "PostgreSQL", use: "Storage for application data and processing results", brand: "postgresql", glyph: { brand: "postgresql" }, tier: "day-to-day" },
-  { name: "GitHub", use: "Source control, reviews and CI with GitHub Actions", brand: "github", glyph: { brand: "github" }, tier: "day-to-day" },
+  { name: "GitHub", use: "Git for version control, pull request reviews, and CI with GitHub Actions", brand: "github", glyph: { brand: "github" }, tier: "day-to-day" },
   // Familiar
-  { name: "Power Apps", use: "Front ends where people start, review or approve automated work", brand: "microsoft", glyph: { generic: "app" }, tier: "familiar" },
+  { name: "Power Apps", use: "Front ends where people start, review or approve automated work", brand: "microsoft", glyph: { generic: "app" }, icon: "/logos/power-platform/power-apps.svg", tier: "familiar" },
   { name: "Power BI", use: "Semantic models, DAX measures and reports", brand: "microsoft", glyph: { generic: "chart" }, tier: "familiar" },
   { name: "TypeScript", use: "Web front ends with Next.js and React", brand: "typescript", glyph: { brand: "typescript" }, tier: "familiar" },
   {

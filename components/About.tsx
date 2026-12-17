@@ -64,9 +64,15 @@ export default function About() {
                     key={tool.name}
                     className="lift group relative flex items-start gap-3 overflow-hidden rounded-lg border border-border bg-card px-4 py-3 text-card-foreground motion-safe:transition-[border-color,box-shadow] motion-safe:duration-base hover:border-primary/60 hover:shadow-[0_8px_24px_-12px_hsl(var(--primary)/0.35)]"
                   >
-                    <GlyphWatermark glyph={tool.glyph} />
+                    {tool.icon ? null : <GlyphWatermark glyph={tool.glyph} />}
                     <span className="relative mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-foreground motion-safe:transition-colors motion-safe:duration-base group-hover:text-primary">
-                      <ToolGlyph glyph={tool.glyph} className={isWideGlyph(tool.glyph) ? "h-auto w-6" : "size-[18px]"} />
+                      {tool.icon ? (
+                        // Official icon, unaltered: no recolor, crop or rotation (Microsoft's icon terms).
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={tool.icon} alt="" width={20} height={20} loading="lazy" decoding="async" className="size-5" />
+                      ) : (
+                        <ToolGlyph glyph={tool.glyph} className={isWideGlyph(tool.glyph) ? "h-auto w-6" : "size-[18px]"} />
+                      )}
                     </span>
                     <span className="relative min-w-0">
                       <span className="block text-small font-medium">{tool.name}</span>
