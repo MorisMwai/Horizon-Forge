@@ -351,3 +351,14 @@
     display: none;
   }
 }
+
+/* Sideways rows (components/ScrollRow.tsx): fade the edge where more cards wait. The widths come from
+   the component and drop to 0 at either end. Off while the row has keyboard focus, so the ring shows. */
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+}
+.scroll-fade:focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+}

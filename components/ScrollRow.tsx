@@ -1,13 +1,13 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /**
  * A single row of cards that scrolls sideways (swipe, trackpad, keyboard or the arrow buttons) so a
  * growing list keeps one row's height. Nothing moves on its own. Without JS the row still scrolls
- * natively and the buttons stay hidden. The first card cut off at the right edge gets data-peek="true", so the
- * list can highlight what comes next.
+ * natively and the buttons stay hidden. Edges fade where more cards wait
+ * (globals.css .scroll-fade), so a cut-off card reads as "more this way".
  */
 export function ScrollRow({ label, heading, children }: { label: string; heading?: ReactNode; children: ReactNode }) {
   const rowRef = useRef<HTMLUListElement>(null);
@@ -17,15 +17,6 @@ export function ScrollRow({ label, heading, children }: { label: string; heading
     const row = rowRef.current;
     if (!row) return;
     setEdges({ start: row.scrollLeft <= 1, end: row.scrollLeft + row.clientWidth >= row.scrollWidth - 1 });
-    // Mark the first card that is only partly in view, so it can be highlighted as "next".
-    const rowRight = row.getBoundingClientRect().right;
-    let marked = false;
-    for (const card of Array.from(row.children) as HTMLElement[]) {
-      const peeking = !marked && card.getBoundingClientRect().right > rowRight + 1;
-      if (peeking) marked = true;
-      if (peeking) card.dataset.peek = "true";
-      else delete card.dataset.peek;
-    }
   }, []);
 
   useEffect(() => {
@@ -68,7 +59,8 @@ export function ScrollRow({ label, heading, children }: { label: string; heading
         ref={rowRef}
         tabIndex={0}
         aria-label={`${label}, scrolls sideways`}
-        className="-mx-1 flex snap-x snap-mandatory scroll-px-1 gap-3 overflow-x-auto scroll-smooth px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:scroll-auto"
+        style={{ "--fade-start": edges.start ? "0px" : "3rem", "--fade-end": edges.end ? "0px" : "3rem" } as CSSProperties}
+        className="scroll-fade -mx-1 flex snap-x snap-mandatory scroll-px-1 gap-3 overflow-x-auto scroll-smooth px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:scroll-auto"
       >
         {children}
       </ul>
