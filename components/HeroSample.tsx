@@ -56,7 +56,7 @@ function Tokens({ g, tick, instant }: { g: PipelineGeometry; tick: number | null
         const [x, y] = r[step];
         // Teal from the moment a person picks the file up, and it stays teal through export.
         const validatedAt = r.findIndex((p) => isValidate(g, p));
-        const teal = validatedAt > 0 && step >= validatedAt;
+        const checked = validatedAt > 0 && step >= validatedAt;
         return (
           <g
             key={i}
@@ -70,8 +70,8 @@ function Tokens({ g, tick, instant }: { g: PipelineGeometry; tick: number | null
               width={14}
               height={14}
               rx={2}
-              className="fill-flow-highlight stroke-flow-highlight"
-              style={{ opacity: teal ? 1 : 0, transition: instant ? "none" : "opacity 200ms var(--ease-out)" }}
+              className="fill-flow-human stroke-flow-human"
+              style={{ opacity: checked ? 1 : 0, transition: instant ? "none" : "opacity 200ms var(--ease-out)" }}
             />
           </g>
         );

@@ -41,6 +41,7 @@
     --flow-node-border: 220 14% 38%;
     --flow-line: 220 10% 48%;
     --flow-highlight: 173 80% 24%;
+    --flow-human: 28 90% 36%;
     --robot-accent: 35 90% 48%;
     --flow-label: 222 22% 11%;
     /* Neutral tile behind brand logos, light in both themes so logo colors stay legible. */
@@ -101,6 +102,7 @@
     --flow-node-border: 220 14% 64%;
     --flow-line: 220 10% 54%;
     --flow-highlight: 172 66% 50%;
+    --flow-human: 38 92% 60%;
     --robot-accent: 38 92% 60%;
     --flow-label: 220 20% 93%;
     --logo-tile: 220 14% 92%;

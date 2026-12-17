@@ -61,6 +61,7 @@ const config = {
           "node-border": "hsl(var(--flow-node-border))",
           line: "hsl(var(--flow-line))",
           highlight: "hsl(var(--flow-highlight))",
+          human: "hsl(var(--flow-human))",
           label: "hsl(var(--flow-label))",
         },
       },
