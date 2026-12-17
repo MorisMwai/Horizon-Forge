@@ -133,7 +133,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 <StudySketch slug={study.slug} />
                 <figcaption className="mt-2 flex items-center gap-2 font-mono text-label text-muted-foreground">
                   <span aria-hidden className="inline-block h-2 w-4 shrink-0 rounded-sm bg-flow-highlight" />
-                  Indigo marks the control point
+                  Teal marks the control point
                 </figcaption>
               </figure>
             ) : null}
