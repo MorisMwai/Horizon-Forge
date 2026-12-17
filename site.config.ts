@@ -14,8 +14,8 @@ export const siteConfig = {
   links: {
     linkedin: "https://www.linkedin.com/in/moris-m/",
     github: "https://github.com/MorisMwai",
-    /** Path under public/, e.g. "/moris-mwai-cv.pdf". Null until the file is added. */
-    cv: null as string | null,
+    /** Path under public/. Replace the file to update the CV; see README "Updating the CV". */
+    cv: "/moris-mwai-wachira-cv.pdf" as string | null,
     /** Optional. Leave empty to hide the Upwork link. */
     upwork: "",
   },

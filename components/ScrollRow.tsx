@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
  * growing list keeps one row's height. Nothing moves on its own. Without JS the row still scrolls
  * natively and the buttons stay hidden.
  */
-export function ScrollRow({ label, children }: { label: string; children: ReactNode }) {
+export function ScrollRow({ label, heading, children }: { label: string; heading?: ReactNode; children: ReactNode }) {
   const rowRef = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -45,11 +45,12 @@ export function ScrollRow({ label, children }: { label: string; children: ReactN
   return (
     // min-w-0: inside a grid column the row must not grow to its content width.
     <div className="min-w-0">
-      <div className="no-js:hidden mb-3 flex justify-end gap-2">
-        <button type="button" className={button} onClick={() => step(-1)} disabled={edges.start} aria-label={`Previous ${label}`}>
+      <div className="mb-3 flex items-center justify-end gap-2">
+        {heading ? <div className="mr-auto min-w-0">{heading}</div> : null}
+        <button type="button" className={`${button} no-js:hidden`} onClick={() => step(-1)} disabled={edges.start} aria-label={`Previous ${label}`}>
           <ChevronLeft aria-hidden className="size-4" />
         </button>
-        <button type="button" className={button} onClick={() => step(1)} disabled={edges.end} aria-label={`Next ${label}`}>
+        <button type="button" className={`${button} no-js:hidden`} onClick={() => step(1)} disabled={edges.end} aria-label={`Next ${label}`}>
           <ChevronRight aria-hidden className="size-4" />
         </button>
       </div>

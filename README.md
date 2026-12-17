@@ -49,7 +49,7 @@ Motion
 - Everything is static under `prefers-reduced-motion`, and all content is visible without JavaScript.
 - Section reveal: once per section, opacity plus an 8 px rise and scale 0.98 to 1, 250 ms. Only sections that start below the fold.
 - Hover and focus lift (`.lift`): whole-card links, Tools tiles and certification cards scale to 1.02 (wide lead card 1.01), 200 ms, only under `(hover: hover) and (pointer: fine)`.
-- Certifications sit in one sideways row (`components/ScrollRow.tsx`): native scroll snap, swipe on touch, Previous and Next buttons for mouse and keyboard. Nothing moves on its own, so a growing list keeps the same height. Smooth scrolling is off under reduced motion; without JS the buttons hide and the row still scrolls.
+- Certifications and each Tools tier sit in one sideways row (`components/ScrollRow.tsx`): native scroll snap, swipe on touch, Previous and Next buttons for mouse and keyboard. Nothing moves on its own, so a growing list keeps the same height. Smooth scrolling is off under reduced motion; without JS the buttons hide and the row still scrolls.
 - Tools and certification cards carry a large, faint, blurred watermark of the tool or issuer mark (`GlyphWatermark` in `components/ToolGlyph.tsx`) that takes the primary color on hover. Marks come from Simple Icons (CC0 files, the trademarks stay their owners'); Microsoft and AWS asked Simple Icons to remove theirs, so those tools get a generic watermark. Power Automate, Power Apps, Azure and AWS show the official icons from Microsoft's and AWS's icon packages (public/logos/) beside the name, unaltered and with no watermark, because Microsoft's icon terms forbid recoloring, cropping or rotating them. Certification cards show the earner's own badge files (public/badges/, resized only). REST APIs is a concept with no owner, so it gets a generic lucide icon. Moris accepted the trademark risk on Dec 17.
 - Sketches carry no figure numbers (dropped Dec 17); outlines use the `flow-node-border` token, checked at 3:1 against cards in `check:contrast`.
 - How I work tiles are buttons, so they take the lift too (1.015). Hover previews a stage on precise pointers; click, tap or Enter pins it. The lifecycle sketch, the progress track and the phone rail follow the active stage with color and transform transitions only, off under reduced motion. Without JS the tiles and sketch are static and the track is hidden.
@@ -65,6 +65,14 @@ Illustrations
 - Inline SVG only (`components/sketches/StudySketches.tsx`): geometric, 2 px strokes at any size (`vector-effect: non-scaling-stroke`), theme tokens only.
 - No gradients, shadows, faces, people or mascot. Synthetic labels only, no invented numbers. Each one under 8 kB gzipped.
 - Preview them, with the layout map, at `/sketches` on a preview deployment.
+
+## Updating the CV
+
+The Contact section links to `public/moris-mwai-wachira-cv.pdf` (set in `site.config.ts` as `links.cv`). Moris owns its contents; the site only serves the file.
+
+To update it, replace that file with the new PDF under the same name and merge to `main`. On GitHub: open `public/`, choose Add file, Upload files, drop the new PDF renamed to `moris-mwai-wachira-cv.pdf`, and commit on a new branch with a pull request. Vercel deploys it when the pull request merges. Keeping the name keeps every shared link working. To hide the link, set `links.cv` to `null`.
+
+The banned-terms scan reads text files only, so it does not check the PDF.
 
 ## Banned-terms scan
 
