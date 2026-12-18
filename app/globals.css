@@ -150,20 +150,55 @@
   }
 }
 
-/* One-shot scroll reveal. Content is visible by default; components/ScrollReveal.tsx only adds
-   `reveal-pending` to sections still below the fold, and only when motion is allowed. */
+/* One-shot scroll reveal (components/ScrollReveal.tsx). Content is visible by default; the script
+   only marks sections still below the fold, and only when motion is allowed. Inside a section the
+   items rise 16px and fade in, 70 ms apart (--reveal-i), then the classes come off. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-pending {
+  .reveal-pending .reveal-item {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
-    transform-origin: 50% 0;
+    transform: translateY(16px);
   }
-  .reveal-pending.reveal-in {
+  .reveal-pending.reveal-in .reveal-item {
     opacity: 1;
     transform: none;
     transition:
-      opacity 250ms var(--ease-out),
-      transform 250ms var(--ease-out);
+      opacity 450ms var(--ease-out),
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--reveal-i, 0) * 70ms);
+  }
+
+  /* Hero on first load: each child of .hero-rise settles in turn, then the sample. CSS only, so it
+     runs without JS. The hook line (.hero-lcp) only rises and never fades, so the largest paint
+     is not held back. */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes hero-rise-only {
+    from {
+      transform: translateY(16px);
+    }
+  }
+  .hero-rise > *,
+  .hero-rise-late {
+    animation: hero-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-rise > .hero-lcp {
+    animation-name: hero-rise-only;
+  }
+  .hero-rise > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .hero-rise > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .hero-rise > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+  .hero-rise-late {
+    animation-delay: 320ms;
   }
 }
 

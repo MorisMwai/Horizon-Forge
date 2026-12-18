@@ -2,36 +2,70 @@
 
 import { useEffect } from "react";
 
+/** Elements that settle in one after another inside a revealed section. */
+const ITEMS = "h2, h3, h4, p, li, figure, .marquee-viewport, [data-reveal-item]";
+/** Never staggered: tiles inside the moving rows (the row moves as one) and pieces of an item. */
+const SKIP = ".marquee-viewport *";
+const STEP_MS = 70;
+const MAX_STEPS = 8;
+const DURATION_MS = 600;
+
 /**
- * Fades sections in once (opacity plus an 8px rise) as they scroll into view.
- * Content is visible by default: only sections that start below the fold get the pending class,
- * nothing happens under prefers-reduced-motion, and nothing re-hides once revealed.
+ * Sections below the fold settle into place once as they scroll into view: their headings, text,
+ * cards and figures rise 16px and fade in, one after another (70 ms apart, capped).
+ * Content is visible by default: only sections that start below the fold are touched, nothing
+ * happens under prefers-reduced-motion, nothing re-hides, and the classes come off when it ends.
  */
 export function ScrollReveal() {
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const targets = Array.from(document.querySelectorAll<HTMLElement>("main section:not(#top)")).filter(
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section:not(#top)")).filter(
       (el) => el.getBoundingClientRect().top > window.innerHeight,
     );
-    if (targets.length === 0) return;
+    if (sections.length === 0) return;
 
+    const itemsOf = new Map<HTMLElement, HTMLElement[]>();
+    for (const section of sections) {
+      const all = Array.from(section.querySelectorAll<HTMLElement>(ITEMS)).filter((el) => !el.matches(SKIP));
+      // Keep only the outermost item, so a card and the text inside it don't both move.
+      const items = all.filter((el) => !all.some((other) => other !== el && other.contains(el)));
+      items.forEach((el, index) => {
+        el.style.setProperty("--reveal-i", String(Math.min(index, MAX_STEPS)));
+        el.classList.add("reveal-item");
+      });
+      itemsOf.set(section, items);
+      section.classList.add("reveal-pending");
+    }
+
+    const timers: number[] = [];
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.classList.add("reveal-in");
-          io.unobserve(entry.target);
+          const section = entry.target as HTMLElement;
+          section.classList.add("reveal-in");
+          io.unobserve(section);
+          // Hand the elements back to their own transitions (hover lift and so on) once settled.
+          timers.push(
+            window.setTimeout(() => {
+              section.classList.remove("reveal-pending", "reveal-in");
+              for (const el of itemsOf.get(section) ?? []) {
+                el.classList.remove("reveal-item");
+                el.style.removeProperty("--reveal-i");
+              }
+            }, DURATION_MS + MAX_STEPS * STEP_MS + 100),
+          );
         }
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -12% 0px" },
     );
-    for (const el of targets) {
-      el.classList.add("reveal-pending");
-      io.observe(el);
-    }
-    return () => io.disconnect();
+    for (const section of sections) io.observe(section);
+    return () => {
+      io.disconnect();
+      timers.forEach(window.clearTimeout);
+    };
   }, []);
 
   return null;
