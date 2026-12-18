@@ -13,7 +13,8 @@ export default function Hero() {
     >
       {/* Text left, sample right from 1024 px; stacked below that, with the buttons before the sample. */}
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-12">
-        <div>
+        {/* hero-rise: each child settles into place on load, one after another (globals.css). */}
+        <div className="hero-rise">
           <p className="font-mono text-label uppercase text-muted-foreground">
             {siteConfig.title} · {siteConfig.location}
           </p>
@@ -22,7 +23,7 @@ export default function Hero() {
             {siteConfig.name}
           </h1>
 
-          <p className="mt-6 max-w-2xl text-h3 font-normal text-muted-foreground">
+          <p className="hero-lcp mt-6 max-w-2xl text-h3 font-normal text-muted-foreground">
             Bots are the easy part. I design the automation systems around them, so the work
             keeps running when the process changes.
           </p>
@@ -50,7 +51,7 @@ export default function Hero() {
             )}
           </div>
         </div>
-        <div className="w-full max-w-xl lg:max-w-none">
+        <div className="hero-rise-late w-full max-w-xl lg:max-w-none">
           <HeroSample />
         </div>
       </div>
