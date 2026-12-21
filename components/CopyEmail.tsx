@@ -33,7 +33,7 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        className="inline-flex min-h-14 min-w-28 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-small font-medium text-card-foreground transition-colors duration-fast hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring no-js:hidden"
+        className="press inline-flex min-h-14 min-w-28 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-small font-medium text-card-foreground transition-colors duration-fast hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring no-js:hidden"
       >
         <span className="relative size-4" aria-hidden>
           <Copy

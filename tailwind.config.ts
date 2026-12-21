@@ -11,6 +11,9 @@ const config = {
     "./data/**/*.{ts,tsx}",
   ],
   prefix: "",
+  // hover: styles only apply on devices with a real hover (mouse or trackpad), so a tap on a
+  // phone never leaves an icon nudged or a color stuck in its hover state.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     container: {
       center: true,
@@ -93,6 +96,7 @@ const config = {
       },
       transitionTimingFunction: {
         out: "var(--ease-out)",
+        "in-out": "var(--ease-in-out)",
       },
       keyframes: {
         "rise-in": {

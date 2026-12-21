@@ -21,7 +21,7 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 const iconButton =
-  "inline-flex size-10 items-center justify-center rounded-full text-foreground transition-colors duration-fast hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "press inline-flex size-10 items-center justify-center rounded-full text-foreground transition-colors duration-fast hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function MobileNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
@@ -103,7 +103,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         <div className="space-y-4 border-t border-border px-gutter py-6">
           <a
             href={`mailto:${siteConfig.contact.email}`}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-small font-medium text-primary-foreground transition-colors duration-fast hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="press flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-small font-medium text-primary-foreground transition-colors duration-fast hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Mail aria-hidden className="size-4" />
             Get in touch

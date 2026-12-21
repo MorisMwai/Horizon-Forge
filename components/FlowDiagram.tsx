@@ -16,7 +16,16 @@ import { useHydrated } from "@/lib/use-hydrated";
  * to step through, and the active step's detail shows below the diagram. Nothing plays by itself.
  *
  * It draws in once when it first scrolls into view; under prefers-reduced-motion it is static.
+ * Draw-in order is cause then effect: a step appears, its connector grows down, and the next step
+ * appears as the connector reaches it (a 20 ms overlap so it reads as one motion, not a queue).
  */
+
+/** Time between one step appearing and the next. */
+const DRAW_STEP_MS = 140;
+/** A connector starts this long after its step appears... */
+const LINE_DELAY_MS = 40;
+/** ...and takes this long, so it lands just after the next step starts (40 + 120 = 160 > 140). */
+const LINE_MS = 120;
 export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string }) {
   const ref = useRef<HTMLOListElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -67,7 +76,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
   };
 
   const drawIn =
-    "block motion-safe:translate-y-1 motion-safe:opacity-0 motion-safe:transition motion-safe:duration-base motion-safe:ease-out motion-safe:group-data-[drawn=true]/flow:translate-y-0 motion-safe:group-data-[drawn=true]/flow:opacity-100";
+    "block motion-safe:translate-y-1 motion-safe:opacity-0 motion-safe:transition-[opacity,transform] motion-safe:duration-base motion-safe:ease-out motion-safe:group-data-[drawn=true]/flow:translate-y-0 motion-safe:group-data-[drawn=true]/flow:opacity-100";
   const nodeBase =
     "block w-full rounded-md border px-3 py-2 text-left text-small text-flow-label transition-colors duration-fast";
 
@@ -85,15 +94,15 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
               {i < steps.length - 1 ? (
                 <span
                   aria-hidden
-                  style={{ transitionDelay: `${i * 120 + 80}ms` }}
-                  className="absolute left-[11px] top-7 h-[calc(100%-1.5rem)] w-px origin-top bg-flow-line motion-safe:scale-y-0 motion-safe:transition-transform motion-safe:duration-slow motion-safe:ease-out motion-safe:group-data-[drawn=true]/flow:scale-y-100"
+                  style={{ transitionDelay: `${i * DRAW_STEP_MS + LINE_DELAY_MS}ms`, transitionDuration: `${LINE_MS}ms` }}
+                  className="absolute left-[11px] top-7 h-[calc(100%-1.5rem)] w-px origin-top bg-flow-line motion-safe:scale-y-0 motion-safe:transition-transform motion-safe:ease-in-out motion-safe:group-data-[drawn=true]/flow:scale-y-100"
                 />
               ) : null}
               {/* Outer span carries the one-time draw-in (with its stagger delay); the inner span
                   carries the active color, so stepping through is never delayed. */}
               <span
                 aria-hidden
-                style={{ transitionDelay: `${i * 120}ms` }}
+                style={{ transitionDelay: `${i * DRAW_STEP_MS}ms` }}
                 className="absolute left-0 top-0.5 motion-safe:opacity-0 motion-safe:transition-opacity motion-safe:duration-base motion-safe:group-data-[drawn=true]/flow:opacity-100"
               >
                 <span
@@ -106,7 +115,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
                   {i + 1}
                 </span>
               </span>
-              <span style={{ transitionDelay: `${i * 120}ms` }} className={drawIn}>
+              <span style={{ transitionDelay: `${i * DRAW_STEP_MS}ms` }} className={drawIn}>
               {interactive ? (
                 <button
                   ref={(el) => {
@@ -118,7 +127,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
                   aria-controls={detailId}
                   onClick={() => go(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
-                  className={`${nodeBase} cursor-pointer hover:border-flow-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`press ${nodeBase} cursor-pointer hover:border-flow-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isActive ? "border-flow-highlight bg-flow-node" : "border-flow-node-border bg-flow-node"
                   }`}
                 >
@@ -150,7 +159,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
               type="button"
               onClick={() => go(active - 1)}
               disabled={active === 0}
-              className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="press inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChevronLeft aria-hidden className="size-4" /> Previous
             </button>
@@ -158,7 +167,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
               type="button"
               onClick={() => go(active + 1)}
               disabled={active === steps.length - 1}
-              className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="press inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Next <ChevronRight aria-hidden className="size-4" />
             </button>
