@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
       "Intelligent automation for claim documents: UiPath Document Understanding classifies and splits each upload, extracts the fields, and flags low-confidence fields for a person to check.",
     setting: "A financial services group's claims team",
     kind: "Employer project",
-    status: "Deployed to a production environment, in business testing.",
+    status: "Deployed to a production environment.",
     period: "2026",
     context: [
       "Claim documents such as invoices, discharge summaries, pre-authorizations and letters of undertaking were vetted by hand.",
@@ -176,10 +176,6 @@ export const caseStudies: CaseStudy[] = [
               source: "measured",
             },
             { text: "Mobile money match rate about 98%.", source: "measured" },
-            {
-              text: "Every automatically posted bank credit matches. The rest are posted manually the next day.",
-              source: "measured",
-            },
             { text: "Customer numbers read correctly in over 99% of matched rows (496 of 499).", source: "measured" },
           ],
         },
