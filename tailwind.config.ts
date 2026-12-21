@@ -93,6 +93,7 @@ const config = {
       },
       transitionTimingFunction: {
         out: "var(--ease-out)",
+        "in-out": "var(--ease-in-out)",
       },
       keyframes: {
         "rise-in": {

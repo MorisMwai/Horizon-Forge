@@ -23,14 +23,18 @@ import { useHydrated } from "@/lib/use-hydrated";
  *
  * - Server HTML and no-JS: the static final state, no button.
  * - Reduced motion: the same static final state, no button.
- * - Otherwise a button replays the run on click only: one 300 ms transform per hop,
- *   a hop every 380 ms, about 3.4 s in total. No autoplay, no loop.
+ * - Otherwise a button replays the run on click only: one 340 ms transform per hop, a hop every
+ *   380 ms, about 3.4 s in total. No autoplay, no loop. Hops ease in and out (they travel from one
+ *   stage to the next on screen), so each file visibly leaves one box and lands in the next instead
+ *   of jumping and then creeping.
  * - Screen readers get the SVG's label, a hidden ordered list of the steps, and one
  *   live-region message when a run ends.
  */
 
 const ITEMS = 5;
 const STEP_MS = 380;
+/** Each hop nearly fills its tick, leaving a short rest in the box before the next one. */
+const HOP_MS = 340;
 
 /** Every position a file visits, in order. File i starts moving on tick i + 1. */
 function route(g: PipelineGeometry, i: number): Point[] {
@@ -62,7 +66,7 @@ function Tokens({ g, tick, instant }: { g: PipelineGeometry; tick: number | null
             key={i}
             style={{
               transform: `translate(${x}px, ${y}px)`,
-              transition: instant ? "none" : "transform 300ms var(--ease-out)",
+              transition: instant ? "none" : `transform ${HOP_MS}ms var(--ease-in-out)`,
             }}
           >
             <rect width={14} height={14} rx={2} className="fill-flow-line stroke-flow-line" />
