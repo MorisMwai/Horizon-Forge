@@ -8,8 +8,9 @@
     #small    for 16 to 32 px (favicons), with heavier strokes and nodes
   Colours are CSS variables so each target sets its own: --mark-fg, --mark-accent.
   Hollow nodes are cut out with a mask, so they show whatever is behind the mark.
-  In #regular, .mark-path and .mark-node (with --i, the order along the path) drive the
-  header animation in app/globals.css; elsewhere they do nothing.
+  In #regular the path is split at the middle vertex into two strokes, so the header animation
+  (app/globals.css) can key the M out as Morse "M": dash, short gap, dash. .mark-path and
+  .mark-node carry --t, when each one starts; elsewhere they do nothing and the M looks the same.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <g id="regular">
@@ -18,10 +19,11 @@
       <circle cx="5" cy="27" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="16" cy="17" r="2"/><circle cx="27" cy="5" r="2"/>
     </mask>
     <g mask="url(#regular-holes)" fill="var(--mark-fg)">
-      <polyline class="mark-path" points="5,27 5,5 16,17 27,5 27,27" fill="none" stroke="var(--mark-fg)" stroke-width="2" stroke-linejoin="round"/>
-      <circle class="mark-node" style="--i:0" cx="5" cy="27" r="4"/><circle class="mark-node" style="--i:1" cx="5" cy="5" r="4"/><circle class="mark-node" style="--i:2" cx="16" cy="17" r="4"/><circle class="mark-node" style="--i:3" cx="27" cy="5" r="4"/>
+      <polyline class="mark-path" style="--t:0ms" pathLength="1" points="5,27 5,5 16,17" fill="none" stroke="var(--mark-fg)" stroke-width="2" stroke-linejoin="round"/>
+      <polyline class="mark-path" style="--t:320ms" pathLength="1" points="16,17 27,5 27,27" fill="none" stroke="var(--mark-fg)" stroke-width="2" stroke-linejoin="round"/>
+      <circle class="mark-node" style="--t:0ms" cx="5" cy="27" r="4"/><circle class="mark-node" style="--t:140ms" cx="5" cy="5" r="4"/><circle class="mark-node" style="--t:240ms" cx="16" cy="17" r="4"/><circle class="mark-node" style="--t:420ms" cx="27" cy="5" r="4"/>
     </g>
-    <circle class="mark-node" style="--i:5" cx="27" cy="27" r="4" fill="var(--mark-accent)"/>
+    <circle class="mark-node" style="--t:560ms" cx="27" cy="27" r="4" fill="var(--mark-accent)"/>
   </g>
   <g id="small">
     <mask id="small-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
