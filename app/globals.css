@@ -414,3 +414,28 @@
   -webkit-mask-image: none;
   mask-image: none;
 }
+
+/*
+ * Morse signature in the footer (components/MorseSignature.tsx). The script sets data-state
+ * "pending" (only when motion is allowed), then "sent" once it is fully in view. Each lit symbol
+ * carries its own delay and length inline: dots fade in, dashes draw from the left at a steady
+ * speed, like a key held down. Without the script it stays as drawn.
+ */
+.morse-dash {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.morse[data-state="pending"] .morse-dot {
+  opacity: 0;
+}
+.morse[data-state="pending"] .morse-dash {
+  transform: scaleX(0);
+}
+.morse[data-state="sent"] .morse-dot {
+  transition-property: opacity;
+  transition-timing-function: var(--ease-out);
+}
+.morse[data-state="sent"] .morse-dash {
+  transition-property: transform;
+  transition-timing-function: linear;
+}

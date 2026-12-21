@@ -5,6 +5,7 @@ import { socialLogos } from "@/data/logo-manifest";
 import { siteConfig } from "@/site.config";
 import { BackToTop } from "@/components/BackToTop";
 import { LogoMark } from "@/components/brand/LogoMark";
+import { MorseSignature } from "@/components/MorseSignature";
 
 type Social = { key: keyof typeof socialLogos; label: string; href: string };
 
@@ -33,6 +34,9 @@ export default function Footer() {
             <LogoMark size={24} />
             {siteConfig.name}
           </p>
+          <div className="mt-4 pl-9">
+            <MorseSignature />
+          </div>
         </div>
 
         <div className="flex flex-col gap-4 md:col-span-5 md:items-end">
