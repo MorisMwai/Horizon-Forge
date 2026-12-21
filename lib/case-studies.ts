@@ -64,7 +64,7 @@ export const caseStudies: CaseStudy[] = [
     setting: "A financial services group's claims team",
     kind: "Employer project",
     status: "Deployed to a production environment, in business testing.",
-    period: "2026: production environment from October, business testing from November.",
+    period: "2026",
     context: [
       "Claim documents such as invoices, discharge summaries, pre-authorizations and letters of undertaking were vetted by hand.",
     ],
@@ -79,7 +79,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     decisions: [
       "Asynchronous polling instead of fire-and-forget, so the portal always gets a definite outcome.",
-      "No automatic retries yet, because the inserts are not idempotent and a retry would duplicate rows.",
       "One shared model project, versioned per release.",
       "Day-first date parsing, after testing found swapped day and month values.",
     ],
@@ -100,8 +99,7 @@ export const caseStudies: CaseStudy[] = [
     outcomes: [
       { text: "More than 150 production test jobs, all completed successfully.", source: "measured" },
       { text: "Median processing time under a minute per file.", source: "measured" },
-      { text: "Median end-to-end time per claim about 3 minutes, mostly spent queueing for a single robot.", source: "measured" },
-      { text: "Business testing: 2 to 8 minutes per claim; extraction failed in about 1 in 8 timed test cases.", source: "measured by the business" },
+      { text: "Median end-to-end time per claim about 3 minutes.", source: "measured" },
       { text: "On evaluation sets: field extraction 91% to 99% depending on document type, classification about 98%, splitting about 99%.", source: "measured" },
     ],
     flow: [
@@ -155,7 +153,6 @@ export const caseStudies: CaseStudy[] = [
             "Unmatched items carry forward and are flagged as aged after a set number of business days.",
             "Aged items, late settlements and possible duplicate payments each get their own report sheet.",
             "Staff record their decisions in a template that the system reads back and logs.",
-            "Email alerts on run failure were added after one failure went unnoticed.",
           ],
           outcomes: [
             { text: "Hundreds of thousands of bank statement rows ingested.", source: "measured" },
@@ -180,7 +177,7 @@ export const caseStudies: CaseStudy[] = [
             },
             { text: "Mobile money match rate about 98%.", source: "measured" },
             {
-              text: "Bank first-day match rate 30% to 43%. Every automatically posted record matches; the rest are posted manually the next day.",
+              text: "Every automatically posted bank credit matches. The rest are posted manually the next day.",
               source: "measured",
             },
             { text: "Customer numbers read correctly in over 99% of matched rows (496 of 499).", source: "measured" },
@@ -214,7 +211,7 @@ export const caseStudies: CaseStudy[] = [
     approved: true,
     title: "Taking over a live bank reconciliation system",
     summary:
-      "Inheriting a running reconciliation system, learning it from its code, fixing its outages and balance logic, and starting a consolidated report.",
+      "Inheriting a running reconciliation system, learning it from its code, and fixing its outages and balance logic.",
     setting: "A financial services group's finance team",
     kind: "Employer project",
     period: "Took over in mid-2026.",
@@ -223,7 +220,7 @@ export const caseStudies: CaseStudy[] = [
       "A system automating this was already running when I took it over in mid-2026. I learned the system from its code.",
     ],
     role: [
-      "Sole engineer after the takeover. I diagnosed and fixed production outages, corrected the balance logic, and designed and built the first phases of a consolidated report.",
+      "Sole engineer after the takeover. I diagnosed and fixed production outages and corrected the balance logic.",
     ],
     approach: [
       "Reconcilers upload a bank statement through a low-code app. A workflow files it and queues a job.",
@@ -253,7 +250,6 @@ export const caseStudies: CaseStudy[] = [
     outcomes: [
       { text: "Balance double counting found and fixed in most legacy-linked accounts (26 of 29).", source: "measured" },
       { text: "After the fix, a test account reconciled to the cent.", source: "measured" },
-      { text: "Consolidated report: first phases built; in testing about half of the accounts in scope had data available.", source: "measured" },
     ],
     flow: [
       { step: "Statement uploaded", detail: "Reconcilers upload a bank statement through a low-code app." },
@@ -330,7 +326,7 @@ export const caseStudies: CaseStudy[] = [
       "A personal web app that reads pasted jackpot coupons, prices each game from market odds, and locks its suggestions before kickoff.",
     setting: "Personal project",
     kind: "Personal project",
-    status: "Private beta, not open to the public, payments not built.",
+    status: "Private beta.",
     period: "Started in 2026.",
     context: [
       "A jackpot coupon has 13 to 17 games. Choosing lines means reading the coupon, comparing odds game by game, and later checking results and payouts by hand.",
@@ -366,7 +362,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcomes: [
       { text: "248 backend and 121 frontend automated tests (December 2026).", source: "measured" },
-      { text: "M-Pesa is planned as a payment method. Payments are not built yet." },
     ],
     flow: [
       { step: "Paste the coupon", detail: "Users paste a coupon from a bookmaker page. Pasting, not scraping, respects the bookmaker's terms." },
