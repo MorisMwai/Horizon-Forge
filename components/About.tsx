@@ -33,8 +33,7 @@ export default function About() {
             extract their fields and send low-confidence fields to a person to check.
           </p>
           <p>
-            Currently exploring agentic automation, where a model chooses the next step itself. I
-            have not delivered any yet.
+            Currently exploring agentic automation, where a model chooses the next step itself.
           </p>
         </div>
       </div>
