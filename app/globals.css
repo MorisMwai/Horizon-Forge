@@ -248,32 +248,42 @@
 }
 
 /*
- * Logo mark (components/brand/LogoMark.tsx). Plays once on load: the four hollow nodes pop in
- * along the path, the path fades in to join them, then the filled end node lands. About 800 ms,
- * transform and opacity only. Hovering or focusing the Home link replays it (a second keyframe name restarts it).
+ * Logo mark (components/brand/LogoMark.tsx). Plays once on load, keyed out as the letter M in
+ * Morse code (dash, dash): the first stroke draws up and into the middle, a short gap, the second
+ * stroke draws up and down the right leg, and each hollow node pops in as the stroke reaches it.
+ * The amber end node lands last. About 700 ms. Each piece starts at its --t (brand/mark.svg).
+ * The strokes animate stroke-dashoffset on two tiny paths; everything else is transform/opacity.
+ * Replays on hover only with a mouse or trackpad (a tap on a phone never replays it), and on
+ * keyboard focus. A second keyframe name restarts it.
  * Reduced motion: no animation, the mark is static. Without JS it still plays (pure CSS).
  */
-@keyframes mark-fade { from { opacity: 0; } }
-@keyframes mark-fade-again { from { opacity: 0; } }
+@keyframes mark-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mark-draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes mark-pop { from { opacity: 0; transform: scale(0.4); } }
 @keyframes mark-pop-again { from { opacity: 0; transform: scale(0.4); } }
 
 .mark-anim .mark-path {
-  animation: mark-fade var(--duration-base) var(--ease-out) 450ms both;
+  stroke-dasharray: 1;
+  animation: mark-draw 240ms linear var(--t, 0ms) both;
 }
 .mark-anim .mark-node {
   transform-box: fill-box;
   transform-origin: center;
-  animation: mark-pop 150ms var(--ease-out) both;
-  animation-delay: calc(100ms + var(--i) * 110ms);
+  animation: mark-pop 150ms var(--ease-out) var(--t, 0ms) both;
 }
-.group:hover .mark-anim .mark-node,
 .group:focus-visible .mark-anim .mark-node {
   animation-name: mark-pop-again;
 }
-.group:hover .mark-anim .mark-path,
 .group:focus-visible .mark-anim .mark-path {
-  animation-name: mark-fade-again;
+  animation-name: mark-draw-again;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .mark-anim .mark-node {
+    animation-name: mark-pop-again;
+  }
+  .group:hover .mark-anim .mark-path {
+    animation-name: mark-draw-again;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

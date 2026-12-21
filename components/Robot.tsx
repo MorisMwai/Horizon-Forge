@@ -31,6 +31,9 @@ export function Robot({ placement }: { placement: Placement }) {
   const [snapping, setSnapping] = useState(false);
   const [pokes, setPokes] = useState(0);
   const [peek, setPeek] = useState<PeekState>("hidden");
+  // The peek sits over the bottom-left of the screen, where the footer's links are; it stays
+  // tucked away while the footer is on screen.
+  const [footerInView, setFooterInView] = useState(false);
 
   const root = useRef<HTMLDivElement>(null);
   const sleepTimer = useRef<number | undefined>(undefined);
@@ -82,6 +85,14 @@ export function Robot({ placement }: { placement: Placement }) {
       [sleepTimer, peekTimer, outTimer, moodTimer].forEach((t) => window.clearTimeout(t.current));
     };
   }, [placement, wake]);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (placement !== "peek" || !footer || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => setFooterInView(entries.some((e) => e.isIntersecting)));
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [placement]);
 
   const poke = () => {
     wake();
@@ -162,7 +173,7 @@ export function Robot({ placement }: { placement: Placement }) {
     hidden: "translateX(-115%) rotate(0deg)",
     peek: "translateX(-42%) rotate(14deg)",
     out: "translateX(18%) rotate(0deg)",
-  }[peek];
+  }[footerInView ? "hidden" : peek];
   return (
     <div
       aria-hidden
