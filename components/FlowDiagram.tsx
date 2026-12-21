@@ -127,7 +127,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
                   aria-controls={detailId}
                   onClick={() => go(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
-                  className={`${nodeBase} cursor-pointer hover:border-flow-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`press ${nodeBase} cursor-pointer hover:border-flow-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isActive ? "border-flow-highlight bg-flow-node" : "border-flow-node-border bg-flow-node"
                   }`}
                 >
@@ -159,7 +159,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
               type="button"
               onClick={() => go(active - 1)}
               disabled={active === 0}
-              className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="press inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChevronLeft aria-hidden className="size-4" /> Previous
             </button>
@@ -167,7 +167,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
               type="button"
               onClick={() => go(active + 1)}
               disabled={active === steps.length - 1}
-              className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="press inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1.5 text-small text-foreground transition-colors duration-fast hover:border-primary disabled:opacity-40 disabled:hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Next <ChevronRight aria-hidden className="size-4" />
             </button>

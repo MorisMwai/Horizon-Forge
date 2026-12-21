@@ -6,13 +6,17 @@ import { useEffect } from "react";
 const ITEMS = "h2, h3, h4, p, li, figure, .marquee-viewport, [data-reveal-item]";
 /** Never staggered: tiles inside the moving rows (the row moves as one) and pieces of an item. */
 const SKIP = ".marquee-viewport *";
-const STEP_MS = 70;
-const MAX_STEPS = 8;
+/**
+ * When each item starts, by its position in the section. The gaps shrink (80, 70, 60 ... ms), so
+ * the group arrives as one wave instead of ticking in at a fixed beat. Items past the last entry
+ * arrive with it.
+ */
+const DELAYS_MS = [0, 80, 150, 210, 260, 300, 330, 350];
 const DURATION_MS = 600;
 
 /**
  * Sections below the fold settle into place once as they scroll into view: their headings, text,
- * cards and figures rise 16px and fade in, one after another (70 ms apart, capped).
+ * cards and figures rise 16px and fade in, one after another (gaps shrinking from 80 ms, capped).
  * Content is visible by default: only sections that start below the fold are touched, nothing
  * happens under prefers-reduced-motion, nothing re-hides, and the classes come off when it ends.
  */
@@ -32,7 +36,7 @@ export function ScrollReveal() {
       // Keep only the outermost item, so a card and the text inside it don't both move.
       const items = all.filter((el) => !all.some((other) => other !== el && other.contains(el)));
       items.forEach((el, index) => {
-        el.style.setProperty("--reveal-i", String(Math.min(index, MAX_STEPS)));
+        el.style.setProperty("--reveal-delay", `${DELAYS_MS[Math.min(index, DELAYS_MS.length - 1)]}ms`);
         el.classList.add("reveal-item");
       });
       itemsOf.set(section, items);
@@ -53,9 +57,9 @@ export function ScrollReveal() {
               section.classList.remove("reveal-pending", "reveal-in");
               for (const el of itemsOf.get(section) ?? []) {
                 el.classList.remove("reveal-item");
-                el.style.removeProperty("--reveal-i");
+                el.style.removeProperty("--reveal-delay");
               }
-            }, DURATION_MS + MAX_STEPS * STEP_MS + 100),
+            }, DURATION_MS + DELAYS_MS[DELAYS_MS.length - 1] + 100),
           );
         }
       },

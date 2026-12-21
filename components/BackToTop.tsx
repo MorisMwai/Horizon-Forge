@@ -79,7 +79,7 @@ export function BackToTop() {
       aria-label="Back to top"
       data-show="false"
       onClick={toTop}
-      className="group fixed z-30 flex size-11 items-center justify-center rounded-full bg-background/90 text-foreground shadow-none backdrop-blur transition-[opacity,transform,visibility] duration-base ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[show=false]:invisible data-[show=false]:translate-y-2 data-[show=false]:opacity-0 data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100"
+      className="press group fixed z-30 flex size-11 items-center justify-center rounded-full bg-background/90 text-foreground shadow-none backdrop-blur transition-[opacity,transform,visibility] duration-base ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[show=false]:invisible data-[show=false]:translate-y-2 data-[show=false]:opacity-0 data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100"
       style={{
         right: "max(1rem, calc(env(safe-area-inset-right) + 1rem))",
         bottom: "max(1rem, calc(env(safe-area-inset-bottom) + 1rem))",
