@@ -18,7 +18,7 @@ export function ToolMarquee({ children }: { children: ReactNode }) {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="marquee-toggle no-js:hidden inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3 text-label text-foreground transition-colors duration-fast hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="press marquee-toggle no-js:hidden inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3 text-label text-foreground transition-colors duration-fast hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {paused ? <Play aria-hidden className="size-3.5" /> : <Pause aria-hidden className="size-3.5" />}
           {paused ? "Play" : "Pause"}

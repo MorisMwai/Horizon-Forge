@@ -155,7 +155,8 @@
 
 /* One-shot scroll reveal (components/ScrollReveal.tsx). Content is visible by default; the script
    only marks sections still below the fold, and only when motion is allowed. Inside a section the
-   items rise 16px and fade in, 70 ms apart (--reveal-i), then the classes come off. */
+   items rise 16px and fade in one after another (--reveal-delay, gaps shrinking from 80 ms),
+   then the classes come off. */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-pending .reveal-item {
     opacity: 0;
@@ -167,7 +168,7 @@
     transition:
       opacity 450ms var(--ease-out),
       transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--reveal-i, 0) * 70ms);
+    transition-delay: var(--reveal-delay, 0ms);
   }
 
   /* Hero on first load: each child of .hero-rise settles in turn, then the sample. CSS only, so it
@@ -209,12 +210,25 @@
    that can hover, so touch never gets a stuck scaled state, and never under reduced motion.
    Transform only, so nothing around it moves (CLS 0). Focus rings are box-shadows on the element
    itself, so they scale with it and are not clipped. `--lift` lets wide cards scale less. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .lift {
-    transition-property: color, background-color, border-color, box-shadow, transform;
+@media (prefers-reduced-motion: no-preference) {
+  .lift,
+  .press {
+    transition-property: color, background-color, border-color, box-shadow, opacity, visibility, transform, scale;
     transition-duration: var(--duration-base);
     transition-timing-function: var(--ease-out);
   }
+  /* Press feedback: a pressed button or card dips slightly and springs back on release, so a tap
+     or click is confirmed before anything else happens. Uses the separate `scale` property, so it
+     stacks on top of the hover lift and any translate without overriding them. Large cards dip
+     less than small controls. Only links and buttons dip, so swiping a row of cards never does. */
+  .press:active:not(:disabled):not([aria-disabled="true"]) {
+    scale: 0.97;
+  }
+  :is(a, button).lift:active {
+    scale: 0.985;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .lift:hover,
   .lift:focus-visible {
     transform: scale(var(--lift, 1.02));

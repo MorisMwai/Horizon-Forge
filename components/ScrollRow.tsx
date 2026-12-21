@@ -41,7 +41,7 @@ export function ScrollRow({ label, heading, children }: { label: string; heading
   };
 
   const button =
-    "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors duration-fast hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+    "press inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors duration-fast hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
 
   return (
     // min-w-0: inside a grid column the row must not grow to its content width.
